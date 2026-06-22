@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MainDealer",
+	"Hierarchies@Code.links":
+	[
+		"MainDealer.hierarchies/MainDealer.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MainDealer')/Hierarchies('MainDealer')"
+	}
+}

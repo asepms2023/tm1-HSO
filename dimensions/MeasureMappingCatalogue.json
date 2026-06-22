@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureMappingCatalogue",
+	"Hierarchies@Code.links":
+	[
+		"MeasureMappingCatalogue.hierarchies/MeasureMappingCatalogue.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureMappingCatalogue')/Hierarchies('MeasureMappingCatalogue')"
+	}
+}

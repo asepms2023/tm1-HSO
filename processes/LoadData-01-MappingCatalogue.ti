@@ -1,0 +1,162 @@
+#region Prolog
+
+# Declare Variables 
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+sSyncCode = 'UMCM';
+sDimColor = 'Color';
+sDimSeries = 'Series';
+sDimTypeColor = 'TypeColor';
+sDimType = 'Type';
+
+sCubeMapping = '01-MappingCatalogue';
+
+# Logging Variables
+nErr = 0;
+nRow = 1;
+
+# Reset Data Logging
+sProcessResetDataLogging= 'Admin-ResetDataLogging';
+ExecuteProcess( sProcessResetDataLogging,
+	'pSyncCode', sSyncCode,
+	'pMainDealer', '' );
+
+# Set Cube Logging Off
+CubeSetLogChanges( sCubeMapping, 0 );
+#endregion
+#region Metadata
+sTypeColor = vMaterial |' '| vColorCode;
+
+# --- Insert Element Color---
+IF( vColorCode @<> '' & vStatus = 1 );
+    IF( DIMIX( sDimColor, vColorCode ) = 0 );
+        # DimensionElementInsert( sDimColor, '', vColorCode, 'N' );
+        DimensionElementComponentAdd( sDimColor, 'TotalColor', vColorCode, 1 );
+    ENDIF;
+ENDIF;
+
+# --- Insert Element Series---
+IF( vSeries @<> '' & vStatus = 1 );
+    IF( DIMIX( sDimSeries, vSeries ) = 0 );
+        # DimensionElementInsert( sDimSeries, '', vSeries, 'N' );
+        DimensionElementComponentAdd( sDimSeries, 'TotalSeries', vSeries, 1 );
+    ENDIF;
+ENDIF;
+
+# --- Insert Element Type/ Material---
+IF( vMaterial @<>'' & vStatus = 1 );
+    IF( DIMIX( sDimType, vMaterial ) = 0 );
+        # DimensionElementInsert( sDimType, '', vMaterial, 'N' );
+        DimensionElementComponentAdd( sDimType, 'TotalType', vMaterial, 1 );
+    ENDIF;
+ENDIF;
+
+# --- Insert Element TypeColor---
+IF( sTypeColor @<>'' & vStatus = 1 );
+    IF( DIMIX( sDimTypeColor, sTypeColor ) = 0 );
+        # DimensionElementInsert( sDimTypeColor, '', sTypeColor, 'N' );
+        DimensionElementComponentAdd( sDimTypeColor, 'TotalTypeColor', sTypeColor, 1 );
+    ENDIF;
+ENDIF;
+
+# IF( DTYPE( sDimType, vMaterial ) @= 'N' );
+#     DimensionElementDelete( sDimType, vMaterial );
+# ENDIF;
+#endregion
+#region Data
+
+# Jika Status bukan 1, maka skip
+IF( vStatus <> 1 );
+    ItemSkip;
+ENDIF;
+
+# Retrieves Logging Data
+if (nRow = 1); 
+    sCutOffDate = vCutoffDate;
+    sCutOffTime = vCutoffTime;
+    sRequestData = '';
+    nRow = nRow + 1;
+endif;
+
+# --- Attribute Color ---
+AttrPutS( vColorDescription, sDimColor, vColorCode, 'ColorName' );
+
+# --- Attribute Series ---
+AttrPutS( vSegment, sDimSeries, vSeries, 'Segment');
+AttrPutS( vSubSegment, sDimSeries, vSeries, 'SubSegment');
+
+# --- Attribute TypeColor ---
+sTypeColor = vMaterial |' '| vColorCode;
+AttrPutS( vColorCode, sDimTypeColor, sTypeColor, 'ColorCode' );
+AttrPutS( vMaterial, sDimTypeColor, sTypeColor, 'UnitType' );
+AttrPutS( vUnitVariantStandar, sDimTypeColor, sTypeColor, 'UnitVariantStandar' );
+AttrPutS( vTypeColor, sDimTypeColor, sTypeColor, 'TypeColorName' );
+AttrPutS( vSeries, sDimTypeColor, sTypeColor, 'Series' );
+
+# --- Attribute Type/ Material ---
+AttrPutS( vMaterialDescription, sDimType, vMaterial, 'UnitName' );
+AttrPutS( vCommercialName, sDimType, vMaterial, 'CommercialName' );
+AttrPutS( vUnitVariantStandar, sDimType, vMaterial, 'UnitVariantStandar' );
+AttrPutS( vSeries, sDimType, vMaterial, 'Series' );
+
+
+vDim = 'MainDealer';
+vTotal = 'TotalMainDealer';
+vMDTotal = vMainDealerCode | ' Total';
+nChild = 0;
+i = 1;
+
+IF(vMDTotal @<> vTotal & vMDTotal @<> '');
+    nChild = ELCOMPN(vDim, vMDTotal);
+ELSE;
+    nChild = 1;
+ENDIF;
+WHILE(i <= nChild);
+    IF(vMDTotal @<> vTotal & vMDTotal @<> '');
+        vMD = ELCOMP(vDim, vMDTotal, i);
+    ELSE;
+        vMD = vMainDealerCode;
+    ENDIF;
+    IF(DTYPE(vDim, vMD) @= 'N');
+        IF(CellIsUpdateable(sCubeMapping, vMD,vSeries, vMaterial, vColorCode, 'Mapping' ) <> 0);
+            CellPutN(nIsRegionMapping, sCubeMapping, vMD,vSeries, vMaterial, vColorCode, 'Mapping' );
+        ENDIF;
+    ENDIF;
+    i = i + 1;
+END;
+
+
+    
+#endregion
+#region Epilog
+
+# Set Cube Logging On
+CubeSetLogChanges( sCubeMapping, 1 );
+
+# Generate Hierarchy SeriesSegment
+ExecuteProcess( 'Hierarchy-SeriesSegment' );
+
+# Record Data Logging
+sProcessRecordDataLogging= 'Admin-RecordDataLogging';
+if (nErr = 0); 
+    nStatus = 1;
+    sMessage = 'Data Processed Successfully.';
+else;
+    nStatus = 0;
+    sMessage = 'Error while Processing Data. Check Logs for details.';
+endif;
+ExecuteProcess( sProcessRecordDataLogging,
+	'pSyncCode', sSyncCode,
+	'pMainDealer', '',
+	'pMessage', sMessage,
+	'pStatus', nStatus,
+	'pCutOffDate', sCutOffDate,
+	'pCutOffTime', sCutOffTime,
+	'pRequestDate', '',
+    'pUser', sUser);
+#endregion

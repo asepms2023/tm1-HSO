@@ -1,0 +1,124 @@
+#region Prolog
+
+# SECURITY CREATED BY REGION
+# DO NOT RUN THIS PROCESS WHILE OTHER PROCESSES STILL RUNNING
+
+#Declare Variables
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+sDimMainDealer = 'MainDealer';
+sDimUserGroup = '}Groups';
+
+sUserGroupHO = 'HO';
+
+sProcessUserGroup = 'Admin-CreateNewUserGroup';
+sProcessSecurityDealer = 'Security-Dealer';
+
+#Reset Security Cube 
+
+sCubeDestination = '}ElementSecurity_' | sDimMainDealer;
+
+sDestinationViewName = 'zD_' | sProcessName | '_' | sUser;
+sDestinationSubsetName = 'zD_' | sProcessName | '_' | sUser;
+
+## Delete Previous Data
+## Set up View Name and Subset for Zero Out
+sCubeName = sCubeDestination;
+If( ViewExists( sCubeName, sDestinationViewName) <> 0);
+     ViewDestroy( sCubeName, sDestinationViewName);
+EndIf;
+ViewCreate( sCubeName, sDestinationViewName, 1);
+
+nDimensionIndex = 1;
+While( TabDim( sCubeName, nDimensionIndex) @<>'');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If(SubsetExists( sDimensionName, sDestinationSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sDestinationSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sDestinationSubsetName, 1);
+     EndIf;
+
+     If( sDimensionName @= '' );
+	 ##No Action
+     elseif( sDimensionName @= sDimMainDealer );
+         sMDX = 'TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | '])';
+         SubsetMDXSet( sDimensionName, sDestinationSubsetName, sMDX );
+     Else;
+         sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
+         SubsetMDXSet( sDimensionName, sDestinationSubsetName, sMDX );
+     EndIf;
+     ViewSubsetAssign( sCubeName, sDestinationViewName, sDimensionName, sDestinationSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+
+## View zero Out ##
+ViewZeroOut( sCubeName, sDestinationViewName);
+#endregion
+#region Metadata
+
+#Define User Group
+sRegion = CellGetS( '}ElementAttributes_' | sDimMainDealer , vMainDealer, 'Region');
+if (TRIM(sRegion) @= ''); 
+    ItemSkip; 
+endif;
+sUserGroupMD = 'MD-' | sRegion;
+
+#Check if the Region has been defined as User Group. 
+nCheck = DIMIX( sDimUserGroup, sUserGroupMD );
+
+#Create user group if not existed
+if (nCheck = 0); 
+    ExecuteProcess( sProcessUserGroup,
+	'pNewGroup', sUserGroupMD );
+endif;
+#endregion
+#region Data
+
+#Define User Group
+sRegion = CellGetS( '}ElementAttributes_' | sDimMainDealer , vMainDealer, 'Region');
+if (TRIM(sRegion) @= ''); 
+    ItemSkip; 
+endif;
+sUserGroupMD = 'MD-' | sRegion;
+
+
+#Assign Security MainDealer to Region & HO UserGroup 
+ElementSecurityPut( 'Write', sDimMainDealer, vMainDealer, sUserGroupMD );
+ElementSecurityPut( 'Read', sDimMainDealer, vMainDealer, sUserGroupHO );
+
+
+#Assign Security [MainDealer] Total to Region & HO UserGroup 
+sTotalMDQQ = vMainDealer | ' Total';
+if (DIMIX( sDimMainDealer, sTotalMDQQ ) <> 0); 
+    sCurrentSecurityMD = ElementSecurityGet( sDimMainDealer, sTotalMDQQ, sUserGroupMD );
+    if (sCurrentSecurityMD @<> 'Write'); 
+        ElementSecurityPut( 'Write', sDimMainDealer, sTotalMDQQ, sUserGroupMD );
+    endif;
+    sCurrentSecurityHO = ElementSecurityGet( sDimMainDealer, sTotalMDQQ, sUserGroupHO );
+    if (sCurrentSecurityHO @<> 'Read'); 
+        ElementSecurityPut( 'Read', sDimMainDealer, sTotalMDQQ, sUserGroupHO ); 
+    endif;
+endif;
+
+
+#Assign Security TotalMainDealer to Region & HO UserGroup
+sTotalMD = 'TotalMainDealer';
+sCurrentSecurityMD = ElementSecurityGet( sDimMainDealer, sTotalMD, sUserGroupMD );
+if (sCurrentSecurityMD @<> 'Write'); 
+    ElementSecurityPut( 'Write', sDimMainDealer, sTotalMD, sUserGroupMD );
+endif;
+sCurrentSecurityHO = ElementSecurityGet( sDimMainDealer, sTotalMD, sUserGroupHO );
+if (sCurrentSecurityHO @<> 'Read'); 
+    ElementSecurityPut( 'Read', sDimMainDealer, sTotalMD, sUserGroupHO ); 
+endif;
+
+#endregion
+#region Epilog
+
+#Execute Security Dealer
+ExecuteProcess( sProcessSecurityDealer );
+#endregion

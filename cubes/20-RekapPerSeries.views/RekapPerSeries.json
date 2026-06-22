@@ -1,0 +1,44 @@
+{
+	"@type":"MDXView",
+	"Name":"RekapPerSeries",
+	"MDX@Code.link":"RekapPerSeries.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[MeasureRekapPerSeries].[MeasureRekapPerSeries]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealer-L0"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureRekapPerSeries].[MeasureRekapPerSeries]" : false,
+			"[Month].[Month]" : false,
+			"[Series].[Series]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

@@ -1,0 +1,270 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureMonthlyDistribution",
+	"Elements":
+	[
+		{
+			"Name":"DistAHM M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Intr M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DistMD M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"StockMD M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MDDays M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"StockD M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DDays M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Sales M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DailySales M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MarketStock M-1",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"MarketDays M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TotalStock M-1",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"TotalDays M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DistAHM",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Intr",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Indent",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ReadyToDist",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ReadyToDist (Calc)",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"DistOverride%",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DistFinal%",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DistMD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"OLStockMD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"OLStockMD (Calc)",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"ContrStockMD%",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DaysMD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"OLStockD",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"ContrStockD%",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DaysD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Sales",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DailySales",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MarketStock",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"MarketDays",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TotalStock",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"TotalDays",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"MarketStock M-1",
+			"ComponentName":"StockMD M-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"MarketStock M-1",
+			"ComponentName":"StockD M-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalStock M-1",
+			"ComponentName":"Intr M-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalStock M-1",
+			"ComponentName":"StockMD M-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalStock M-1",
+			"ComponentName":"StockD M-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"ReadyToDist (Calc)",
+			"ComponentName":"DistAHM",
+			"Weight":1
+		},
+		{
+			"ParentName":"ReadyToDist (Calc)",
+			"ComponentName":"Intr",
+			"Weight":-1
+		},
+		{
+			"ParentName":"ReadyToDist (Calc)",
+			"ComponentName":"StockMD M-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"ReadyToDist (Calc)",
+			"ComponentName":"Intr M-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"ReadyToDist (Calc)",
+			"ComponentName":"Indent",
+			"Weight":-1
+		},
+		{
+			"ParentName":"OLStockMD (Calc)",
+			"ComponentName":"StockMD M-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"OLStockMD (Calc)",
+			"ComponentName":"Intr M-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"OLStockMD (Calc)",
+			"ComponentName":"DistAHM",
+			"Weight":1
+		},
+		{
+			"ParentName":"OLStockMD (Calc)",
+			"ComponentName":"Intr",
+			"Weight":-1
+		},
+		{
+			"ParentName":"OLStockMD (Calc)",
+			"ComponentName":"DistMD",
+			"Weight":-1
+		},
+		{
+			"ParentName":"OLStockMD (Calc)",
+			"ComponentName":"Indent",
+			"Weight":-1
+		},
+		{
+			"ParentName":"OLStockD",
+			"ComponentName":"StockD M-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"OLStockD",
+			"ComponentName":"DistMD",
+			"Weight":1
+		},
+		{
+			"ParentName":"OLStockD",
+			"ComponentName":"Sales",
+			"Weight":-1
+		},
+		{
+			"ParentName":"MarketStock",
+			"ComponentName":"OLStockMD",
+			"Weight":1
+		},
+		{
+			"ParentName":"MarketStock",
+			"ComponentName":"OLStockD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalStock",
+			"ComponentName":"Intr",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalStock",
+			"ComponentName":"OLStockMD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalStock",
+			"ComponentName":"OLStockD",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureMonthlyDistribution.subsets/MeasureMonthlyDistribution.json"
+	]
+}

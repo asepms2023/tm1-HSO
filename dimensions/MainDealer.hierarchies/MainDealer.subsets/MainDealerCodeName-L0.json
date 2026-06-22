@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"MainDealerCodeName-L0",
+	"Alias":"MainDealerCodeName",
+	"Expression":"{EXCEPT(TM1FILTERBYLEVEL(TM1SUBSETALL([MainDealer].[MainDealer]) , 0) , {[MainDealer].[MainDealer].[NoMainDealer]})}"
+}

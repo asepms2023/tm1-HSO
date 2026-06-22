@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"VersionTo-L0",
+	"Expression":"{EXCEPT(TM1FILTERBYLEVEL(TM1SUBSETALL([Version].[Version]) , 0) , {[Version].[Version].[STAR],[Version].[Version].[Actual],[Version].[Version].[Target]} , ALL)}"
+}

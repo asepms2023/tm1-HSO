@@ -1,0 +1,67 @@
+{
+	"@type":"MDXView",
+	"Name":"ValidationByDealer",
+	"MDX@Code.link":"ValidationByDealer.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[Day].[Day]" : "Alias Name",
+			"[Dealer].[Dealer]" : "MEMBER_NAME",
+			"[MainDealer].[MainDealer]" : "MainDealerName",
+			"[MeasureSalesTarget].[MeasureSalesTarget]" : "DisplayName"
+		},
+		"ContextSets" : 
+		{
+			"[Day].[Day]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "AllDays"
+			},
+			"[Dealer].[Dealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "TotalDealerOnly"
+			},
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealerName"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Version].[Version]" : 
+			{
+				"Expression" : "{[Version].[Version].MEMBERS}"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Color].[Color]" : false,
+			"[Day].[Day]" : false,
+			"[Dealer].[Dealer]" : false,
+			"[Kabupaten].[Kabupaten]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureSalesTarget].[MeasureSalesTarget]" : false,
+			"[Month].[Month]" : false,
+			"[Series].[Series]" : false,
+			"[Type].[Type]" : false,
+			"[Version].[Version]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

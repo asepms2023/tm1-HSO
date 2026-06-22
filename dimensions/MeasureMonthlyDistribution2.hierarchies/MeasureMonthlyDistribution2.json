@@ -1,0 +1,138 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureMonthlyDistribution2",
+	"Elements":
+	[
+		{
+			"Name":"Stock M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Indent",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FulfillIndentOverride",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FulfillIndent",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Dist",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Dist (Calc)",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"TotalDist",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Sales",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Stock",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Days",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"RoundedDays",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AVGDays",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Contr",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Contr*Dist",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DistOverride",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DistFinal",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"StockFinal",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"DaysFinal",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"RoundedDaysFinal",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AVGDaysFinal",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Stock (Calc)",
+			"Type":"Consolidated"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"Dist (Calc)",
+			"ComponentName":"Sales",
+			"Weight":1
+		},
+		{
+			"ParentName":"Dist (Calc)",
+			"ComponentName":"Stock",
+			"Weight":1
+		},
+		{
+			"ParentName":"Dist (Calc)",
+			"ComponentName":"Stock M-1",
+			"Weight":-1
+		},
+		{
+			"ParentName":"StockFinal",
+			"ComponentName":"Stock M-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"StockFinal",
+			"ComponentName":"DistFinal",
+			"Weight":1
+		},
+		{
+			"ParentName":"StockFinal",
+			"ComponentName":"Sales",
+			"Weight":-1
+		},
+		{
+			"ParentName":"Stock (Calc)",
+			"ComponentName":"Stock M-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"Stock (Calc)",
+			"ComponentName":"Dist",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureMonthlyDistribution2.subsets/MonthlyDistribution.json"
+	]
+}

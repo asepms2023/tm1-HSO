@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureCalendarControl",
+	"Hierarchies@Code.links":
+	[
+		"MeasureCalendarControl.hierarchies/MeasureCalendarControl.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureCalendarControl')/Hierarchies('MeasureCalendarControl')"
+	}
+}

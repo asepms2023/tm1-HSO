@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasurePurchaseContract",
+	"Hierarchies@Code.links":
+	[
+		"MeasurePurchaseContract.hierarchies/MeasurePurchaseContract.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasurePurchaseContract')/Hierarchies('MeasurePurchaseContract')"
+	}
+}

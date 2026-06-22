@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"DailyTransactionRecords",
+	"Expression":"{FILTER(TM1SubsetAll([TransactionRecord].[TransactionRecord]), (IIF([TransactionRecord].[TransactionRecord].CURRENTMEMBER.PROPERTIES(\"FlagDaily\")=\"\", 0.0, STRTOVALUE([TransactionRecord].[TransactionRecord].CURRENTMEMBER.PROPERTIES(\"FlagDaily\"))) = 1))}"
+}

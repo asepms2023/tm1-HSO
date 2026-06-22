@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"DealerCodeName",
+	"Alias":"DealerCodeName",
+	"Expression":"{ORDER([Dealer].[Dealer].MEMBERS , IIF([Dealer].[Dealer].CURRENTMEMBER.PROPERTIES(\"DealerCodeName\")=\"\", [Dealer].[Dealer].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\"), [Dealer].[Dealer].CURRENTMEMBER.PROPERTIES(\"DealerCodeName\")) , ASC)}"
+}

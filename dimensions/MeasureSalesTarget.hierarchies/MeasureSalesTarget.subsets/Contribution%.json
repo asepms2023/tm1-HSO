@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"Contribution%",
+	"Alias":"DisplayName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureSalesTarget')/Hierarchies('MeasureSalesTarget')/Elements('Contribution%')"
+		}
+	]
+}

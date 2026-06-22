@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"ContrFinal",
+	"Alias":"DisplayName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureSalesTarget')/Hierarchies('MeasureSalesTarget')/Elements('ContrFinal%')"
+		}
+	]
+}

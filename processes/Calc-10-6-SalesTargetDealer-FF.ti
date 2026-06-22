@@ -1,0 +1,157 @@
+#region Prolog
+
+## Validate Parameters
+if (TRIM(pMainDealer) @= ''); 
+    ProcessQuit; 
+endif;
+if (TRIM( pYear ) @= ''); 
+    ProcessQuit; 
+endif;
+if (TRIM( pMonth ) @= ''); 
+    ProcessQuit; 
+endif;
+
+## Declare Variables
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+sCubeSource = '10-6SalesTargetTypeDealer';
+sCubeDestination = '10-6SalesTargetTypeDealer';
+
+sVersionFrom = 'Target';
+sVersionTo = 'Target';
+
+sMeasureFrom = 'SalesL3M';
+sMeasureTo = 'FeederFlag';
+
+sCubeCalendar = '00-CalendarControl';
+sCurrentMoMM = CellGetS( '}ElementAttributes_Month', pMonth, 'MonthMM' );
+nDayNoStart = CellGetN( '00-CalendarControl', pYear, pMonth, '01', 'DayNo' );
+
+sNextMonthMMM = CellGetS( '00-CalendarControl', pYear, pMonth, 'NoDay', 'M+1 MMM' );
+sNextMonthYYYY = CellGetS( '00-CalendarControl', pYear, pMonth, 'NoDay', 'M+1 YYYY' );
+nDayNoEnd = CellGetN( '00-CalendarControl', sNextMonthYYYY, sNextMonthMMM, '01', 'DayNo' );
+
+
+sSourceViewName = 'zS_' | sProcessName | '_' | sUser;
+sSourceSubsetName = 'zS_' | sProcessName | '_' | sUser;
+sDestinationViewName = 'zD_' | sProcessName | '_' | sUser;
+sDestinationSubsetName = 'zD_' | sProcessName | '_' | sUser;
+
+
+## Delete Previous Data
+## Set up View Name and Subset for Zero Out
+sCubeName = sCubeDestination;
+If( ViewExists( sCubeName, sDestinationViewName) <> 0);
+     ViewDestroy( sCubeName, sDestinationViewName);
+EndIf;
+ViewCreate( sCubeName, sDestinationViewName, 1);
+
+nDimensionIndex = 1;
+While( TabDim( sCubeName, nDimensionIndex) @<>'');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If(SubsetExists( sDimensionName, sDestinationSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sDestinationSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sDestinationSubsetName, 1);
+     EndIf;
+
+     If( sDimensionName @= '' );
+	 ##No Action
+     ElseIf( sDimensionName @= 'Version' );
+         sElementName = sVersionTo;
+         SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Year' );
+          sElementName = pYear;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Month' );
+          sElementName = pMonth;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MainDealer' );
+         sElementName = pMainDealer;
+         SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MeasureSalesTarget' );
+          sElementName = sMeasureTo;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     Else;
+         sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
+         SubsetMDXSet( sDimensionName, sDestinationSubsetName, sMDX );
+     EndIf;
+     ViewSubsetAssign( sCubeName, sDestinationViewName, sDimensionName, sDestinationSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+
+## View zero Out ##
+ViewZeroOut( sCubeName, sDestinationViewName);
+
+
+## Create View As Data Source
+## Set up View Name and Subset as Data Source
+sCubeName = sCubeSource;
+If( ViewExists( sCubeName, sSourceViewName) <> 0);
+     ViewDestroy( sCubeName, sSourceViewName);
+EndIf;
+ViewCreate( sCubeName, sSourceViewName, 1);
+
+nDimensionIndex =1;
+While( TabDim( sCubeName, nDimensionIndex) @<> '');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If( SubsetExists( sDimensionName, sSourceSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sSourceSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sSourceSubsetName, 1);
+     EndIf;
+
+     If( sDimensionName @= '' );
+	 ##no action
+     ElseIf( sDimensionName @= 'Version' );
+          sElementName = sVersionFrom;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Year' );
+          sElementName = pYear;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Month' );
+          sElementName = pMonth;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Day' );
+          sElementName = 'NoDay';
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MainDealer' );
+         sElementName = pMainDealer;
+         SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MeasureSalesTarget' );
+          sElementName = sMeasureFrom;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     Else;
+         sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
+         SubsetMDXSet( sDimensionName, sSourceSubsetName, sMDX );
+     EndIf;
+     ViewSubsetAssign( sCubeName, sSourceViewName, sDimensionName, sSourceSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+
+ViewExtractSkipCalcsSet (sCubeName, sSourceViewName, 0);
+ViewExtractSkipZeroesSet (sCubeName, sSourceViewName, 1);
+ViewExtractSkipRuleValuesSet (sCubeName, sSourceViewName, 0);
+
+DataSourceType = 'View';
+DataSourceNameForServer = sCubeName;
+DataSourceCubeview = sSourceViewName;
+#endregion
+#region Data
+
+nCntr = nDayNoStart;
+while (nCntr < nDayNoEnd); 
+    sDate = Date( nCntr, 1);
+    sDD = SUBST( sDate, 9, 2 );
+    if (CellIsUpdateable( sCubeDestination, sVersionTo, pYear, pMonth, sDD, vMainDealer, vKabupaten,vSeries,vType, vColor, vDealer, sMeasureTo) <> 0); 
+        CellPutN(1, sCubeDestination, sVersionTo, pYear, pMonth, sDD, vMainDealer, vKabupaten, vSeries,vType, vColor, vDealer, sMeasureTo); 
+    endif;
+    nCntr = nCntr + 1;
+end;
+
+#endregion

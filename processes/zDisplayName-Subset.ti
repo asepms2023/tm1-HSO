@@ -1,0 +1,24 @@
+#region Prolog
+
+sAttrName = 'DisplayName';
+# SubsetAliasSet( 'MeasureCalendarControl', 'PeriodControl', sAttrName );
+
+#endregion
+#region Metadata
+
+nLongDimName = LONG('}Subsets_Measure');
+# if (SCAN( vDimensions, 'Measure' ) > 0); 
+if (SUBST( vDimensions, 1, nLongDimName  ) @= '}Subsets_Measure'); 
+    # ItemReject( vDimensions );
+    nCntElement = DIMSIZ( vDimensions );
+    if (nCntElement > 0); 
+        nCnt = 1;
+        while (nCnt <= nCntElement); 
+            sSubsetName = DIMNM( vDimensions, nCnt ); 
+            sMeasureDimName = TRIM(SUBST( vDimensions, 10, 100 ));
+            SubsetAliasSet( sMeasureDimName, sSubsetName, sAttrName );
+            nCnt = nCnt + 1;
+        end;
+    endif;
+endif;
+#endregion

@@ -1,0 +1,20 @@
+{
+	"@type":"Process",
+	"Name":"DimensionElementCreate-Year",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"DimensionElementCreate-Year.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pYear",
+			"Prompt":"Input Year",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

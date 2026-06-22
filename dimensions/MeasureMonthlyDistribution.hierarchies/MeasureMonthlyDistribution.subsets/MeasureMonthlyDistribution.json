@@ -1,0 +1,104 @@
+{
+	"@type":"Subset",
+	"Name":"MeasureMonthlyDistribution",
+	"Alias":"DisplayName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('DistAHM M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('Intr M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('DistMD M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('StockMD M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('MDDays M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('StockD M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('DDays M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('Sales M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('DailySales M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('MarketStock M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('MarketDays M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('TotalStock M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('TotalDays M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('DistAHM')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('Intr')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('Indent')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('ReadyToDist')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('DistOverride%')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('DistFinal%')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('DistMD')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('OLStockMD')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('ContrStockMD%')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('DaysMD')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('OLStockD')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('ContrStockD%')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('DaysD')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('Sales')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('DailySales')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('MarketStock')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('MarketDays')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('TotalStock')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')/Hierarchies('MeasureMonthlyDistribution')/Elements('TotalDays')"
+		}
+	]
+}

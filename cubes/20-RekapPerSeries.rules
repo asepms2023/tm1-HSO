@@ -1,0 +1,70 @@
+SKIPCHECK;
+
+# Rule 100 - Sync % Dist MD - No Feeder
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistMD%'] = N:
+  DB( '02-AssumptionByMD', !Year, !Month, !MainDealer, 'Fulfillment%' );
+
+# Rule 110 - Calc % Dist MD (Final) - No Feeder
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistFinalMD%'] = N:
+  IF( ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistOverrideMD%'] > 0, 
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistOverrideMD%'], 
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistMD%'] );
+
+# Rule 120 - Calc OL DIST MD - Feeder 100
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLDistMD'] = N:
+  ROUNDP( 
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistFinalMD%'] * 
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'ReadyToDist']
+    , 0 );
+
+# Rule 130 - Calc Target Daily Sales - Feeder 110
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales'] = N:
+  ROUNDP( 
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetSales'] \ 
+    DB( '01-Workdays', !Year, !Month, 'WorkingDays' )
+    , 0 );
+
+# Rule 140 - Calc MD Days - Feeder 120
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DaysMD'] = N:
+  ROUNDP( 
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLStockMD'] \
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales']
+    , 0 );
+
+# Rule 150 - Calc D Days - Feeder 120
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DaysD'] = N:
+  ROUNDP( 
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLStockD'] \ 
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales']
+    , 0 );
+
+# Rule 160 - Calc Market Days - Feeder 120
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'MarketDays'] = N:
+  ROUNDP( 
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'MarketStock'] \ 
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales']
+    , 0 );
+
+# Rule 170 - Calc Total Days - Feeder 120
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TotalDays'] = N:
+  ROUNDP( 
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TotalStock'] \
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales']
+    , 0 );
+
+FEEDERS;
+
+# Feeder 100 - Feeds Rule 120
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'ReadyToDist'] =>
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLDistMD'];
+
+# Feeder 110 - Feeds Rule 130
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetSales'] =>
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales'];
+
+# Feeder 120 - Feeds Rule 140, 150, 160, 170
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales'] =>
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DaysMD'], 
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DaysD'], 
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'MarketDays'], 
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TotalDays'];

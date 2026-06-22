@@ -1,0 +1,56 @@
+SKIPCHECK;
+
+FEEDERS;
+# ====EXTERNAL====#
+#Region ExternalCube 20-3MonthlyDistributionSeries
+
+# Feeder E001 - Rule 170 Cube 20-3MonthlyDistributionSeries
+['Day':'Day':'TotalDay','Kabupaten':'Kabupaten':'TotalKabupaten','Type':'Type':'TotalType','Color':'Color':'TotalColor','Dealer':'Dealer':'TotalDealer','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] =>
+  DB( '20-3MonthlyDistributionSeries', !Version, 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series, 'Sales M-1' );
+
+#EndRegion 
+
+#Region External Cube 20-4MonthlyDistributionType
+
+# Feeder E001 - Rule 170 Cube 20-4MonthlyDistributionType
+['Day':'Day':'TotalDay','Kabupaten':'Kabupaten':'TotalKabupaten','Color':'Color':'TotalColor','Dealer':'Dealer':'TotalDealer','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] =>
+  DB( '20-4MonthlyDistributionType', !Version, 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series,!Type, 'Sales M-1' );
+
+#EndRegion 
+
+
+#Region External Cube 20-5MonthlyDistributionTypeColor
+
+# Feeder E001 - Rule 170 Cube 20-5MonthlyDistributionTypeColor
+['Day':'Day':'TotalDay','Kabupaten':'Kabupaten':'TotalKabupaten','Dealer':'Dealer':'TotalDealer','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] =>
+  DB( '20-5MonthlyDistributionTypeColor', !Version, 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series,!Color, !Type, 'Sales M-1' );
+
+#EndRegion 
+
+
+#Region External Cube 20-6MonthlyDistributionKabupaten
+
+# Feeder E001 - Rule 150 Cube 20-6MonthlyDistributionKabupaten
+['Day':'Day':'TotalDay','Dealer':'Dealer':'TotalDealer','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] =>
+  DB( '20-6MonthlyDistributionKabupaten', !Version,
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Sales' );
+
+#EndRegion 
+
+
+#Region External Cube 20-7MonthlyDistributionDealer
+
+# Feeder E001 - Rule 150 Cube 20-7MonthlyDistributionDealer
+['Day':'Day':'TotalDay','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] =>
+  DB( '20-7MonthlyDistributionDealer', !Version,
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Kabupaten, !Series, !Color, !Type,!Dealer, 'Sales' );
+
+#EndRegion 

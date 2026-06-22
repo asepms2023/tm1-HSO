@@ -1,0 +1,20 @@
+{
+	"@type":"Chore",
+	"Name":"BackupData",
+	"StartTime":"2026-06-16T17:01Z",
+	"DSTSensitive":false,
+	"Active":true,
+	"ExecutionMode":"SingleCommit",
+	"Frequency":"P1DT00H00M00S",
+	"Tasks":
+	[
+		{
+			"Step":0,
+			"Parameters":[],
+			"Process":
+			{
+				"@id":"Processes('Admin-BackupData')"
+			}
+		}
+	]
+}

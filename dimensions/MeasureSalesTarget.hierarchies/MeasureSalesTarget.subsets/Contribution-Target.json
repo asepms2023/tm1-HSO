@@ -1,0 +1,20 @@
+{
+	"@type":"Subset",
+	"Name":"Contribution-Target",
+	"Alias":"DisplayName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureSalesTarget')/Hierarchies('MeasureSalesTarget')/Elements('Contribution%')"
+		},
+		{
+			"@id":"Dimensions('MeasureSalesTarget')/Hierarchies('MeasureSalesTarget')/Elements('ContrOverride%')"
+		},
+		{
+			"@id":"Dimensions('MeasureSalesTarget')/Hierarchies('MeasureSalesTarget')/Elements('ContrFinal%')"
+		},
+		{
+			"@id":"Dimensions('MeasureSalesTarget')/Hierarchies('MeasureSalesTarget')/Elements('SalesTarget')"
+		}
+	]
+}

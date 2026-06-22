@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"KabupatenName-L0",
+	"Alias":"KabupatenName",
+	"Expression":"{ORDER(TM1FILTERBYLEVEL(TM1SUBSETALL([Kabupaten].[Kabupaten]) , 0) , IIF([Kabupaten].[Kabupaten].CURRENTMEMBER.PROPERTIES(\"KabupatenName\") = \"\" , [Kabupaten].[Kabupaten].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\") , [Kabupaten].[Kabupaten].CURRENTMEMBER.PROPERTIES(\"KabupatenName\")) , BASC)}"
+}

@@ -1,0 +1,28 @@
+{
+	"@type":"Process",
+	"Name":"zDisplayName-Subset",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"zDisplayName-Subset.ti",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"TM1DimensionSubset",
+		"dataSourceNameForClient":"}Dimensions:}Dimensions",
+		"dataSourceNameForServer":"}Dimensions:}Dimensions",
+		"subset":"All"
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"vDimensions",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

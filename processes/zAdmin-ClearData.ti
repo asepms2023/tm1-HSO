@@ -1,0 +1,5 @@
+#region Prolog
+
+# sCubeName = '10-2SalesTargetKabupaten';
+# CubeClearData( sCubeName );
+#endregion

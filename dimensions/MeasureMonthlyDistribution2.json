@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureMonthlyDistribution2",
+	"Hierarchies@Code.links":
+	[
+		"MeasureMonthlyDistribution2.hierarchies/MeasureMonthlyDistribution2.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')"
+	}
+}

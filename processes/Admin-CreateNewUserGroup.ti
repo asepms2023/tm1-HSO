@@ -1,0 +1,31 @@
+#region Prolog
+
+## Validate Parameter
+IF(TRIM(pNewGroup) @= '');
+  ProcessQuit;
+EndIf;
+
+sDimName = '}Groups';
+IF(DIMIX('}Groups', pNewGroup ) <> 0);
+  ProcessQuit;
+EndIf;
+
+## Add New Group 
+AddGroup(pNewGroup);
+#endregion
+#region Epilog
+
+## Update Default Subset for }Groups
+sSubsetName = 'Default';
+if (SubsetExists( sDimName, sSubsetName ) = 0); 
+    SubsetCreate( sDimName, sSubsetName ); 
+else;
+    SubsetDeleteAllElements( sDimName, sSubsetName );
+endif;
+
+sMDX = '{ORDER(EXCEPT([}Groups].[}Groups].MEMBERS , {[}Groups].[}Groups].[ADMIN],[}Groups].[}Groups].[SecurityAdmin],[}Groups].[}Groups].[DataAdmin],[}Groups].[}Groups].[OperationsAdmin]} , ALL) , [}Groups].[}Groups].CURRENTMEMBER.PROPERTIES("MEMBER_NAME") , BASC)}';
+SubsetMDXSet( sDimName, sSubsetName, sMDX );
+SubsetMDXSet( sDimName, sSubsetName, '' );
+
+
+#endregion

@@ -1,0 +1,14 @@
+{
+	"@type":"Dimension",
+	"Name":"Series",
+	"AllLeavesHierarchyName":"Leaves",
+	"Hierarchies@Code.links":
+	[
+		"Series.hierarchies/Series.json",
+		"Series.hierarchies/Segment.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('Series')/Hierarchies('Series')"
+	}
+}

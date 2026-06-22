@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureControlPanel",
+	"Hierarchies@Code.links":
+	[
+		"MeasureControlPanel.hierarchies/MeasureControlPanel.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureControlPanel')/Hierarchies('MeasureControlPanel')"
+	}
+}

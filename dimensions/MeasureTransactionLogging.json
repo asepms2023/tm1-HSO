@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureTransactionLogging",
+	"Hierarchies@Code.links":
+	[
+		"MeasureTransactionLogging.hierarchies/MeasureTransactionLogging.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureTransactionLogging')/Hierarchies('MeasureTransactionLogging')"
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureRekapPerSeries",
+	"Hierarchies@Code.links":
+	[
+		"MeasureRekapPerSeries.hierarchies/MeasureRekapPerSeries.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureRekapPerSeries')/Hierarchies('MeasureRekapPerSeries')"
+	}
+}

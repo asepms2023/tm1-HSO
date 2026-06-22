@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"Day",
+	"Expression":"{EXCEPT([Day].[Day].MEMBERS , {[Day].[Day].[NoDay]})}"
+}

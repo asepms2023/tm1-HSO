@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureAssumptionByMD",
+	"Hierarchies@Code.links":
+	[
+		"MeasureAssumptionByMD.hierarchies/MeasureAssumptionByMD.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureAssumptionByMD')/Hierarchies('MeasureAssumptionByMD')"
+	}
+}

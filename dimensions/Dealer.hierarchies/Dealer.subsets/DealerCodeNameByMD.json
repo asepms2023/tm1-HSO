@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"DealerCodeNameByMD",
+	"Alias":"DealerCodeName",
+	"Expression":"{[Dealer].[Dealer].[TotalDealer],ORDER(FILTER(TM1FILTERBYLEVEL(TM1SUBSETALL([Dealer]) , 0) , [01-MappingDealerPolreg].([MeasureMappingDealerPolreg].[Mapping]) > 0) , IIF([Dealer].[Dealer].CURRENTMEMBER.PROPERTIES(\"DealerName\") = \"\" , [Dealer].[Dealer].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\") , [Dealer].[Dealer].CURRENTMEMBER.PROPERTIES(\"DealerName\")) , BASC)}"
+}

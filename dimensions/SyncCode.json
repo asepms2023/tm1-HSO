@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"SyncCode",
+	"Hierarchies@Code.links":
+	[
+		"SyncCode.hierarchies/SyncCode.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('SyncCode')/Hierarchies('SyncCode')"
+	}
+}

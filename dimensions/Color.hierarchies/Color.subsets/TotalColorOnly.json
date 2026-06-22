@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"TotalColorOnly",
+	"Alias":"MEMBER_NAME",
+	"Expression":"{DRILLUPMEMBER(ORDER(DRILLDOWNMEMBER({[Color].[Color].[TotalColor]} , {[Color].[Color].[TotalColor]} , RECURSIVE) , [Color].[Color].CURRENTMEMBER.PROPERTIES(\"MEMBER_NAME\") , ASC) , {[Color].[Color].[TotalColor]})}"
+}

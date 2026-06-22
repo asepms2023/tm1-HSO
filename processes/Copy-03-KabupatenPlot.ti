@@ -1,0 +1,122 @@
+#region Prolog
+
+## Declare Variables
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+sCubeSource = '01-MappingDealerPolreg';
+sCubeDestination = '03-KabupatenPlot';
+
+
+sSourceViewName = 'zS_' | sProcessName | '_' | sUser;
+sSourceSubsetName = 'zS_' | sProcessName | '_' | sUser;
+sDestinationViewName = 'zD_' | sProcessName | '_' | sUser;
+sDestinationSubsetName = 'zD_' | sProcessName | '_' | sUser;
+
+## Delete Previous Data
+## Set up View Name and Subset for Zero Out
+sCubeName = sCubeDestination;
+If( ViewExists( sCubeName, sDestinationViewName) <> 0);
+     ViewDestroy( sCubeName, sDestinationViewName);
+EndIf;
+ViewCreate( sCubeName, sDestinationViewName, 1);
+
+nDimensionIndex = 1;
+While( TabDim( sCubeName, nDimensionIndex) @<>'');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If(SubsetExists( sDimensionName, sDestinationSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sDestinationSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sDestinationSubsetName, 1);
+     EndIf;
+
+     If( sDimensionName @= '' );
+	 ##No Action
+     ElseIf( sDimensionName @= 'Year' );
+          sElementName = pYear;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Month' );
+          sElementName = pMonth;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Day' );
+          sElementName = pDay;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MainDealer' );
+         sElementName = pMainDealer;
+         SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MeasurePlotting' );
+          sElementName = 'Plot';
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     Else;
+         sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
+         SubsetMDXSet( sDimensionName, sDestinationSubsetName, sMDX );
+     EndIf;
+     ViewSubsetAssign( sCubeName, sDestinationViewName, sDimensionName, sDestinationSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+
+## View zero Out ##
+ViewZeroOut( sCubeName, sDestinationViewName);
+
+
+## Create View As Data Source
+## Set up View Name and Subset as Data Source
+sCubeName = sCubeSource;
+If( ViewExists( sCubeName, sSourceViewName) <> 0);
+     ViewDestroy( sCubeName, sSourceViewName);
+EndIf;
+ViewCreate( sCubeName, sSourceViewName, 1);
+
+nDimensionIndex =1;
+While( TabDim( sCubeName, nDimensionIndex) @<> '');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If( SubsetExists( sDimensionName, sSourceSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sSourceSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sSourceSubsetName, 1);
+     EndIf;
+
+     If( sDimensionName @= '' );
+	 ##no action
+
+     ElseIf( sDimensionName @= 'Year' );
+          sElementName = pYear;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Month' );
+          sElementName = pMonth;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MainDealer' );
+         sElementName = pMainDealer;
+         SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MeasureMappingDealerPolreg' );
+          sElementName = 'Mapping';
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     Else;
+         sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
+         SubsetMDXSet( sDimensionName, sSourceSubsetName, sMDX );
+     EndIf;
+     ViewSubsetAssign( sCubeName, sSourceViewName, sDimensionName, sSourceSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+
+ViewExtractSkipCalcsSet (sCubeName, sSourceViewName, 0);
+ViewExtractSkipZeroesSet (sCubeName, sSourceViewName, 1);
+ViewExtractSkipRuleValuesSet (sCubeName, sSourceViewName, 0);
+
+DataSourceType = 'View';
+DataSourceNameForServer = sCubeName;
+DataSourceCubeview = sSourceViewName;
+
+#endregion
+#region Data
+
+if (CellIsUpdateable( sCubeDestination, pYear, pMonth, pDay, pMainDealer, vKabupaten, vDealer, 'Plot' ) <> 0);
+    CellPutN( vValue, sCubeDestination, pYear, pMonth, pDay, pMainDealer, vKabupaten, vDealer, 'Plot');
+endif;
+
+
+#endregion

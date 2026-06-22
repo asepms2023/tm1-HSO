@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"MeasureMappingDealerPolreg",
+	"Alias":"DisplayName",
+	"Expression":"{[MeasureMappingDealerPolreg].[MeasureMappingDealerPolreg].MEMBERS}"
+}

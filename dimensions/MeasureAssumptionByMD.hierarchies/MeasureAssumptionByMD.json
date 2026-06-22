@@ -1,0 +1,15 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureAssumptionByMD",
+	"Elements":
+	[
+		{
+			"Name":"Fulfillment%",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureAssumptionByMD.subsets/Fulfillment%.json"
+	]
+}

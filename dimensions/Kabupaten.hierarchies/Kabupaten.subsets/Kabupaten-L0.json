@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"Kabupaten-L0",
+	"Expression":"{ORDER(TM1FILTERBYLEVEL(TM1SUBSETALL([Kabupaten].[Kabupaten]) , 0) , [Kabupaten].[Kabupaten].CURRENTMEMBER.PROPERTIES(\"MEMBER_NAME\") , BASC)}"
+}

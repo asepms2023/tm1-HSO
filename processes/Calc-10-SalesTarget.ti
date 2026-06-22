@@ -1,0 +1,36 @@
+#region Prolog
+
+sProcessName = 'Calc-10-2-SalesTargetKabupaten-3M';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer,
+	'pYear', pYear,
+	'pMonth', pMonth );
+
+
+sProcessName = 'Calc-10-3-SalesTargetSeries-3M';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer,
+	'pYear', pYear,
+	'pMonth', pMonth );
+
+
+sProcessName = 'Calc-10-4-SalesTargetType-3M';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer,
+	'pYear', pYear,
+	'pMonth', pMonth );
+
+
+sProcessName = 'Calc-10-5-SalesTargetColor-3M';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer,
+	'pYear', pYear,
+	'pMonth', pMonth );
+
+
+sProcessName = 'Calc-10-6-SalesTargetDealer-3M';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer,
+	'pYear', pYear,
+	'pMonth', pMonth );
+#endregion

@@ -1,0 +1,52 @@
+{
+	"@type":"MDXView",
+	"Name":"Konfirmasi-DDS-AHM",
+	"MDX@Code.link":"Konfirmasi-DDS-AHM.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureTransactionLogging].[MeasureTransactionLogging]" : "DisplayName",
+			"[TransactionRecord].[TransactionRecord]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[Day].[Day]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "NoDay"
+			},
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealerCodeName-L0"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Day].[Day]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureTransactionLogging].[MeasureTransactionLogging]" : false,
+			"[Month].[Month]" : false,
+			"[TransactionRecord].[TransactionRecord]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

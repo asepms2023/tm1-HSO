@@ -1,0 +1,12 @@
+{
+	"@type":"Process",
+	"Name":"Subset-CurrentPeriod",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Subset-CurrentPeriod.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[]
+}

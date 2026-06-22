@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"Control",
+	"Alias":"DisplayName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureSalesTarget')/Hierarchies('MeasureSalesTarget')/Elements('Control')"
+		}
+	]
+}

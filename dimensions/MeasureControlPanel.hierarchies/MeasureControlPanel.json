@@ -1,0 +1,19 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureControlPanel",
+	"Elements":
+	[
+		{
+			"Name":"String",
+			"Type":"String"
+		},
+		{
+			"Name":"Numeric",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureControlPanel.subsets/MeasureControlPanel.json"
+	]
+}

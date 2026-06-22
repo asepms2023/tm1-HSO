@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"MonthlyTransactionRecords",
+	"Expression":"{FILTER(TM1SUBSETALL([TransactionRecord].[TransactionRecord]) , (IIF([TransactionRecord].[TransactionRecord].CURRENTMEMBER.PROPERTIES(\"FlagMonthly\") = \"\" , 0.0 , STRTOVALUE([TransactionRecord].[TransactionRecord].CURRENTMEMBER.PROPERTIES(\"FlagMonthly\"))) = 1))}"
+}

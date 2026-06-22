@@ -1,0 +1,35 @@
+{
+	"@type":"MDXView",
+	"Name":"MappingPolregDealer",
+	"MDX@Code.link":"MappingPolregDealer.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[Dealer].[Dealer]" : "DealerCodeName",
+			"[Kabupaten].[Kabupaten]" : "KabupatenName",
+			"[MeasureMappingDealerPolreg].[MeasureMappingDealerPolreg]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealer-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Dealer].[Dealer]" : false,
+			"[Kabupaten].[Kabupaten]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureMappingDealerPolreg].[MeasureMappingDealerPolreg]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

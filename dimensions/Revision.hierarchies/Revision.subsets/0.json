@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"0",
+	"Alias":"MEMBER_NAME",
+	"Expression":"{{[Revision].[Revision].[0]}}"
+}

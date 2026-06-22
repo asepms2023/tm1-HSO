@@ -1,0 +1,157 @@
+#region Prolog
+
+# Declare Variables
+
+# sDimDealer = 'Dealer';
+sDimMainDealer = 'zMainDealers';
+sTotalMainDealer = 'TotalMainDealer';
+sAttrDirectParent = 'DirectParent';
+
+if (DimensionExists( sDimMainDealer ) = 0); 
+    DimensionCreate( sDimMainDealer ); 
+endif;
+if (DIMIX( sDimMainDealer, sTotalMainDealer ) = 0); 
+    DimensionElementInsert( sDimMainDealer, '', sTotalMainDealer, 'C' ); 
+    AttrInsert( sDimMainDealer, '', sAttrDirectParent, 'S' );
+endif;
+
+#endregion
+#region Metadata
+
+# # --- Insert Element Dealer---
+# IF( vDealerCode @<> '' & vStatus = 1 );
+#     IF( DIMIX( sDimDealer, vDealerCode ) = 0 );
+#         # DimensionElementInsert( sDimDealer, '', vDealerCode, 'N' );
+#         DimensionElementComponentAdd( sDimDealer, 'TotalDealer', vDealerCode, 1 );
+#     ENDIF;
+# ENDIF;
+
+
+IF( vMainDealerCode @<> '' & vStatus = 1 );
+    # Define New Parent QQ/ SemiQQ
+    sParentQQ = vMainDealerCode | ' Total';
+    
+    IF(vFlagQQ @= 'Reguler');
+        # Add New Reguler Main Dealer
+        IF(DIMIX(sDimMainDealer, vMainDealerCode) = 0);
+            DimensionElementComponentAdd( sDimMainDealer, sTotalMainDealer, vMainDealerCode, 1 );
+        ENDIF;
+    ELSE;
+        # Add Parent QQ
+        IF(DIMIX(sDimMainDealer, sParentQQ) = 0);
+            DimensionElementComponentAdd( sDimMainDealer, sTotalMainDealer, sParentQQ, 1 );
+        ENDIF;
+        # Update Existing Hierarchy by Adding QQ Main Dealer
+        IF(ELISANC(sDimMainDealer, sParentQQ, vMainDealerCode) = 0);
+            DimensionElementComponentAdd( sDimMainDealer, sParentQQ, vMainDealerCode, 1 );
+        ENDIF;
+        # Add QQ / Semi QQ Main Dealer 
+        sMainDealerQQ = vMainDealerCode | '-' | vFlagQQ | '-' | vAreaQQ;
+        IF(DIMIX(sDimMainDealer, sMainDealerQQ) = 0);
+            DimensionElementComponentAdd( sDimMainDealer, sParentQQ, sMainDealerQQ, 1 );
+        ENDIF;
+        # Prevent Double, Remove Element From Main Total
+        IF(ELPAR(sDimMainDealer, vMainDealerCode, 1) @= sTotalMainDealer);
+            DimensionElementComponentDelete( sDimMainDealer, sTotalMainDealer, vMainDealerCode );
+        ENDIF;
+    ENDIF;
+    
+    ##Add Element Main Dealer QQ / Semi QQ
+    # IF(vFlagQQ @<> 'Reguler');
+    #     sMainDealerQQ = vMainDealerCode | '-' | vFlagQQ | '-' | vAreaQQ;
+    #     DimensionElementComponentAdd( sDimMainDealer, sTotal, sMainDealerQQ, 1 );
+    # ENDIF;
+    
+#     # Flag = Reguler
+#     IF( vFlagQQ @= 'Reguler' );
+#         # Cek vMainDealerCode di Parent sTotal
+#         IF( DIMIX( sDimMainDealer, sTotal ) > 0 );
+#             # Jika sTotal ada, cek vMainDealerCode
+#             IF( ELISANC( sDimMainDealer, sTotal, vMainDealerCode ) = 0 );
+#                 # Insert vMainDealerCode di sTotal
+#                 DimensionElementComponentAdd( sDimMainDealer, sTotal, vMainDealerCode, 1 );
+#             ENDIF;
+#         ELSE;
+#             # Jika belum ada sTotal,
+#             IF( DIMIX( sDimMainDealer, vMainDealerCode ) = 0 );
+#                 # Insert di sTotalMainDealer
+#                 DimensionElementComponentAdd( sDimMainDealer, sTotalMainDealer, vMainDealerCode, 1 );
+#             ENDIF;
+#         ENDIF;
+#     ELSE;
+#         # FlagQQ = QQ atau SemiQQ
+#         # Insert Parent sTotal
+#         IF( DIMIX( sDimMainDealer, sTotal ) = 0 );
+#             DimensionElementInsert( sDimMainDealer, '', sTotal, 'C' );
+#             # Insert Parent sTotal ke sTotalMainDealer
+#             DimensionElementComponentAdd( sDimMainDealer, sTotalMainDealer, sTotal, 1 );
+#         ENDIF;
+#         # pindahkan vMainDealerCode di sTotalMainDealer ke sTotal
+#         IF( DIMIX( sDimMainDealer, vMainDealerCode ) = 0 );
+#             # jika belum ada, insert vmaindealercode ke sTotal
+#             DimensionElementComponentAdd( sDimMainDealer, sTotal, vMainDealerCode, 1 );
+#         ELSE;
+#             # 
+#             IF( ELISANC( sDimMainDealer, sTotal, vMainDealerCode ) = 0 );
+#                 DimensionElementComponentDelete( sDimMainDealer, sTotalMainDealer, vMainDealerCode );
+#                 DimensionElementComponentAdd( sDimMainDealer, sTotal, vMainDealerCode, 1 );
+#             ENDIF;
+#         ENDIF;
+#         # Define vMainDealerCode untuk QQ/ SemiQQ
+#         sNewElement = vMainDealerCode | '-' | vFlagQQ | '-' | vAreaQQ;
+#         IF( DIMIX( sDimMainDealer, sNewElement ) = 0 );
+#             # Insert
+#             DimensionElementComponentAdd( sDimMainDealer, sTotal, sNewElement, 1 );
+#         ENDIF;
+#     ENDIF;
+ENDIF;
+#endregion
+#region Data
+
+
+# Jika Status bukan 1, maka skip
+IF( vStatus <> 1 );
+    ItemSkip;
+ENDIF;
+
+
+
+# # --- Attribute Dealer ---
+# AttrPutS( vMainDealerCode, sDimDealer, vDealerCode, 'MainDealerCode' );
+# AttrPutS( vMainDealerName, sDimDealer, vDealerCode, 'MainDealerName' );
+# AttrPutS( vMainDealerCodeHSO, sDimDealer, vDealerCode, 'MainDealerCodeHSO' );
+# AttrPutS( vDealerName, sDimDealer, vDealerCode, 'DealerName' );
+# AttrPutS( sDealerCodeName, sDimDealer, vDealerCode, 'DealerCodeName' );
+# AttrPutS( vDealerAHMCode, sDimDealer, vDealerCode, 'DealerAHMCode' );
+# AttrPutS( vGroupDealerCode, sDimDealer, vDealerCode, 'GroupDealerCode' );
+# AttrPutS( vGroupDealerName, sDimDealer, vDealerCode, 'GroupDealerName' );
+# AttrPutS( vTypeChannel,sDimDealer, vDealerCode, 'TypeChannel' );
+# AttrPutS( vAreaQQ, sDimDealer, vDealerCode, 'AreaQQ' );
+# AttrPutS( vIsSemiQQ, sDimDealer, vDealerCode, 'IsSemiQQ' );
+# AttrPutS( vFlagQQ, sDimDealer, vDealerCode, 'FlagQQ' );
+
+# sTotal = vMainDealerCode | ' Total';
+# sNewElement = vMainDealerCode | '-' | vFlagQQ | '-' | vAreaQQ;
+# sMainDealerCodeName = vMainDealerCode | ' - ' | vMainDealerName;
+
+# IF( vFlagQQ @= 'Reguler' );
+#     AttrPutS( vMainDealerName, sDimMainDealer, vMainDealerCode, 'MainDealerName' );
+#     AttrPutS( sMainDealerCodeName, sDimMainDealer, vMainDealerCode, 'MainDealerCodeName' );
+#     AttrPutS( vAreaQQ, sDimMainDealer, vMainDealerCode, 'AreaQQ' );
+#     AttrPutS( vIsSemiQQ, sDimMainDealer, vMainDealerCode, 'IsSemiQQ' );
+#     AttrPutS( vFlagQQ, sDimMainDealer, vMainDealerCode, 'DistType' );
+# ELSE;
+#     sMainDealerNameQQ = vMainDealerName | ' ' | vAreaQQ;
+#     sMainDealerCodeNameQQ = vMainDealerCode | ' - ' | sMainDealerNameQQ;
+
+#     AttrPutS( sMainDealerNameQQ, sDimMainDealer, sNewElement, 'MainDealerName' );
+#     AttrPutS( sMainDealerCodeNameQQ, sDimMainDealer, sNewElement, 'MainDealerCodeName' );
+#     AttrPutS( vAreaQQ, sDimMainDealer, sNewElement, 'AreaQQ' );
+#     AttrPutS( vIsSemiQQ, sDimMainDealer, sNewElement, 'IsSemiQQ' );
+#     AttrPutS( vFlagQQ, sDimMainDealer, sNewElement, 'DistType' );
+# ENDIF;
+
+#endregion
+#region Epilog
+# ExecuteProcess( 'Hierarchy-DealerGroupDealer' );
+#endregion

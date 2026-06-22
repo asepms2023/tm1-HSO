@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasurePC-AHM",
+	"Hierarchies@Code.links":
+	[
+		"MeasurePC-AHM.hierarchies/MeasurePC-AHM.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasurePC-AHM')/Hierarchies('MeasurePC-AHM')"
+	}
+}

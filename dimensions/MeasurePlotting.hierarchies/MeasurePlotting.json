@@ -1,0 +1,15 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasurePlotting",
+	"Elements":
+	[
+		{
+			"Name":"Plot",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasurePlotting.subsets/Plot.json"
+	]
+}

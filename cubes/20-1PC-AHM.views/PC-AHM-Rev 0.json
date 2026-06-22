@@ -1,0 +1,53 @@
+{
+	"@type":"MDXView",
+	"Name":"PC-AHM-Rev 0",
+	"MDX@Code.link":"PC-AHM-Rev 0.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[Revision].[Revision]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealerCodeName-L0"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Revision].[Revision]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "0"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Color].[Color]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasurePC-AHM].[MeasurePC-AHM]" : false,
+			"[Month].[Month]" : false,
+			"[Revision].[Revision]" : false,
+			"[Series].[Series]" : false,
+			"[Type].[Type]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

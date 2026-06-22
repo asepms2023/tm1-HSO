@@ -1,0 +1,40 @@
+{
+	"@type":"MDXView",
+	"Name":"PeriodControl",
+	"MDX@Code.link":"PeriodControl.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[Day].[Day]" : "MEMBER_NAME",
+			"[MeasureCalendarControl].[MeasureCalendarControl]" : "MEMBER_NAME",
+			"[Year].[Year]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[Day].[Day]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "NoDay"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Day].[Day]" : false,
+			"[MeasureCalendarControl].[MeasureCalendarControl]" : false,
+			"[Month].[Month]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

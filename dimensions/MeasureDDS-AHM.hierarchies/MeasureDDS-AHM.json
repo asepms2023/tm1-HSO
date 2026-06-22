@@ -1,0 +1,21 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureDDS-AHM",
+	"Elements":
+	[
+		{
+			"Name":"DDS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"InTransit",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureDDS-AHM.subsets/DDS.json",
+		"MeasureDDS-AHM.subsets/InTransit.json",
+		"MeasureDDS-AHM.subsets/MeasureDDS-AHM.json"
+	]
+}

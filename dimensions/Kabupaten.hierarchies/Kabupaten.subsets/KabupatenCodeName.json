@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"KabupatenCodeName",
+	"Alias":"KabupatenCodeName",
+	"Expression":"{ORDER(DRILLDOWNMEMBER({[Kabupaten].[Kabupaten].[TotalKabupaten]} , {[Kabupaten].[Kabupaten].[TotalKabupaten]} , RECURSIVE) , IIF([Kabupaten].[Kabupaten].CURRENTMEMBER.PROPERTIES(\"KabupatenCodeName\")=\"\", [Kabupaten].[Kabupaten].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\"), [Kabupaten].[Kabupaten].CURRENTMEMBER.PROPERTIES(\"KabupatenCodeName\")) , ASC)}"
+}

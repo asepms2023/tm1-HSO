@@ -1,0 +1,27 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureTransactionLogging",
+	"Elements":
+	[
+		{
+			"Name":"Flag",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DateTime",
+			"Type":"String"
+		},
+		{
+			"Name":"User",
+			"Type":"String"
+		},
+		{
+			"Name":"Revision",
+			"Type":"String"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureTransactionLogging.subsets/MeasureTransactionLogging.json"
+	]
+}

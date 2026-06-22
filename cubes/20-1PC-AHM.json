@@ -1,0 +1,39 @@
+{
+	"@type":"Cube",
+	"Name":"20-1PC-AHM",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Revision')"
+		},
+		{
+			"@id":"Dimensions('Series')"
+		},
+		{
+			"@id":"Dimensions('Color')"
+		},
+		{
+			"@id":"Dimensions('Type')"
+		},
+		{
+			"@id":"Dimensions('MeasurePC-AHM')"
+		}
+	],
+	"Rules@Code.link":"20-1PC-AHM.rules",
+	"Views@Code.links":
+	[
+		"20-1PC-AHM.views/PC-AHM.json",
+		"20-1PC-AHM.views/PC-AHM-Rev 0.json",
+		"20-1PC-AHM.views/zDummy(AS)PC-AHM.json",
+		"20-1PC-AHM.views/zPC-AHM.json"
+	]
+}

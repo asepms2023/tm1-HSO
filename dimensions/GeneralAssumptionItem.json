@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"GeneralAssumptionItem",
+	"Hierarchies@Code.links":
+	[
+		"GeneralAssumptionItem.hierarchies/GeneralAssumptionItem.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('GeneralAssumptionItem')/Hierarchies('GeneralAssumptionItem')"
+	}
+}

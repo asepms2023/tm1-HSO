@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"Version-L0",
+	"Alias":"MEMBER_NAME",
+	"Expression":"{EXCEPT(TM1FILTERBYLEVEL(TM1SUBSETALL([Version].[Version]) , 0) , {[Version].[Version].[STAR]})}"
+}

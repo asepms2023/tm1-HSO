@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureDistIndentMD",
+	"Hierarchies@Code.links":
+	[
+		"MeasureDistIndentMD.hierarchies/MeasureDistIndentMD.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureDistIndentMD')/Hierarchies('MeasureDistIndentMD')"
+	}
+}

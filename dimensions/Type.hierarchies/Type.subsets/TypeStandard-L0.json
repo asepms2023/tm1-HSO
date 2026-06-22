@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"TypeStandard-L0",
+	"Expression":"{FILTER(FILTER(TM1FILTERBYLEVEL(TM1SUBSETALL([Type]) , 0) , [01-MappingCatalogue].([Color].[TotalColor],[MeasureMappingCatalogue].[Mapping]) > 0) , ([Type].[Type].CURRENTMEMBER.PROPERTIES(\"UnitVariantStandar\") = \"\"))}"
+}

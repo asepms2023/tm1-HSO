@@ -1,0 +1,519 @@
+{
+	"@type":"Hierarchy",
+	"Name":"Segment",
+	"Elements":
+	[
+		{
+			"Name":"TotalSeries-bySegment",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"AT",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"ADV 160 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FORZA SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PCX 150 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PCX 160 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PCX SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"STYLO 160 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"VARIO 160 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AT HIGH",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"SPORT",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"ADV 750 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CB 500 F SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CB 500 X SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CB650 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CBR 1000 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CBR 250 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CBR 500 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CBR 600 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CMX 1100 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CMX 500 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CRF 1100 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CRF 250 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CT 125 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GOLD WING SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TRANSALP SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"XL 750 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Z125 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SPORT HIGH",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"BEAT SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GENIO SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AT LOW",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"CUB",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"C 125 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ST 125 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ST125 DAX SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SUPRA GTR SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CUB HIGH",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"CB 150 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CB 150 X SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CBR 150 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CRF 150 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SPORT MID",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"CUV SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EM1 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ICON SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EV",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"REVO SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CUB LOW",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"SCOOPY SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"VARIO 125 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AT MID",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"SONIC SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"VERZA SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SPORT LOW",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"SUPRA 125 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CUB MID",
+			"Type":"Consolidated"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"TotalSeries-bySegment",
+			"ComponentName":"AT",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries-bySegment",
+			"ComponentName":"SPORT",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries-bySegment",
+			"ComponentName":"CUB",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries-bySegment",
+			"ComponentName":"EV",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT",
+			"ComponentName":"AT HIGH",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT",
+			"ComponentName":"AT LOW",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT",
+			"ComponentName":"AT MID",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT HIGH",
+			"ComponentName":"ADV 160 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT HIGH",
+			"ComponentName":"FORZA SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT HIGH",
+			"ComponentName":"PCX 150 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT HIGH",
+			"ComponentName":"PCX 160 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT HIGH",
+			"ComponentName":"PCX SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT HIGH",
+			"ComponentName":"STYLO 160 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT HIGH",
+			"ComponentName":"VARIO 160 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT",
+			"ComponentName":"SPORT HIGH",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT",
+			"ComponentName":"SPORT MID",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT",
+			"ComponentName":"SPORT LOW",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"ADV 750 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"CB 500 F SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"CB 500 X SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"CB650 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"CBR 1000 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"CBR 250 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"CBR 500 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"CBR 600 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"CMX 1100 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"CMX 500 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"CRF 1100 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"CRF 250 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"CT 125 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"GOLD WING SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"TRANSALP SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"XL 750 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT HIGH",
+			"ComponentName":"Z125 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT LOW",
+			"ComponentName":"BEAT SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT LOW",
+			"ComponentName":"GENIO SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"CUB",
+			"ComponentName":"CUB HIGH",
+			"Weight":1
+		},
+		{
+			"ParentName":"CUB",
+			"ComponentName":"CUB LOW",
+			"Weight":1
+		},
+		{
+			"ParentName":"CUB",
+			"ComponentName":"CUB MID",
+			"Weight":1
+		},
+		{
+			"ParentName":"CUB HIGH",
+			"ComponentName":"C 125 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"CUB HIGH",
+			"ComponentName":"ST 125 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"CUB HIGH",
+			"ComponentName":"ST125 DAX SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"CUB HIGH",
+			"ComponentName":"SUPRA GTR SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT MID",
+			"ComponentName":"CB 150 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT MID",
+			"ComponentName":"CB 150 X SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT MID",
+			"ComponentName":"CBR 150 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT MID",
+			"ComponentName":"CRF 150 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"EV",
+			"ComponentName":"CUV SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"EV",
+			"ComponentName":"EM1 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"EV",
+			"ComponentName":"ICON SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"CUB LOW",
+			"ComponentName":"REVO SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT MID",
+			"ComponentName":"SCOOPY SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"AT MID",
+			"ComponentName":"VARIO 125 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT LOW",
+			"ComponentName":"SONIC SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"SPORT LOW",
+			"ComponentName":"VERZA SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"CUB MID",
+			"ComponentName":"SUPRA 125 SERIES",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":[]
+}

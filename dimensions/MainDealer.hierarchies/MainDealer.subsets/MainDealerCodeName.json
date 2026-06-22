@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"MainDealerCodeName",
+	"Alias":"MainDealerCodeName",
+	"Expression":"{ORDER(DRILLDOWNMEMBER({[MainDealer].[MainDealer].[TotalMainDealer]} , {[MainDealer].[MainDealer].[TotalMainDealer]} , RECURSIVE) , IIF([MainDealer].[MainDealer].CURRENTMEMBER.PROPERTIES(\"MainDealerCodeName\")=\"\", [MainDealer].[MainDealer].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\"), [MainDealer].[MainDealer].CURRENTMEMBER.PROPERTIES(\"MainDealerCodeName\")) , ASC)}"
+}

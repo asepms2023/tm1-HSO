@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"KabupatenName",
+	"Alias":"KabupatenName",
+	"Expression":"{ORDER([Kabupaten].[Kabupaten].MEMBERS , IIF([Kabupaten].[Kabupaten].CURRENTMEMBER.PROPERTIES(\"KabupatenName\")=\"\", [Kabupaten].[Kabupaten].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\"), [Kabupaten].[Kabupaten].CURRENTMEMBER.PROPERTIES(\"KabupatenName\")) , ASC)}"
+}

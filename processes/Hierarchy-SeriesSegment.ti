@@ -1,0 +1,45 @@
+#region Prolog
+
+sDim = 'Series';
+sHierarchyName = 'Segment';
+sMainTotal = 'TotalSeries-bySegment';
+
+IF( HierarchyExists( sDim, sHierarchyName ) <> 0 );
+    HierarchyDeleteAllElements( sDim, sHierarchyName );
+ELSE;
+    HierarchyCreate( sDim, sHierarchyName );
+ENDIF;
+
+HierarchyElementInsert( sDim, sHierarchyName, '', sMainTotal, 'C' );
+
+#endregion
+#region Metadata
+
+
+sGroupSegment = CellGetS( '}ElementAttributes_Series', vSeries, 'Segment' );
+sGroupSubSegment = CellGetS( '}ElementAttributes_Series', vSeries, 'SubSegment' );
+
+IF( ElementIsAncestor( sDim, sHierarchyName, sMainTotal, sGroupSegment ) = 0 );
+    HierarchyElementInsert( sDim, sHierarchyName, '', sGroupSegment, 'C' );
+    HierarchyElementComponentAdd( sDim, sHierarchyName, sMainTotal, sGroupSegment, 1 );
+ENDIF;
+
+# Cek apa subgegment sama dengan Segment
+IF( sGroupSubSegment @<> sGroupSegment );
+    # subsegment beda, insert subsegment dibawah segment
+    IF( ElementIsAncestor( sDim, sHierarchyName, sGroupSegment, sGroupSubSegment ) = 0 );
+        HierarchyElementInsert( sDim, sHierarchyName, '', sGroupSubSegment, 'C' );
+        HierarchyElementComponentAdd( sDim, sHierarchyName, sGroupSegment, sGroupSubSegment, 1 );
+    ENDIF;
+    # Series child subsegment
+    HierarchyElementComponentAdd( sDim, sHierarchyName, sGroupSubSegment, vSeries, 1 );
+ELSE;
+    # subsegment = segment, series child segment
+    HierarchyElementComponentAdd( sDim, sHierarchyName, sGroupSegment, vSeries, 1 );
+ENDIF;
+
+
+#endregion
+#region Data
+
+#endregion

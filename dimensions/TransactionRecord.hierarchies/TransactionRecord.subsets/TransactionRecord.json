@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"TransactionRecord",
+	"Expression":"{[TransactionRecord].[TransactionRecord].MEMBERS}"
+}

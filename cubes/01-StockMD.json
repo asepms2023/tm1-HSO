@@ -1,0 +1,36 @@
+{
+	"@type":"Cube",
+	"Name":"01-StockMD",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('Day')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Series')"
+		},
+		{
+			"@id":"Dimensions('Type')"
+		},
+		{
+			"@id":"Dimensions('Color')"
+		},
+		{
+			"@id":"Dimensions('MeasureStockMD')"
+		}
+	],
+	"Rules@Code.link":"01-StockMD.rules",
+	"Views@Code.links":
+	[
+		"01-StockMD.views/StockMD.json"
+	]
+}

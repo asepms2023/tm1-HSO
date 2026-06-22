@@ -1,0 +1,14 @@
+{
+	"@type":"Subset",
+	"Name":"CalendarControl",
+	"Alias":"DisplayName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureCalendarControl')/Hierarchies('MeasureCalendarControl')/Elements('DayNo')"
+		},
+		{
+			"@id":"Dimensions('MeasureCalendarControl')/Hierarchies('MeasureCalendarControl')/Elements('Day')"
+		}
+	]
+}

@@ -1,0 +1,15 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureStockDealer",
+	"Elements":
+	[
+		{
+			"Name":"QtyOnHand",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureStockDealer.subsets/MeasureStockDealer.json"
+	]
+}

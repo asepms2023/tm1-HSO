@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"Mapping",
+	"Alias":"MEMBER_NAME",
+	"Expression":"{[MeasureMappingCatalogue].[MeasureMappingCatalogue].MEMBERS}"
+}

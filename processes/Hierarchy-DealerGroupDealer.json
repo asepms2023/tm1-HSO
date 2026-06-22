@@ -1,0 +1,28 @@
+{
+	"@type":"Process",
+	"Name":"Hierarchy-DealerGroupDealer",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Hierarchy-DealerGroupDealer.ti",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"TM1DimensionSubset",
+		"dataSourceNameForClient":"Dealer:Dealer",
+		"dataSourceNameForServer":"Dealer:Dealer",
+		"subset":"Dealer-L0"
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"vDealer",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"@type":"Cube",
+	"Name":"00-ControlPanelAPI",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('ControlPanelAPIItem')"
+		},
+		{
+			"@id":"Dimensions('MeasureControlPanel')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"00-ControlPanelAPI.views/Default.json"
+	]
+}

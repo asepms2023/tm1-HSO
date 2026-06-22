@@ -1,0 +1,28 @@
+{
+	"@type":"Process",
+	"Name":"Security-Dealer",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Security-Dealer.ti",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"TM1DimensionSubset",
+		"dataSourceNameForClient":"Dealer:Dealer",
+		"dataSourceNameForServer":"Dealer:Dealer",
+		"subset":"All"
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"vDealer",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

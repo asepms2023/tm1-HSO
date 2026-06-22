@@ -1,0 +1,34 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[MainDealer].[MainDealer]" : "MEMBER_NAME",
+			"[MeasureDataLogging].[MeasureDataLogging]" : "MEMBER_NAME",
+			"[SyncCode].[SyncCode]" : "Code Description"
+		},
+		"ContextSets" : 
+		{
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealer-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureDataLogging].[MeasureDataLogging]" : false,
+			"[SyncCode].[SyncCode]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

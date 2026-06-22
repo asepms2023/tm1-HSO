@@ -1,0 +1,33 @@
+{
+	"@type":"Cube",
+	"Name":"00-TransactionLogging",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('Day')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('TransactionRecord')"
+		},
+		{
+			"@id":"Dimensions('MeasureTransactionLogging')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"00-TransactionLogging.views/zTI.json",
+		"00-TransactionLogging.views/DailyTransaction.json",
+		"00-TransactionLogging.views/Konfirmasi-DDS-AHM.json",
+		"00-TransactionLogging.views/Konfirmasi-PC-AHM.json",
+		"00-TransactionLogging.views/MonthlyTransaction.json"
+	]
+}

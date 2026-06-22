@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureSalesTarget",
+	"Hierarchies@Code.links":
+	[
+		"MeasureSalesTarget.hierarchies/MeasureSalesTarget.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureSalesTarget')/Hierarchies('MeasureSalesTarget')"
+	}
+}

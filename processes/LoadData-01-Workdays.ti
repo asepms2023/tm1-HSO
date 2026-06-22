@@ -1,0 +1,91 @@
+#region Prolog
+
+# Define Variables
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+sProcessAddElYear = 'DimensionElementCreate-Year';
+
+sSyncCode = 'WD01';
+
+sCubeDestination = '01-Workdays';
+
+# Set Cube Logging Off
+CubeSetLogChanges( sCubeDestination, 0 );
+
+# Logging Variables
+nErr = 0;
+nRow = 1;
+
+# Reset Data Logging
+sProcessResetDataLogging= 'Admin-ResetDataLogging';
+ExecuteProcess( sProcessResetDataLogging,
+	'pSyncCode', sSyncCode,
+	'pMainDealer', '' );
+#endregion
+#region Metadata
+
+# Jika Status bukan 1, maka error, processquit
+IF(vStatus <> 1);
+    nErr = 1;
+    ItemReject( 'Data not valid' );
+ENDIF;
+#endregion
+#region Data
+
+# Abort process when error detected
+IF (nErr = 1); 
+    ProcessBreak; 
+ENDIF;
+
+# Retrieves Logging Data
+if (nRow = 1); 
+    sCutOffDate = '';
+    sCutOffTime = '';
+    sRequestData = '';
+    nRow = nRow + 1;
+endif;
+
+    IF(DIMIX('Year',vYear) = 0); 
+        ExecuteProcess( sProcessAddElYear, 'pYear', vYear ); 
+    ENDIF;
+
+    # Calendar Days
+    IF(CellIsUpdateable( sCubeDestination, vYear, vMonth, 'CalendarDays' ) <> 0);
+        CellPutN( nCalendar_Days, sCubeDestination, vYear, vMonth, 'CalendarDays' );
+    ENDIF;
+
+    # Workdays
+    IF(CellIsUpdateable( sCubeDestination, vYear, vMonth, 'WorkingDays' ) <> 0);
+        CellPutN( nWorking_Days, sCubeDestination, vYear, vMonth, 'WorkingDays' );
+    ENDIF;
+
+#endregion
+#region Epilog
+
+# Set Cube Logging On
+CubeSetLogChanges( sCubeDestination, 1 );
+
+# Record Data Logging
+sProcessRecordDataLogging= 'Admin-RecordDataLogging';
+if (nErr = 0); 
+    nStatus = 1;
+    sMessage = 'Data Processed Successfully.';
+else;
+    nStatus = 0;
+    sMessage = 'Error while Processing Data. Check Logs for details.';
+endif;
+ExecuteProcess( sProcessRecordDataLogging,
+	'pSyncCode', sSyncCode,
+	'pMainDealer', '',
+	'pMessage', sMessage,
+	'pStatus', nStatus,
+	'pCutOffDate', sCutOffDate,
+	'pCutOffTime', sCutOffTime,
+	'pRequestDate', '',
+    'pUser', sUser);
+#endregion

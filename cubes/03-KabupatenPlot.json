@@ -1,0 +1,32 @@
+{
+	"@type":"Cube",
+	"Name":"03-KabupatenPlot",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('Day')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Kabupaten')"
+		},
+		{
+			"@id":"Dimensions('Dealer')"
+		},
+		{
+			"@id":"Dimensions('MeasurePlotting')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"03-KabupatenPlot.views/AreaPlotting.json"
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"@type":"Process",
+	"Name":"zRefreshFeeder",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"zRefreshFeeder.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pCubeName",
+			"Prompt":"Enter Cube Name",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

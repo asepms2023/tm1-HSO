@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasurePlotting",
+	"Hierarchies@Code.links":
+	[
+		"MeasurePlotting.hierarchies/MeasurePlotting.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasurePlotting')/Hierarchies('MeasurePlotting')"
+	}
+}

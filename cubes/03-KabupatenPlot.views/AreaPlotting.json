@@ -1,0 +1,54 @@
+{
+	"@type":"MDXView",
+	"Name":"AreaPlotting",
+	"MDX@Code.link":"AreaPlotting.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[Dealer].[GroupDealer]" : "MEMBER_NAME",
+			"[Kabupaten].[Kabupaten]" : "KabupatenCodeName",
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasurePlotting].[MeasurePlotting]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[Day].[Day]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Day-L0"
+			},
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealerCodeName-L0"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Day].[Day]" : false,
+			"[Dealer].[GroupDealer]" : false,
+			"[Kabupaten].[Kabupaten]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasurePlotting].[MeasurePlotting]" : false,
+			"[Month].[Month]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

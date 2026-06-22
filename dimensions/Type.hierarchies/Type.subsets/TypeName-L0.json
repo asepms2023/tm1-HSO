@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"TypeName-L0",
+	"Expression":"{ORDER(TM1FILTERBYLEVEL(TM1SUBSETALL([Type].[Type]) , 0) , IIF([Type].[Type].CURRENTMEMBER.PROPERTIES(\"UnitName\")=\"\", [Type].[Type].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\"), [Type].[Type].CURRENTMEMBER.PROPERTIES(\"UnitName\")) , BASC)}"
+}

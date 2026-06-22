@@ -1,0 +1,6 @@
+#region Prolog
+
+# Save Data to prevent data loss
+SaveDataAll;
+
+#endregion

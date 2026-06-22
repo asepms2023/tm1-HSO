@@ -1,0 +1,12 @@
+{
+	"@type":"Process",
+	"Name":"Admin-SaveData",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Admin-SaveData.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[]
+}

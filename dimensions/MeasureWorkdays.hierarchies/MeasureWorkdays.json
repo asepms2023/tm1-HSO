@@ -1,0 +1,19 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureWorkdays",
+	"Elements":
+	[
+		{
+			"Name":"CalendarDays",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"WorkingDays",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureWorkdays.subsets/Workdays.json"
+	]
+}

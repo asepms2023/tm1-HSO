@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"ControlPanelItem",
+	"Hierarchies@Code.links":
+	[
+		"ControlPanelItem.hierarchies/ControlPanelItem.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('ControlPanelItem')/Hierarchies('ControlPanelItem')"
+	}
+}

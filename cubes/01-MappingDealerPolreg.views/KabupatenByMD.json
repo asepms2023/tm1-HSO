@@ -1,0 +1,41 @@
+{
+	"@type":"MDXView",
+	"Name":"KabupatenByMD",
+	"MDX@Code.link":"KabupatenByMD.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[Dealer].[Dealer]" : "DealerCodeName",
+			"[Kabupaten].[Kabupaten]" : "KabupatenCodeName",
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureMappingDealerPolreg].[MeasureMappingDealerPolreg]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[Dealer].[Dealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "DealerCodeName"
+			},
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealerCodeName"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Dealer].[Dealer]" : false,
+			"[Kabupaten].[Kabupaten]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureMappingDealerPolreg].[MeasureMappingDealerPolreg]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

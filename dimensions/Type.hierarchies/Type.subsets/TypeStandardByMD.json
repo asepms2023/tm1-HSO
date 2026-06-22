@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"TypeStandardByMD",
+	"Expression":"{[Type].[Type].[TotalType],ORDER(FILTER(FILTER(TM1FILTERBYLEVEL(TM1SUBSETALL([Type]) , 0) , [01-MappingCatalogue].([Color].[TotalColor],[MeasureMappingCatalogue].[Mapping]) > 0) , ([Type].[Type].CURRENTMEMBER.PROPERTIES(\"UnitVariantStandar\") = \"\")) , IIF([Type].[Type].CURRENTMEMBER.PROPERTIES(\"CommercialName\") = \"\" , [Type].[Type].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\") , [Type].[Type].CURRENTMEMBER.PROPERTIES(\"CommercialName\")) , BASC)}"
+}

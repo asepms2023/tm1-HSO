@@ -1,0 +1,139 @@
+#region Prolog
+
+# Check if file exist
+if (FileExists( pFileName ) = 0); 
+    ItemReject( 'File does not exist' ); 
+endif;
+
+## Declare Variables
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+sCubeSource = '20-2DDS-AHM';
+sCubeDestination = '20-2DDS-AHM';
+
+sRevision = '1';
+
+nCheckDay = 1;
+nMaxDays = 0;
+
+WHILE( nCheckDay <= 31 );
+    sCheckDay = NumberToString( nCheckDay );
+    
+    # nNoDay = CellGetN( '00-CalendarControl', sYear, sMonth, sCheckDay, 'DayNo' );
+    
+    IF( nCheckDay > 0 );
+        nMaxDays = nCheckDay;
+        nCheckDay = nCheckDay + 1;  
+    ELSE;
+        nCheckDay = 32;             
+    ENDIF;
+    
+END;
+
+# Logging Variables
+nErr = 0;
+nRow = 1;
+
+sDestinationViewName = 'zD_' | sProcessName | '_' | sUser;
+sDestinationSubsetName = 'zD_' | sProcessName | '_' | sUser;
+
+## Delete Previous Data
+## Set up View Name and Subset for Zero Out
+sCubeName = sCubeDestination;
+If( ViewExists( sCubeName, sDestinationViewName) <> 0);
+     ViewDestroy( sCubeName, sDestinationViewName);
+EndIf;
+ViewCreate( sCubeName, sDestinationViewName, 1);
+
+nDimensionIndex = 1;
+While( TabDim( sCubeName, nDimensionIndex) @<>'');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If(SubsetExists( sDimensionName, sDestinationSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sDestinationSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sDestinationSubsetName, 1);
+     EndIf;
+
+     If( sDimensionName @= '' );
+	 ##No Action
+     ElseIf( sDimensionName @= 'Year' );
+         # sElementName = vYear;
+         # SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Month' );
+         # sElementName = vMonth;
+         # SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1); 
+     ElseIf( sDimensionName @= 'MainDealer' );
+         # sElementName = vMainDealer;
+         # SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     Else;
+         sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
+         SubsetMDXSet( sDimensionName, sDestinationSubsetName, sMDX );
+     EndIf;
+     ViewSubsetAssign( sCubeName, sDestinationViewName, sDimensionName, sDestinationSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+#endregion
+#region Metadata
+
+
+if (SubsetElementExists( 'Year', sDestinationSubsetName, vYear ) = 0);
+    sElementName = vYear;
+    SubsetElementInsert( 'Year', sDestinationSubsetName, sElementName, 1);
+endif;
+
+if (SubsetElementExists( 'Month', sDestinationSubsetName, vMonth ) = 0);
+    sElementName = vMonth;
+    SubsetElementInsert( 'Month', sDestinationSubsetName, sElementName, 1);
+endif;
+
+if (SubsetElementExists( 'MainDealer', sDestinationSubsetName, vMainDealer ) = 0);
+    sElementName = vMainDealer;
+    SubsetElementInsert( 'MainDealer', sDestinationSubsetName, sElementName, 1);
+endif;
+#endregion
+#region Data
+
+# View Zero Out
+if (nRow = 1); 
+    ## View zero Out ##
+    ViewZeroOut( sCubeName, sDestinationViewName);
+
+    # Retrieves Logging Data
+    # sCutOffDate = vCutoffDate;
+    # sCutOffTime = vCutoffTime;
+    # sRequestData = '';
+
+    nRow = nRow + 1;
+endif;
+
+# Looping input Day
+
+nDayCount = 1;
+
+WHILE( nDayCount <= nMaxDays );
+    sDay = NumberToString( nDayCount );
+    sVar = 'v' | sDay;
+
+    nValue = StringToNumber( Expand( '%' | sVar | '%' ) );
+    nDayNo = CellGetN( '00-CalendarControl', vYear, vMonth, sDay, 'DayNo' );
+
+    IF (nDayNo = 0); 
+        ItemSkip;
+    ENDIF;
+    
+    IF( nValue <> 0 );
+        # Day
+            IF(CellIsUpdateable( sCubeDestination, vYear, vMonth, sDay, vMainDealer, sRevision, vSeries, vColor, vType, vMeasure ) <> 0);
+                CellPutN( nValue, sCubeDestination, vYear, vMonth, sDay, vMainDealer, sRevision, vSeries, vColor, vType, vMeasure );
+            ENDIF;
+
+    ENDIF;
+
+    nDayCount = nDayCount + 1;
+END;
+#endregion

@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"Revision",
+	"Hierarchies@Code.links":
+	[
+		"Revision.hierarchies/Revision.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('Revision')/Hierarchies('Revision')"
+	}
+}

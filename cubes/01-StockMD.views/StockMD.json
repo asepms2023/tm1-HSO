@@ -1,0 +1,48 @@
+{
+	"@type":"MDXView",
+	"Name":"StockMD",
+	"MDX@Code.link":"StockMD.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureStockMD].[MeasureStockMD]" : "DisplayName"
+		},
+		"ContextSets" : 
+		{
+			"[Day].[Day]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Day-L0"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Color].[Color]" : false,
+			"[Day].[Day]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureStockMD].[MeasureStockMD]" : false,
+			"[Month].[Month]" : false,
+			"[Series].[Series]" : false,
+			"[Type].[Type]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

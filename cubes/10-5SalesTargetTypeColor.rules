@@ -1,0 +1,101 @@
+SKIPCHECK;
+
+#Region Default
+
+# Rule 010 - Enable rule for selected version - No Feeder
+[] = IF( DB( '}ElementAttributes_Version', !Version, 'EnableRule' ) @= 'Yes', CONTINUE, STET );
+
+# Rule 020 - Limit Input Area - No Feeder
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] = N: STET;
+['MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] = N: IF( DB( '00-CalendarControl', !Year, !Month, !Day, 'DayNo' ) = 0, 0, CONTINUE );
+['MeasureSalesTarget':'MeasureSalesTarget':'Contribution%'] = N: IF( ELISANC( 'Day', 'TotalDay', !Day) <> 0, 0, CONTINUE );
+['MeasureSalesTarget':'MeasureSalesTarget':'ContrOverride%'] = N: IF( ELISANC( 'Day', 'TotalDay', !Day) <> 0, 0, CONTINUE );
+['MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%'] = N: IF( ELISANC( 'Day', 'TotalDay', !Day) <> 0, 0, CONTINUE );
+
+#EndRegion
+
+#=== CONTRIBUTION===#
+#Region Contr
+
+# Rule 100 - Calc Validate ContrFinal% - No Feeder
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%'] = N:
+  IF(DB( '10-5SalesTargetTypeColor', !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten, !Series, !Type, !Color, 'ContrOverride%' ) < 0, 0, CONTINUE );
+
+# Rule 101 - Calc Validate ContrFinal% - Feeder 100, 101
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%'] = N: 
+  IF( 
+  DB('10-5SalesTargetTypeColor', !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten, !Series, !Type, !Color, 'ContrOverride%'  )  > 0,
+  DB( '10-5SalesTargetTypeColor', !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten, !Series, !Type, !Color, 'ContrOverride%' ) ,
+  DB( '10-5SalesTargetTypeColor', !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten, !Series, !Type, !Color, 'Contribution%' ));
+
+# Rule 120 - Calc Contribution% - Feeder 120
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Contribution%'] = N: 
+  IF(  DB( '10-5SalesTargetTypeColor', !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten, !Series, !Type, !Color, 'SalesL3M' ) > 0 &
+  DB( '01-MappingCatalogue', !MainDealer, !Series, !Type, !Color, 'Mapping' ) <> 0,
+  DB( '10-5SalesTargetTypeColor', !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten, !Series, !Type, !Color, 'SalesL3M' ) \
+  DB( '10-5SalesTargetTypeColor', !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten, !Series, !Type, 'Color':'TotalColor', 'SalesL3M' ) ,
+  CONTINUE );
+
+# Rule 121 - ContrOverride - No Feeder
+['MeasureSalesTarget':'MeasureSalesTarget':'ContrOverride%'] = N:
+  IF( DB( '01-MappingCatalogue', !MainDealer, !Series, !Type, !Color, 'Mapping' ) = 0, 0, CONTINUE );
+
+#EndRegion Contr
+
+
+#Region Control
+
+# Rule 900 - Flag Sunday - No Feeder
+['MeasureSalesTarget':'MeasureSalesTarget':'Control'] = IF( DB( '00-CalendarControl', !Year, !Month, !Day, 'Day' ) = 2, 2, CONTINUE );
+
+# Rule 901 - Flag Contribution % less than 100% - No Feeder
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Control'] = N:
+  IF( DB( '10-5SalesTargetTypeColor', !Version, !Year, !Month, 'NoDay', !MainDealer, !Kabupaten, !Series, !Type, !Color, 'ContrFinal%') = 0, STET, CONTINUE );
+
+# Rule 902 - Flag Contribution % less than 100% - No Feeder
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Control'] = 
+  IF(ROUNDP( DB( '10-5SalesTargetTypeColor', !Version, !Year, !Month, 'NoDay', !MainDealer, !Kabupaten, !Series, !Type, 'Color':'TotalColor', 'ContrFinal%' ) , 4 ) <> 1, 1, CONTINUE );
+
+#EndRegion
+
+
+# ===SALES TARGET====#
+# Region Sales Target
+
+# Rule 210 - Rolling Forecast - Retrieves Actual Sales - Feeder 130
+['Version':'Version':'Target','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] = N:
+  IF( DayNo( Today( 1 ) ) > DB( '00-CalendarControl', !Year, !Month, !Day, 'DayNo' )
+  , ['Version':'Version':'Actual', 'MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget']
+  , CONTINUE );
+
+# Rule 220 - Calc SalesTarget - Feeder 110
+['MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] = N:
+  ['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%']
+  * DB( '10-4SalesTargetType', !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten, !Series, !Type, 'SalesTarget');
+
+#EndRegion Sales Target
+
+
+FEEDERS;
+ 
+# Feeder 100 - Feeds Rule 101
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'ContrOverride%'] => ['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%'];
+
+# Feeder 101 - Feeds Rule 101
+['MeasureSalesTarget':'MeasureSalesTarget':'Contribution%'] =>
+  DB( IF( DB('10-5SalesTargetTypeColor', !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten, !Series, !Type, !Color, 'ContrOverride%') = 0, '10-5SalesTargetTypeColor',''),
+      !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten,!Series, !Type, !Color, 'ContrFinal%' );
+
+# Feeder 110 - Feeds Rule 220
+['MeasureSalesTarget':'MeasureSalesTarget':'FeederFlag'] => ['MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'];
+
+# Feeder 120 - Feeds Rule 120
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'SalesL3M'] => ['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Contribution%'];
+
+# Feeder 130 - Feeds Rule 210
+['Version':'Version':'Actual', 'MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] => ['Version':'Version':'Target', 'MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'];
+
+
+
+
+# ===EXTERNAL====#

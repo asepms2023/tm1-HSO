@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"Dealer-L0",
+	"Expression":"{ORDER(TM1FILTERBYLEVEL(TM1SUBSETALL([Dealer].[Dealer]) , 0) , [Dealer].[Dealer].CURRENTMEMBER.PROPERTIES(\"MEMBER_NAME\") , BASC)}"
+}

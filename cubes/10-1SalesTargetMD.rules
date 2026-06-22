@@ -1,0 +1,65 @@
+SKIPCHECK;
+
+# Rule 010 - Enable rule for selected version - No Feeder
+[] = IF( DB( '}ElementAttributes_Version', !Version, 'EnableRule' ) @= 'Yes', CONTINUE, STET );
+
+# Rule 020 - Limit Input Area - No Feeder
+# Disabled rule Sales Target for No Day 
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] = N: STET; 
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'FeederFlag'] = N: STET;
+# Only in Sales Target MD
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Contribution%'] = N: 0;
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'ContrOverride%'] = N: 0;
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%'] = N: 0;
+['MeasureSalesTarget':'MeasureSalesTarget':'Contribution%'] = N: 0;
+['MeasureSalesTarget':'MeasureSalesTarget':'ContrOverride%'] = N: 0;
+['MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] = N: IF(  DB( '00-CalendarControl', !Year, !Month, !Day, 'DayNo' ) > 0, CONTINUE, 0 );
+
+
+# Rule 050 - Rolling Forecast - Retrieves Actual Sales - Feeder 050
+['MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] = N:
+  IF( DayNo( Today( 1 ) ) > DB( '00-CalendarControl', !Year, !Month, !Day, 'DayNo' )
+  , ['Version':'Version':'Actual', 'MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget']
+  , CONTINUE );
+
+# Rule 051 - Rolling Forecast - Recalc Contribution based on Actual - Feeder 051
+['MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%'] = N:
+  IF( DayNo( Today( 1 ) ) > DB( '00-CalendarControl', !Year, !Month, !Day, 'DayNo' )
+  , ['MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget']
+    \ DB( '10-1SalesTargetMD', !Version, !Year, !Month, 'NoDay', !MainDealer, 'SalesTarget' )
+  , CONTINUE );
+
+
+# Rule 100 - Calculate MD Daily Sales Target - Feeder 100
+['MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] = N:
+  DB( '10-1SalesTargetMD', !Version, !Year, !Month, !Day, !MainDealer, 'ContrFinal%') *
+  DB( '10-1SalesTargetMD', !Version, !Year, !Month, 'NoDay', !MainDealer, 'SalesTarget' );
+
+
+# Rule 900 - Flag Sunday - No Feeder
+['MeasureSalesTarget':'MeasureSalesTarget':'Control'] = 
+  IF( DB( '00-CalendarControl', !Year, !Month, !Day, 'Day' ) = 2,  2, CONTINUE );
+
+# Rule 901 - Flag Contribution % less than 100% - Feeder 901
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Control'] = N:
+  IF(ROUNDP( DB( '10-1SalesTargetMD', !Version, !Year, !Month, 'Day':'TotalDay', !MainDealer, 'ContrFinal%' ), 4 ) <> 1, 1, CONTINUE);
+
+# Rule 902 - Flag Contribution % less than 100% - No Feeder
+['MeasureSalesTarget':'MeasureSalesTarget':'Control'] = 
+  IF(ROUNDP( DB( '10-1SalesTargetMD', !Version, !Year, !Month, 'Day':'TotalDay', !MainDealer, 'ContrFinal%' ), 4 ) <> 1, 1, CONTINUE );
+
+
+
+FEEDERS;
+
+# Feeder 050 - Feeds Rule 050
+['Version':'Version':'Actual', 'MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] => ['Version':'Version':'Target', 'MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'];
+
+# Feeder 051 - Feeds Rule 051
+['Version':'Version':'Actual', 'MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] => ['Version':'Version':'Target', 'MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%'];
+  
+# Feeder 100 - Feeds Rule 100
+['MeasureSalesTarget':'MeasureSalesTarget':'Contribution%'] => ['MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'];
+
+# Feeder 901 - Feeds Rule 901
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] => ['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Control'];

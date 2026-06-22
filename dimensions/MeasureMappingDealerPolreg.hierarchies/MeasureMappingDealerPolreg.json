@@ -1,0 +1,15 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureMappingDealerPolreg",
+	"Elements":
+	[
+		{
+			"Name":"Mapping",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureMappingDealerPolreg.subsets/MeasureMappingDealerPolreg.json"
+	]
+}

@@ -1,0 +1,35 @@
+{
+	"@type":"MDXView",
+	"Name":"MappingCatalog",
+	"MDX@Code.link":"MappingCatalog.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureMappingCatalogue].[MeasureMappingCatalogue]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealerCodeName-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Color].[Color]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureMappingCatalogue].[MeasureMappingCatalogue]" : false,
+			"[Series].[Series]" : false,
+			"[Type].[Type]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

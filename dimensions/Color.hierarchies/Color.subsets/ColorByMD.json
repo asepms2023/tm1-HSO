@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"ColorByMD",
+	"Expression":"{[Color].[Color].[TotalColor],ORDER(FILTER(TM1FILTERBYLEVEL(TM1SUBSETALL([Color]) , 0) , [01-MappingCatalogue].([MeasureMappingCatalogue].[Mapping]) > 0) , IIF([Color].[Color].CURRENTMEMBER.PROPERTIES(\"ColorName\") = \"\" , [Color].[Color].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\") , [Color].[Color].CURRENTMEMBER.PROPERTIES(\"ColorName\")) , BASC)}"
+}

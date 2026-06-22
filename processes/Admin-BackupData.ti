@@ -1,0 +1,20 @@
+#region Prolog
+
+SaveDataAll;
+
+## Declare Variables
+sBackupDir = CellGetS( '00-ControlPanel', 'BackupDataFolderLocation', 'String' );
+sDataDir = CellGetS( '00-ControlPanel', 'SourceFileLocation', 'String' );
+sPrefix = CellGetS( '00-ControlPanel', 'BackupFilePrefix', 'String' );
+sFolderBackup = sBackupDir | '\';
+
+SC_QUOTE_COMMAND = Char(34);
+sExec = SC_QUOTE_COMMAND | 'C:\Program Files\7-Zip\7z.exe' | SC_QUOTE_COMMAND;
+
+sFileName = sPrefix | TIMST(NOW(), '\Y\m\d_\h\i\s', 1) | '.zip';
+sArgs = ' a -tzip ';
+sCommand = sExec | sArgs | '"' | sFolderBackup | sFileName | '" "'| sDataDir | '*"';
+
+## Execute Command
+EXECUTECOMMAND(sCommand,1);
+#endregion

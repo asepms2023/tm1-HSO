@@ -1,0 +1,361 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MainDealer",
+	"Elements":
+	[
+		{
+			"Name":"Q01-QQ-Nunukan",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Q01-QQ-Tarakan",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Q01 Total",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"R4Z-QQ-Sulselbar",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"R4Z-QQ-Tarakan",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"R4Z-QQ-Nunukan",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"R4Z Total",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"R5Z-QQ-Sulselbar",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"R5Z Total",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"W01-QQ-Sulselbar",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"W01-SemiQQ-Sultra",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"W01-QQ-Ambon",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"W01-SemiQQ-Kendari",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"W01-SemiQQ-BAUBAU",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"W01 Total",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Z11-QQ-Timika",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Z11-QQ-Jayapura",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Z11-QQ-Serui",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Z11-QQ-Fak-fak",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Z11-QQ-Manokwari",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Z11-QQ-Biak",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Z11-QQ-Nabire",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Z11-QQ-Sorong",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Z11-QQ-Merauke",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Z11 Total",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"TotalMainDealer",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"G01",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"G02",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"I01",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"K0Z",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"L01",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"N01",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"N02",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Q01",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"R4Z",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"R5Z",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"W01",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Z11",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NoMainDealer",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"Q01 Total",
+			"ComponentName":"Q01",
+			"Weight":1
+		},
+		{
+			"ParentName":"Q01 Total",
+			"ComponentName":"Q01-QQ-Nunukan",
+			"Weight":1
+		},
+		{
+			"ParentName":"Q01 Total",
+			"ComponentName":"Q01-QQ-Tarakan",
+			"Weight":1
+		},
+		{
+			"ParentName":"R4Z Total",
+			"ComponentName":"R4Z",
+			"Weight":1
+		},
+		{
+			"ParentName":"R4Z Total",
+			"ComponentName":"R4Z-QQ-Sulselbar",
+			"Weight":1
+		},
+		{
+			"ParentName":"R4Z Total",
+			"ComponentName":"R4Z-QQ-Tarakan",
+			"Weight":1
+		},
+		{
+			"ParentName":"R4Z Total",
+			"ComponentName":"R4Z-QQ-Nunukan",
+			"Weight":1
+		},
+		{
+			"ParentName":"R5Z Total",
+			"ComponentName":"R5Z",
+			"Weight":1
+		},
+		{
+			"ParentName":"R5Z Total",
+			"ComponentName":"R5Z-QQ-Sulselbar",
+			"Weight":1
+		},
+		{
+			"ParentName":"W01 Total",
+			"ComponentName":"W01",
+			"Weight":1
+		},
+		{
+			"ParentName":"W01 Total",
+			"ComponentName":"W01-QQ-Sulselbar",
+			"Weight":1
+		},
+		{
+			"ParentName":"W01 Total",
+			"ComponentName":"W01-SemiQQ-Sultra",
+			"Weight":1
+		},
+		{
+			"ParentName":"W01 Total",
+			"ComponentName":"W01-QQ-Ambon",
+			"Weight":1
+		},
+		{
+			"ParentName":"W01 Total",
+			"ComponentName":"W01-SemiQQ-Kendari",
+			"Weight":1
+		},
+		{
+			"ParentName":"W01 Total",
+			"ComponentName":"W01-SemiQQ-BAUBAU",
+			"Weight":1
+		},
+		{
+			"ParentName":"Z11 Total",
+			"ComponentName":"Z11",
+			"Weight":1
+		},
+		{
+			"ParentName":"Z11 Total",
+			"ComponentName":"Z11-QQ-Timika",
+			"Weight":1
+		},
+		{
+			"ParentName":"Z11 Total",
+			"ComponentName":"Z11-QQ-Jayapura",
+			"Weight":1
+		},
+		{
+			"ParentName":"Z11 Total",
+			"ComponentName":"Z11-QQ-Serui",
+			"Weight":1
+		},
+		{
+			"ParentName":"Z11 Total",
+			"ComponentName":"Z11-QQ-Fak-fak",
+			"Weight":1
+		},
+		{
+			"ParentName":"Z11 Total",
+			"ComponentName":"Z11-QQ-Manokwari",
+			"Weight":1
+		},
+		{
+			"ParentName":"Z11 Total",
+			"ComponentName":"Z11-QQ-Biak",
+			"Weight":1
+		},
+		{
+			"ParentName":"Z11 Total",
+			"ComponentName":"Z11-QQ-Nabire",
+			"Weight":1
+		},
+		{
+			"ParentName":"Z11 Total",
+			"ComponentName":"Z11-QQ-Sorong",
+			"Weight":1
+		},
+		{
+			"ParentName":"Z11 Total",
+			"ComponentName":"Z11-QQ-Merauke",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalMainDealer",
+			"ComponentName":"G01",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalMainDealer",
+			"ComponentName":"G02",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalMainDealer",
+			"ComponentName":"I01",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalMainDealer",
+			"ComponentName":"K0Z",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalMainDealer",
+			"ComponentName":"L01",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalMainDealer",
+			"ComponentName":"N01",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalMainDealer",
+			"ComponentName":"N02",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalMainDealer",
+			"ComponentName":"Q01 Total",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalMainDealer",
+			"ComponentName":"R4Z Total",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalMainDealer",
+			"ComponentName":"R5Z Total",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalMainDealer",
+			"ComponentName":"W01 Total",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalMainDealer",
+			"ComponentName":"Z11 Total",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MainDealer.subsets/MainDealer.json",
+		"MainDealer.subsets/MainDealer-L0.json",
+		"MainDealer.subsets/MainDealerCodeName.json",
+		"MainDealer.subsets/MainDealerCodeName-L0.json",
+		"MainDealer.subsets/MainDealerName.json",
+		"MainDealer.subsets/MainDealerName-L0.json",
+		"MainDealer.subsets/NoMainDealer.json"
+	]
+}

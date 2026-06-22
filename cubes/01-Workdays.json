@@ -1,0 +1,20 @@
+{
+	"@type":"Cube",
+	"Name":"01-Workdays",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('MeasureWorkdays')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"01-Workdays.views/Default.json"
+	]
+}

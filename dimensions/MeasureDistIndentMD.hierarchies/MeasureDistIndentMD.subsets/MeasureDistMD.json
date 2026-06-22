@@ -1,0 +1,17 @@
+{
+	"@type":"Subset",
+	"Name":"MeasureDistMD",
+	"Alias":"DisplayName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureDistIndentMD')/Hierarchies('MeasureDistIndentMD')/Elements('DistMD')"
+		},
+		{
+			"@id":"Dimensions('MeasureDistIndentMD')/Hierarchies('MeasureDistIndentMD')/Elements('QtyDistributedMD')"
+		},
+		{
+			"@id":"Dimensions('MeasureDistIndentMD')/Hierarchies('MeasureDistIndentMD')/Elements('QtyCancelledMD')"
+		}
+	]
+}

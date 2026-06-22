@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"TransactionRecord",
+	"Hierarchies@Code.links":
+	[
+		"TransactionRecord.hierarchies/TransactionRecord.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('TransactionRecord')/Hierarchies('TransactionRecord')"
+	}
+}

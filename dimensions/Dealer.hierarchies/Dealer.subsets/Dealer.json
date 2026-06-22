@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"Dealer",
+	"Expression":"{ORDER([Dealer].[Dealer].MEMBERS , [Dealer].[Dealer].CURRENTMEMBER.PROPERTIES(\"MEMBER_NAME\") , ASC)}"
+}

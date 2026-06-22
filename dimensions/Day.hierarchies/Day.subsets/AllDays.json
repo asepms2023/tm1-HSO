@@ -1,0 +1,14 @@
+{
+	"@type":"Subset",
+	"Name":"AllDays",
+	"Alias":"Alias Name",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Day')/Hierarchies('Day')/Elements('TotalDay')"
+		},
+		{
+			"@id":"Dimensions('Day')/Hierarchies('Day')/Elements('NoDay')"
+		}
+	]
+}

@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"Type",
+	"Expression":"{ORDER(DRILLDOWNMEMBER({[Type].[Type].[TotalType]} , {[Type].[Type].[TotalType]} , RECURSIVE) , [Type].[Type].CURRENTMEMBER.PROPERTIES(\"MEMBER_NAME\") , ASC)}"
+}

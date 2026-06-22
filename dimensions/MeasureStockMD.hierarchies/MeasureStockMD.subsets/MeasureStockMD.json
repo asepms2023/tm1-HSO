@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"MeasureStockMD",
+	"Alias":"DisplayName",
+	"Expression":"{TM1FILTERBYLEVEL(TM1SUBSETALL([MeasureStockMD].[MeasureStockMD]) , 0)}"
+}

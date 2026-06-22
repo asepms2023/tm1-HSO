@@ -1,0 +1,41 @@
+{
+	"@type":"Cube",
+	"Name":"20-2DDS-AHM",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('Day')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Revision')"
+		},
+		{
+			"@id":"Dimensions('Series')"
+		},
+		{
+			"@id":"Dimensions('Color')"
+		},
+		{
+			"@id":"Dimensions('Type')"
+		},
+		{
+			"@id":"Dimensions('MeasureDDS-AHM')"
+		}
+	],
+	"Rules@Code.link":"20-2DDS-AHM.rules",
+	"Views@Code.links":
+	[
+		"20-2DDS-AHM.views/DDS-AHM.json",
+		"20-2DDS-AHM.views/DDS-AHM-Rev 0.json",
+		"20-2DDS-AHM.views/Default.json"
+	]
+}

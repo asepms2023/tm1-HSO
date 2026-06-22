@@ -1,0 +1,21 @@
+#region Prolog
+
+# Validate Parameters
+if (TRIM(pVersion) @= ''); 
+    ItemReject( 'Version not valid'); 
+endif;
+
+# Define Variables
+sDim = 'Version';
+
+# Add New Version
+IF(DIMIX( sDim, pVersion) =0);
+    DimensionElementInsert( sDim, '',pVersion, 'N');
+ENDIF;
+
+#endregion
+#region Epilog
+
+# Update Security Version
+ElementSecurityPut( 'Read', sDim, pVersion, 'NonAdmin' );
+#endregion

@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"NoDay",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Day')/Hierarchies('Day')/Elements('NoDay')"
+		}
+	]
+}

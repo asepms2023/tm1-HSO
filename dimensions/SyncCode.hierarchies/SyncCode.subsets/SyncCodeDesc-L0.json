@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"SyncCodeDesc-L0",
+	"Alias":"Code Description",
+	"Expression":"{TM1FILTERBYLEVEL(TM1SUBSETALL([SyncCode].[SyncCode]) , 0)}"
+}

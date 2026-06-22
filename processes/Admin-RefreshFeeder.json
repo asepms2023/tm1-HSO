@@ -1,0 +1,20 @@
+{
+	"@type":"Process",
+	"Name":"Admin-RefreshFeeder",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Admin-RefreshFeeder.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pCubeName",
+			"Prompt":"Enter Cube Name",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

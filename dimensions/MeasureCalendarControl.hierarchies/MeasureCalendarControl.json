@@ -1,0 +1,56 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureCalendarControl",
+	"Elements":
+	[
+		{
+			"Name":"DayNo",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"M+1 YYYY",
+			"Type":"String"
+		},
+		{
+			"Name":"M+1 MMM",
+			"Type":"String"
+		},
+		{
+			"Name":"M-1 YYYY",
+			"Type":"String"
+		},
+		{
+			"Name":"M-1 MMM",
+			"Type":"String"
+		},
+		{
+			"Name":"M-2 YYYY",
+			"Type":"String"
+		},
+		{
+			"Name":"M-2 MMM",
+			"Type":"String"
+		},
+		{
+			"Name":"M-3 YYYY",
+			"Type":"String"
+		},
+		{
+			"Name":"M-3 MMM",
+			"Type":"String"
+		},
+		{
+			"Name":"Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EndDate",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureCalendarControl.subsets/CalendarControl.json",
+		"MeasureCalendarControl.subsets/PeriodControl.json"
+	]
+}

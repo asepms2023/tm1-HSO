@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"TotalDayOnly",
+	"Alias":"MEMBER_NAME",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Day')/Hierarchies('Day')/Elements('TotalDay')"
+		}
+	]
+}

@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"SeriesByMD",
+	"Expression":"{[Series].[Series].[TotalSeries],ORDER(FILTER(TM1FILTERBYLEVEL(TM1SUBSETALL([Series]) , 0) , [01-MappingCatalogue].([Type].[TotalType],[Color].[TotalColor],[MeasureMappingCatalogue].[Mapping]) > 0) , IIF([Series].[Series].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\") = \"\" , [Type].[Type].CURRENTMEMBER.PROPERTIES(\"Series\") , [Series].[Series].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\")) , BASC)}"
+}

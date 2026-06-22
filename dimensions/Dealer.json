@@ -1,0 +1,14 @@
+{
+	"@type":"Dimension",
+	"Name":"Dealer",
+	"AllLeavesHierarchyName":"Leaves",
+	"Hierarchies@Code.links":
+	[
+		"Dealer.hierarchies/Dealer.json",
+		"Dealer.hierarchies/GroupDealer.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('Dealer')/Hierarchies('Dealer')"
+	}
+}

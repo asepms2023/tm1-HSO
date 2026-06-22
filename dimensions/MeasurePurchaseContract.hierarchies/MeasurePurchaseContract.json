@@ -1,0 +1,36 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasurePurchaseContract",
+	"Elements":
+	[
+		{
+			"Name":"Distribusi",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Indent",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Distribusi+Indent",
+			"Type":"Consolidated"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"Distribusi+Indent",
+			"ComponentName":"Distribusi",
+			"Weight":1
+		},
+		{
+			"ParentName":"Distribusi+Indent",
+			"ComponentName":"Indent",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasurePurchaseContract.subsets/MeasurePurchaseContract.json"
+	]
+}

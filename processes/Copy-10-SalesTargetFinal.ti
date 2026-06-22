@@ -1,0 +1,49 @@
+#region Prolog
+
+sCubeLogging = '00-TransactionLogging';
+sFlag = CellGetN( sCubeLogging, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'Flag' );
+
+sCubeMD = '10-1SalesTargetMD';
+nMD = CellGetN( sCubeMD, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'Control' );
+
+sCubeKab = '10-2SalesTargetKabupaten';
+nKab = CellGetN( sCubeKab, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Control' );
+
+sCubeSeries = '10-3SalesTargetSeries';
+nSeries = CellGetN( sCubeSeries, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Series':'TotalSeries', 'Control' );
+
+sCubeType = '10-4SalesTargetType';
+nType = CellGetN( sCubeType, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Series':'TotalSeries', 'Type':'TotalType', 'Control' );
+
+sCubeColor = '10-5SalesTargetTypeColor';
+nColor = CellGetN( sCubeColor, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Series':'TotalSeries', 'Type':'TotalType', 'Color':'TotalColor', 'Control' );
+
+sCubeDealer = '10-6SalesTargetTypeDealer';
+nDealer = CellGetN( sCubeDealer, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Series':'TotalSeries', 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'Control' );
+
+if( nMD + nKab + nSeries + nType + nColor + nDealer > 0);
+    ItemReject( 'Contribution not completed');
+    ProcessQuit;
+endif;
+
+if (pReplace @= 'No' & sFlag = 1); 
+    ItemReject( 'Data already posted before, Please Change Replace = Yes to Overwrite.' );
+    ProcessQuit;
+endif;
+
+#endregion
+#region Data
+
+# Run Process Copy Data
+sProcessName = 'Copy-10-SalesTargetFinalVersion';
+sCube = vCubes;
+
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer,
+	'pYear', pYear,
+	'pMonth', pMonth,
+	'pCubeName', vCubes,
+	'pVersionFrom', pVersionFrom,
+	'pVersionTo', pVersionTo );
+
+#endregion

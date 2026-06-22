@@ -1,0 +1,28 @@
+{
+	"@type":"Cube",
+	"Name":"20-RekapPerSeries",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Series')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeries')"
+		}
+	],
+	"Rules@Code.link":"20-RekapPerSeries.rules",
+	"Views@Code.links":
+	[
+		"20-RekapPerSeries.views/RekapPerSeries.json",
+		"20-RekapPerSeries.views/RekapPerSeriesMonthly.json"
+	]
+}

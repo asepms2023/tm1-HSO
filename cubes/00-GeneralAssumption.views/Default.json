@@ -1,0 +1,25 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[GeneralAssumptionItem].[GeneralAssumptionItem]" : "MEMBER_NAME",
+			"[MeasureControlPanel].[MeasureControlPanel]" : "MEMBER_NAME"
+		},
+		"ContextSets" : {},
+		"ExpandAboves" : 
+		{
+			"[GeneralAssumptionItem].[GeneralAssumptionItem]" : false,
+			"[MeasureControlPanel].[MeasureControlPanel]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

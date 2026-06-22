@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"MainDealer",
+	"Expression":"{ORDER(EXCEPT([MainDealer].[MainDealer].MEMBERS , {[MainDealer].[MainDealer].[NoMainDealer]}) , [MainDealer].[MainDealer].CURRENTMEMBER.PROPERTIES(\"MEMBER_NAME\") , ASC)}"
+}

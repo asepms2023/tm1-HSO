@@ -1,0 +1,15 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureMappingCatalogue",
+	"Elements":
+	[
+		{
+			"Name":"Mapping",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureMappingCatalogue.subsets/Mapping.json"
+	]
+}

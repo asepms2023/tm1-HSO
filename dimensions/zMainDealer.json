@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"zMainDealer",
+	"Hierarchies@Code.links":
+	[
+		"zMainDealer.hierarchies/zMainDealer.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('zMainDealer')/Hierarchies('zMainDealer')"
+	}
+}

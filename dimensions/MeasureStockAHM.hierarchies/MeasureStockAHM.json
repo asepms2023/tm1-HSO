@@ -1,0 +1,19 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureStockAHM",
+	"Elements":
+	[
+		{
+			"Name":"QtyInTransit",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"QtyDistributed",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureStockAHM.subsets/MeasureStockAHM.json"
+	]
+}

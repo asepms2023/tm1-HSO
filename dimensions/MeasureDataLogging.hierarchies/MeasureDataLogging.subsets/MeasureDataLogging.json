@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"MeasureDataLogging",
+	"Alias":"DisplayName",
+	"Expression":"{[MeasureDataLogging].[MeasureDataLogging].MEMBERS}"
+}

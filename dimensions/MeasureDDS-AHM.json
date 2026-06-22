@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureDDS-AHM",
+	"Hierarchies@Code.links":
+	[
+		"MeasureDDS-AHM.hierarchies/MeasureDDS-AHM.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureDDS-AHM')/Hierarchies('MeasureDDS-AHM')"
+	}
+}

@@ -1,0 +1,18 @@
+{
+	"@type":"Cube",
+	"Name":"00-GeneralAssumption",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('GeneralAssumptionItem')"
+		},
+		{
+			"@id":"Dimensions('MeasureControlPanel')"
+		}
+	],
+	"Rules@Code.link":"00-GeneralAssumption.rules",
+	"Views@Code.links":
+	[
+		"00-GeneralAssumption.views/Default.json"
+	]
+}

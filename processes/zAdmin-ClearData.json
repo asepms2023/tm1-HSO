@@ -1,0 +1,12 @@
+{
+	"@type":"Process",
+	"Name":"zAdmin-ClearData",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"zAdmin-ClearData.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[]
+}

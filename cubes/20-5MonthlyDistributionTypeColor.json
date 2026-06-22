@@ -1,0 +1,37 @@
+{
+	"@type":"Cube",
+	"Name":"20-5MonthlyDistributionTypeColor",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Version')"
+		},
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Series')"
+		},
+		{
+			"@id":"Dimensions('Color')"
+		},
+		{
+			"@id":"Dimensions('Type')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')"
+		}
+	],
+	"Rules@Code.link":"20-5MonthlyDistributionTypeColor.rules",
+	"Views@Code.links":
+	[
+		"20-5MonthlyDistributionTypeColor.views/Dummy-MonthlyDistributionByTypeColor.json",
+		"20-5MonthlyDistributionTypeColor.views/MonthlyDistributionByTypeColor.json"
+	]
+}

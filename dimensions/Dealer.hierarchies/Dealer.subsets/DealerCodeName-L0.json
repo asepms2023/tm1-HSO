@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"DealerCodeName-L0",
+	"Alias":"DealerCodeName",
+	"Expression":"{{TM1FILTERBYLEVEL(TM1SUBSETALL([Dealer].[Dealer]) , 0)}}"
+}

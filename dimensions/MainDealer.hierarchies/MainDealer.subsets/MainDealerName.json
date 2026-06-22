@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"MainDealerName",
+	"Alias":"MainDealerName",
+	"Expression":"{ORDER(EXCEPT([MainDealer].[MainDealer].MEMBERS , {[MainDealer].[MainDealer].[NoMainDealer]}) , IIF([MainDealer].[MainDealer].CURRENTMEMBER.PROPERTIES(\"MainDealerName\")=\"\", [MainDealer].[MainDealer].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\"), [MainDealer].[MainDealer].CURRENTMEMBER.PROPERTIES(\"MainDealerName\")) , ASC)}"
+}

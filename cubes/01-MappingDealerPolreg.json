@@ -1,0 +1,26 @@
+{
+	"@type":"Cube",
+	"Name":"01-MappingDealerPolreg",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Kabupaten')"
+		},
+		{
+			"@id":"Dimensions('Dealer')"
+		},
+		{
+			"@id":"Dimensions('MeasureMappingDealerPolreg')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"01-MappingDealerPolreg.views/zTI.json",
+		"01-MappingDealerPolreg.views/DealerByMD.json",
+		"01-MappingDealerPolreg.views/KabupatenByMD.json",
+		"01-MappingDealerPolreg.views/MappingPolregDealer.json"
+	]
+}

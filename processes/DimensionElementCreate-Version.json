@@ -1,0 +1,20 @@
+{
+	"@type":"Process",
+	"Name":"DimensionElementCreate-Version",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"DimensionElementCreate-Version.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pVersion",
+			"Prompt":"Input Version",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

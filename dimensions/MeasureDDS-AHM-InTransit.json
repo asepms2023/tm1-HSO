@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureDDS-AHM-InTransit",
+	"Hierarchies@Code.links":
+	[
+		"MeasureDDS-AHM-InTransit.hierarchies/MeasureDDS-AHM-InTransit.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureDDS-AHM-InTransit')/Hierarchies('MeasureDDS-AHM-InTransit')"
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"DO-InTransitAllocation",
+	"Alias":"MEMBER_NAME",
+	"Expression":"{[MeasureDDS-AHM-InTransit].[MeasureDDS-AHM-InTransit].MEMBERS}"
+}

@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"Total",
+	"Expression":"{DRILLUPMEMBER(ORDER(DRILLDOWNMEMBER({[Series].[Series].[TotalSeries]} , {[Series].[Series].[TotalSeries]} , RECURSIVE) , [Series].[Series].CURRENTMEMBER.PROPERTIES(\"MEMBER_NAME\") , ASC) , {[Series].[Series].[TotalSeries]})}"
+}

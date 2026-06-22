@@ -1,0 +1,13 @@
+#region Prolog
+
+sAttrName = 'DisplayName';
+sAttrType = 'A';
+#endregion
+#region Metadata
+
+if (SUBST( vDimensions, 1, 7 ) @= 'Measure'); 
+    if (DIMIX( '}ElementAttributes_' | vDimensions, sAttrName ) = 0); 
+        AttrInsert( vDimensions, '', sAttrName, sAttrType );  
+    endif;
+endif;
+#endregion

@@ -1,0 +1,25 @@
+{
+	"@type":"Subset",
+	"Name":"Year-L0",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Year')/Hierarchies('Year')/Elements('2026')"
+		},
+		{
+			"@id":"Dimensions('Year')/Hierarchies('Year')/Elements('2024')"
+		},
+		{
+			"@id":"Dimensions('Year')/Hierarchies('Year')/Elements('2025')"
+		},
+		{
+			"@id":"Dimensions('Year')/Hierarchies('Year')/Elements('2027')"
+		},
+		{
+			"@id":"Dimensions('Year')/Hierarchies('Year')/Elements('2028')"
+		},
+		{
+			"@id":"Dimensions('Year')/Hierarchies('Year')/Elements('2029')"
+		}
+	]
+}

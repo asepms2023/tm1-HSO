@@ -1,0 +1,30 @@
+#region Prolog
+sDimDealer = 'Dealer';
+
+#sHierarchyName = 'DealerGroupDealer';
+sHierarchyName = 'GroupDealer';
+sMainTotal = 'TotalDealer-byGroupDealer';
+
+if (HierarchyExists( sDimDealer, sHierarchyName ) <> 0); 
+    #HierarchyDestroy( sDimDealer, sHierarchyName);
+    HierarchyDeleteAllElements( sDimDealer, sHierarchyName );
+else;
+    HierarchyCreate( sDimDealer, sHierarchyName );
+endif;
+HierarchyElementInsert( sDimDealer, sHierarchyName, '', sMainTotal, 'C' ); 
+
+#endregion
+#region Metadata
+
+
+sGroupDealerName = CellGetS( '}ElementAttributes_Dealer', vDealer, 'GroupDealerName' );
+#sGroupDealerCode = CellGetS( '}ElementAttributes_Dealer', vDealer, 'GroupDealerCode' );
+
+if(ElementIsAncestor( sDimDealer, sHierarchyName, sMainTotal, sGroupDealerName ) = 0);
+    HierarchyElementComponentAdd( sDimDealer, sHierarchyName, sMainTotal, sGroupDealerName, 1 );
+endif;
+
+HierarchyElementComponentAdd( sDimDealer, sHierarchyName, sGroupDealerName, vDealer, 1 );
+
+
+#endregion

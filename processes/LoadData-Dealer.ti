@@ -1,0 +1,196 @@
+#region Prolog
+
+# Declare Variables
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+sSyncCode = 'MD01';
+sDimDealer = 'Dealer';
+sTotalDealer = 'TotalDealer';
+sDimMainDealer = 'MainDealer';
+sTotalMainDealer = 'TotalMainDealer';
+sAttrDirectParent = 'DirectParent';
+
+# Logging Variables
+nErr = 0;
+nRow = 1;
+
+# Reset Data Logging
+sProcessResetDataLogging= 'Admin-ResetDataLogging';
+ExecuteProcess( sProcessResetDataLogging,
+	'pSyncCode', sSyncCode,
+	'pMainDealer', '' );
+#endregion
+#region Metadata
+
+# --- Insert Element Dealer---
+IF( vDealerCode @<> '' & vStatus = 1 );
+    IF( DIMIX( sDimDealer, vDealerCode ) = 0 );
+        # DimensionElementInsert( sDimDealer, '', vDealerCode, 'N' );
+        DimensionElementComponentAdd( sDimDealer, sTotalDealer, vDealerCode, 1 );
+    ENDIF;
+ENDIF;
+
+# --- Insert Element MainDealer---
+IF( vMainDealerCode @<> '' & vStatus = 1 );
+    # Define New Parent QQ/ SemiQQ
+    sParentQQ = vMainDealerCode | ' Total';
+    
+    IF(vFlagQQ @= 'Reguler');
+        # Add New Reguler Main Dealer
+        IF(DIMIX(sDimMainDealer, vMainDealerCode) = 0);
+            DimensionElementComponentAdd( sDimMainDealer, sTotalMainDealer, vMainDealerCode, 1 );
+        ENDIF;
+    ELSE;
+        # Add Parent QQ
+        IF(DIMIX(sDimMainDealer, sParentQQ) = 0);
+            DimensionElementComponentAdd( sDimMainDealer, sTotalMainDealer, sParentQQ, 1 );
+        ENDIF;
+        # Update Existing Hierarchy by Adding QQ Main Dealer
+        IF(ELISANC(sDimMainDealer, sParentQQ, vMainDealerCode) = 0);
+            DimensionElementComponentAdd( sDimMainDealer, sParentQQ, vMainDealerCode, 1 );
+        ENDIF;
+        # Add QQ / Semi QQ Main Dealer 
+        sMainDealerQQ = vMainDealerCode | '-' | vFlagQQ | '-' | vAreaQQ;
+        IF(DIMIX(sDimMainDealer, sMainDealerQQ) = 0);
+            DimensionElementComponentAdd( sDimMainDealer, sParentQQ, sMainDealerQQ, 1 );
+        ENDIF;
+        # Prevent Double, Remove Element From Main Total
+        IF(ELPAR(sDimMainDealer, vMainDealerCode, 1) @= sTotalMainDealer);
+            DimensionElementComponentDelete( sDimMainDealer, sTotalMainDealer, vMainDealerCode );
+        ENDIF;
+    ENDIF;
+ENDIF;
+
+
+#endregion
+#region Data
+
+# Jika Status bukan 1, maka skip
+IF( vStatus <> 1 );
+    ItemSkip;
+ENDIF;
+
+# Retrieves Logging Data
+if (nRow = 1); 
+    sCutOffDate = '';
+    sCutOffTime = '';
+    sRequestData = '';
+    nRow = nRow + 1;
+endif;
+
+# Declare Variables
+sMDCodeName = vMainDealerCode | ' - ' |  vMainDealerName;
+sDealerCodeName = vDealerCode | ' - ' | vDealerName;
+sTotal = vMainDealerCode | ' Total';
+sMDNameQQ = vMainDealerName | ' - ' | vAreaQQ;
+sMDCodeNameQQ = vMainDealerCode | ' - ' | sMDNameQQ;
+sMDQQ = vMainDealerCode | '-' | vFlagQQ | '-' | vAreaQQ;
+sParentQQ = vMainDealerCode | ' Total';
+sParentMDNameTotal = vMainDealerName | ' Total';
+sParentMDCodeNameTotal = vMainDealerCode | ' - ' | sParentMDNameTotal;
+
+
+# 1. Format untuk Elemen TOTAL (Parent)
+sParentMDCodeHSO_Total = vMainDealerCodeHSO | ' Total';      
+sParentMDCodeNameHSO_Total = vMainDealerCodeHSO |' - '| vMainDealerName | ' Total';             
+
+# 2. Format untuk Elemen LEAF REGULER (Contoh: R4Z atau Q01)
+sMDCodeNameHSO_Leaf = vMainDealerCodeHSO | ' - ' | vMainDealerName;   
+
+# 3. Format untuk Elemen LEAF QQ (Contoh: Q01-QQ-Nunukan)
+sMDCodeHSO_QQ = vMainDealerCodeHSO | '-' | vFlagQQ | '-' | vAreaQQ;  
+sMDCodeNameHSO_QQ = vMainDealerCodeHSO | ' - ' | vMainDealerName | ' - ' | vAreaQQ;
+
+
+
+# --- Attribute Dealer ---
+AttrPutS( vMainDealerCode, sDimDealer, vDealerCode, 'MainDealerCode' );
+AttrPutS( vMainDealerName, sDimDealer, vDealerCode, 'MainDealerName' );
+AttrPutS( vMainDealerCodeHSO, sDimDealer, vDealerCode, 'MainDealerCodeHSO' );
+AttrPutS( vDealerName, sDimDealer, vDealerCode, 'DealerName' );
+AttrPutS( sDealerCodeName, sDimDealer, vDealerCode, 'DealerCodeName' );
+AttrPutS( vDealerAHMCode, sDimDealer, vDealerCode, 'DealerAHMCode' );
+AttrPutS( vGroupDealerCode, sDimDealer, vDealerCode, 'GroupDealerCode' );
+AttrPutS( vGroupDealerName, sDimDealer, vDealerCode, 'GroupDealerName' );
+AttrPutS( vTypeChannel,sDimDealer, vDealerCode, 'TypeChannel' );
+AttrPutS( vAreaQQ, sDimDealer, vDealerCode, 'AreaQQ' );
+AttrPutS( vIsSemiQQ, sDimDealer, vDealerCode, 'IsSemiQQ' );
+AttrPutS( vFlagQQ, sDimDealer, vDealerCode, 'FlagQQ' );
+
+#Added by MR -- update TM1 Code to Dealer Attribute
+if (vFlagQQ @<> 'Reguler'); 
+    AttrPutS(sMDQQ, sDimDealer, vDealerCode, 'MainDealerCodeTM1' );
+else;
+    AttrPutS(vMainDealerCode, sDimDealer, vDealerCode, 'MainDealerCodeTM1' );
+endif;
+
+# --- Attribute MainDealer ---
+IF (vFlagQQ @<> 'Reguler');
+    AttrPutS( sMDNameQQ, sDimMainDealer, sMDQQ, 'MainDealerName' );
+    AttrPutS( sMDCodeNameQQ, sDimMainDealer, sMDQQ, 'MainDealerCodeName' );
+    AttrPutS( vAreaQQ, sDimMainDealer, sMDQQ, 'AreaQQ' );
+    AttrPutS( vIsSemiQQ, sDimMainDealer, sMDQQ, 'IsSemiQQ' );
+    AttrPutS( vFlagQQ, sDimMainDealer, sMDQQ, 'DistType' );
+
+    AttrPutS( sParentMDNameTotal, sDimMainDealer, sParentQQ, 'MainDealerName' );
+    AttrPutS( sParentMDCodeNameTotal, sDimMainDealer, sParentQQ, 'MainDealerCodeName' );
+
+    AttrPutS( sMDCodeHSO_QQ, sDimMainDealer, sMDQQ, 'MainDealerCodeHSO' );
+    AttrPutS( sMDCodeNameHSO_QQ, sDimMainDealer, sMDQQ, 'MainDealerCodeNameHSO' );
+
+    # Atribut untuk Elemen Parent (Total)
+    AttrPutS( sParentMDNameTotal, sDimMainDealer, sParentQQ, 'MainDealerName' );
+    AttrPutS( sParentMDCodeNameTotal, sDimMainDealer, sParentQQ, 'MainDealerCodeName' );
+    AttrPutS( sParentMDCodeHSO_Total, sDimMainDealer, sParentQQ, 'MainDealerCodeHSO' );   
+    AttrPutS( sParentMDCodeNameHSO_Total, sDimMainDealer, sParentQQ, 'MainDealerCodeNameHSO' ); 
+
+    #Added by MR -- update Region to MainDealer Attribute
+    AttrPutS( vMainDealerCode, sDimMainDealer, sParentQQ, 'Region' );
+    AttrPutS( vMainDealerCode, sDimMainDealer, sMDQQ, 'Region' );
+
+ELSE;
+    AttrPutS( vMainDealerName, sDimMainDealer, vMainDealerCode, 'MainDealerName' );
+    AttrPutS( sMDCodeName, sDimMainDealer, vMainDealerCode, 'MainDealerCodeName' );
+    AttrPutS( vAreaQQ, sDimMainDealer, vMainDealerCode, 'AreaQQ' );
+    AttrPutS( vIsSemiQQ, sDimMainDealer, vMainDealerCode, 'IsSemiQQ' );
+    AttrPutS( vFlagQQ, sDimMainDealer, vMainDealerCode, 'DistType' );
+    
+    AttrPutS( vMainDealerCodeHSO, sDimMainDealer, vMainDealerCode, 'MainDealerCodeHSO' );     
+    AttrPutS( sMDCodeNameHSO_Leaf, sDimMainDealer, vMainDealerCode, 'MainDealerCodeNameHSO' ); 
+
+    #Added by MR -- update Region to MainDealer Attribute
+    AttrPutS( vMainDealerCode, sDimMainDealer, vMainDealerCode, 'Region' );
+    
+ENDIF;
+
+
+#endregion
+#region Epilog
+
+# Generate Hierarchy DealerGroupDealer
+ExecuteProcess( 'Hierarchy-DealerGroupDealer' );
+
+# Record Data Logging
+sProcessRecordDataLogging= 'Admin-RecordDataLogging';
+if (nErr = 0); 
+    nStatus = 1;
+    sMessage = 'Data Processed Successfully.';
+else;
+    nStatus = 0;
+    sMessage = 'Error while Processing Data. Check Logs for details.';
+endif;
+ExecuteProcess( sProcessRecordDataLogging,
+	'pSyncCode', sSyncCode,
+	'pMainDealer', '',
+	'pMessage', sMessage,
+	'pStatus', nStatus,
+	'pCutOffDate', sCutOffDate,
+	'pCutOffTime', sCutOffTime,
+	'pRequestDate', '',
+    'pUser', sUser);
+#endregion

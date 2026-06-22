@@ -1,0 +1,30 @@
+{
+	"@type":"Cube",
+	"Name":"20-2DDS-AHM-InTransit",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('Day')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Revision')"
+		},
+		{
+			"@id":"Dimensions('MeasureDDS-AHM-InTransit')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"20-2DDS-AHM-InTransit.views/DDS-AHM-InTransit.json",
+		"20-2DDS-AHM-InTransit.views/Default.json"
+	]
+}

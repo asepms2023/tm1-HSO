@@ -1,0 +1,20 @@
+{
+	"@type":"Process",
+	"Name":"Admin-CreateNewUserGroup",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Admin-CreateNewUserGroup.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pNewGroup",
+			"Prompt":"Input New User Group",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

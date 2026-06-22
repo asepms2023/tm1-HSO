@@ -1,0 +1,62 @@
+{
+	"@type":"Process",
+	"Name":"Admin-RecordDataLogging",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Admin-RecordDataLogging.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pSyncCode",
+			"Prompt":"Input Sync Code",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pMainDealer",
+			"Prompt":"Input Main Dealer",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pMessage",
+			"Prompt":"Input Message",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pStatus",
+			"Prompt":"Input Status (1/0)",
+			"Value":0,
+			"Type":"Numeric"
+		},
+		{
+			"Name":"pCutOffDate",
+			"Prompt":"Input CutOffDate",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pCutOffTime",
+			"Prompt":"Input CutOffTime",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pRequestDate",
+			"Prompt":"Input RequestDate",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pUser",
+			"Prompt":"Input User",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

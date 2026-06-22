@@ -1,0 +1,32 @@
+{
+	"@type":"Process",
+	"Name":"Calc-10-SalesTarget",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Calc-10-SalesTarget.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pMainDealer",
+			"Prompt":"",
+			"Value":"K0Z",
+			"Type":"String"
+		},
+		{
+			"Name":"pYear",
+			"Prompt":"",
+			"Value":"2026",
+			"Type":"String"
+		},
+		{
+			"Name":"pMonth",
+			"Prompt":"",
+			"Value":" May",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

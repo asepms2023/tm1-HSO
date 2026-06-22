@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureStockMD",
+	"Hierarchies@Code.links":
+	[
+		"MeasureStockMD.hierarchies/MeasureStockMD.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureStockMD')/Hierarchies('MeasureStockMD')"
+	}
+}

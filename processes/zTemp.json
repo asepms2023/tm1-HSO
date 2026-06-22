@@ -1,0 +1,12 @@
+{
+	"@type":"Process",
+	"Name":"zTemp",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"zTemp.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[]
+}

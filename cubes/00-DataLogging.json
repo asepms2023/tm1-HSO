@@ -1,0 +1,20 @@
+{
+	"@type":"Cube",
+	"Name":"00-DataLogging",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('SyncCode')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('MeasureDataLogging')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"00-DataLogging.views/Default.json"
+	]
+}

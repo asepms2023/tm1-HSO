@@ -1,0 +1,157 @@
+#region Prolog
+
+# SECURITY CREATED BY REGION
+# DO NOT RUN THIS PROCESS WHILE OTHER PROCESSES STILL RUNNING
+
+#Declare Variables
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+sDimDealer = 'Dealer';
+sDimKabupaten = 'Kabupaten';
+sDimUserGroup = '}Groups';
+
+sCubeDealerAttr = '}ElementAttributes_' | sDimDealer;
+sHierarchyGroupDealer = 'GroupDealer';
+
+sTotalDealer = 'TotalDealer';
+sTotalGroupDealer = 'TotalDealer-byGroupDealer';
+sTotalKabupaten = 'TotalKabupaten';
+
+sUserGroupHO = 'HO';
+
+#Reset Security Cube 
+
+sCubeDestination = '}ElementSecurity_' | sDimDealer;
+
+sDestinationViewName = 'zD_' | sProcessName | '_' | sUser;
+sDestinationSubsetName = 'zD_' | sProcessName | '_' | sUser;
+
+
+## Delete Previous Data
+## Set up View Name and Subset for Zero Out
+sCubeName = sCubeDestination;
+If( ViewExists( sCubeName, sDestinationViewName) <> 0);
+     ViewDestroy( sCubeName, sDestinationViewName);
+EndIf;
+ViewCreate( sCubeName, sDestinationViewName, 1);
+
+nDimensionIndex = 1;
+While( TabDim( sCubeName, nDimensionIndex) @<>'');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If(SubsetExists( sDimensionName, sDestinationSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sDestinationSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sDestinationSubsetName, 1);
+     EndIf;
+
+     If( sDimensionName @= '' );
+	 ##No Action
+     elseif( sDimensionName @= sDimDealer );
+         sMDX = 'TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | '])';
+         SubsetMDXSet( sDimensionName, sDestinationSubsetName, sMDX );
+     Else;
+         sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
+         SubsetMDXSet( sDimensionName, sDestinationSubsetName, sMDX );
+     EndIf;
+     ViewSubsetAssign( sCubeName, sDestinationViewName, sDimensionName, sDestinationSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+
+## View zero Out ##
+ViewZeroOut( sCubeName, sDestinationViewName);
+
+#Reset Security GroupDealer
+ViewZeroOut( sCubeName, 'GroupDealerSecurity');
+
+#endregion
+#region Data
+
+#Ignore TotalDealer since the security will be set together with the dealer
+if (TRIM(vDealer) @= 'TotalDealer'); 
+    ItemSkip; 
+endif;
+
+#Retrieves Region from Dealer (Dealer MainDealerCode = MainDealer Region)
+sRegion = CellGetS( sCubeDealerAttr, vDealer, 'MainDealerCode' );
+if (TRIM( sRegion ) @= ''); 
+    ItemReject( 'Error updating security Dealer: ' | vDealer | ' because the Region has not defined to dealer yet.' );  
+endif;
+
+#Set Region UserGroup
+sUserGroupMD = 'MD-' | sRegion;
+#Check if the Region has been defined as User Group. 
+nCheck = DIMIX( sDimUserGroup, sUserGroupMD );
+if (nCheck = 0); 
+    ItemReject( 'Error updating security Dealer: ' | vDealer | ' to Security Group: ' | sUserGroupMD | ' for the security does not exist.' ); 
+endif;
+
+
+#Assign Security Dealer to Region & HO UserGroup 
+ElementSecurityPut( 'Write', sDimDealer, vDealer, sUserGroupMD );
+ElementSecurityPut( 'Read', sDimDealer, vDealer, sUserGroupHO );
+
+
+#Assign Security TotalDealer to Region & HO UserGroup 
+sCurrentSecurityMD = ElementSecurityGet( sDimDealer, sTotalDealer, sUserGroupMD );
+if (sCurrentSecurityMD @<> 'Write'); 
+    ElementSecurityPut( 'Write', sDimDealer, sTotalDealer, sUserGroupMD );
+endif;
+sCurrentSecurityHO = ElementSecurityGet( sDimDealer, sTotalDealer, sUserGroupHO );
+if (sCurrentSecurityHO @<> 'Read'); 
+    ElementSecurityPut( 'Read', sDimDealer, sTotalDealer, sUserGroupHO ); 
+endif;
+
+
+#Assign Security Group Dealer to Region & HO UserGroup
+#GroupDealer defined by GroupDealerName
+sGroupDealer = CellGetS( sCubeDealerAttr, vDealer, 'GroupDealerName' );
+if (TRIM(sGroupDealer) @<> ''); 
+    sCurrentSecurityMD = HierarchyElementSecurityGet( sDimDealer, sHierarchyGroupDealer, sGroupDealer, sUserGroupMD );
+    if (sCurrentSecurityMD @<> 'Write'); 
+        HierarchyElementSecurityPut( 'Write', sDimDealer, sHierarchyGroupDealer, sGroupDealer, sUserGroupMD ); 
+    endif;
+    sCurrentSecurityHO = HierarchyElementSecurityGet( sDimDealer, sHierarchyGroupDealer, sGroupDealer, sUserGroupHO );
+    if (sCurrentSecurityHO @<> 'Read'); 
+        HierarchyElementSecurityPut( 'Read', sDimDealer, sHierarchyGroupDealer, sGroupDealer, sUserGroupHO );
+    endif;
+endif;
+
+
+#Assign Security TotalDealer-byGroupDealer to Region & HO UserGroup
+sCurrentSecurityMD = HierarchyElementSecurityGet( sDimDealer, sHierarchyGroupDealer, sTotalGroupDealer, sUserGroupMD );
+if (sCurrentSecurityMD @<> 'Write'); 
+    HierarchyElementSecurityPut( 'Write', sDimDealer, sHierarchyGroupDealer, sTotalGroupDealer, sUserGroupMD ); 
+endif;
+sCurrentSecurityHO = HierarchyElementSecurityGet( sDimDealer, sHierarchyGroupDealer, sTotalGroupDealer, sUserGroupHO );
+if (sCurrentSecurityHO @<> 'Read'); 
+    HierarchyElementSecurityPut( 'Read', sDimDealer, sHierarchyGroupDealer, sTotalGroupDealer, sUserGroupHO );
+endif;
+
+
+## Assign Security Kabupaten to Region & HO UserGroup
+sKabupaten = CellGetS( sCubeDealerAttr, vDealer, 'PolregCode' );
+sCurrentSecurityMD = ElementSecurityGet( sDimKabupaten, sKabupaten, sUserGroupMD );
+if (sCurrentSecurityMD @<> 'Write'); 
+    ElementSecurityPut( 'Write', sDimKabupaten, sKabupaten, sUserGroupMD );
+endif;
+sCurrentSecurityHO = ElementSecurityGet( sDimKabupaten, sKabupaten, sUserGroupHO );
+if (sCurrentSecurityMD @<> 'Read'); 
+    ElementSecurityPut( 'Read', sDimKabupaten, sKabupaten, sUserGroupHO );
+endif;
+
+
+## Assign Security TotalKabupaten to Region & HO UserGroup
+sKabupaten = 'TotalKabupaten';
+sCurrentSecurityMD = ElementSecurityGet( sDimKabupaten, sKabupaten, sUserGroupMD );
+if (sCurrentSecurityMD @<> 'Write'); 
+    ElementSecurityPut( 'Write', sDimKabupaten, sKabupaten, sUserGroupMD );
+endif;
+sCurrentSecurityHO = ElementSecurityGet( sDimKabupaten, sKabupaten, sUserGroupHO );
+if (sCurrentSecurityMD @<> 'Read'); 
+    ElementSecurityPut( 'Read', sDimKabupaten, sKabupaten, sUserGroupHO );
+endif;
+#endregion

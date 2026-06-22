@@ -1,0 +1,34 @@
+SKIPCHECK;
+
+FEEDERS;
+
+# ====EXTERNAL====#
+#Region External Cube20-3MonthlyDistributionSeries
+  
+# Feed 001 - Rule 130,131,132 Cube 20-3MonthlyDistributionSeries
+['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockMD':'MeasureStockMD':'QtyOnHandMD'] =>
+  DB( '20-3MonthlyDistributionSeries', 'Target', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series, 'StockMD M-1' );
+
+#EndRegion
+
+#Region External Cube20-4MonthlyDistributionType
+  
+# Feed 001 - Rule 130,131,132 Cube 20-3MonthlyDistributionSeries
+['Day':'Day':'TotalDay','Color':'Color':'TotalColor','MeasureStockMD':'MeasureStockMD':'QtyOnHandMD'] =>
+  DB( '20-4MonthlyDistributionType', 'Target', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series,!Type, 'StockMD M-1' );
+
+#EndRegion
+
+#Region External Cube 20-5MonthlyDistributionTypeColor
+  
+# Feed 001 - Rule 130,131,132 Cube 20-5MonthlyDistributionTypeColor
+['Day':'Day':'TotalDay','MeasureStockMD':'MeasureStockMD':'QtyOnHandMD'] =>
+  DB( '20-5MonthlyDistributionTypeColor', 'Target', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series,!Color, !Type, 'StockMD M-1' );
+
+#EndRegion

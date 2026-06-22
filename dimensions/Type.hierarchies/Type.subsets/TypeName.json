@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"TypeName",
+	"Expression":"{ORDER(DRILLDOWNMEMBER({[Type].[Type].[TotalType]} , {[Type].[Type].[TotalType]} , RECURSIVE) , IIF([Type].[Type].CURRENTMEMBER.PROPERTIES(\"UnitName\")=\"\", [Type].[Type].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\"), [Type].[Type].CURRENTMEMBER.PROPERTIES(\"UnitName\")) , ASC)}"
+}

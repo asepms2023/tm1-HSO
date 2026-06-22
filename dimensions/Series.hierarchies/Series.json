@@ -1,0 +1,408 @@
+{
+	"@type":"Hierarchy",
+	"Name":"Series",
+	"Elements":
+	[
+		{
+			"Name":"TotalSeries",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"VARIO 125 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CB 150 X SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PCX 160 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SONIC SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SUPRA GTR SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GENIO SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"VARIO 160 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SCOOPY SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EM1 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CBR 250 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"STYLO 160 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"BEAT SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CBR 150 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ST125 DAX SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CUV SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CRF 150 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"REVO SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CB 150 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CT 125 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ADV 160 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"C 125 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"VERZA SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CRF 250 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SUPRA 125 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FORZA SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ICON SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CB 500 X SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CRF 1100 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CB650 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"XL 750 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CMX 1100 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GOLD WING SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Z125 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CMX 500 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TRANSALP SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PCX SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ST 125 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PCX 150 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CBR 500 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ADV 750 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CBR 1000 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CBR 600 SERIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CB 500 F SERIES",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"VARIO 125 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CB 150 X SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"PCX 160 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"SONIC SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"SUPRA GTR SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"GENIO SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"VARIO 160 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"SCOOPY SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"EM1 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CBR 250 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"STYLO 160 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"BEAT SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CBR 150 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"ST125 DAX SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CUV SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CRF 150 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"REVO SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CB 150 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CT 125 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"ADV 160 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"C 125 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"VERZA SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CRF 250 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"SUPRA 125 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"FORZA SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"ICON SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CB 500 X SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CRF 1100 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CB650 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"XL 750 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CMX 1100 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"GOLD WING SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"Z125 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CMX 500 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"TRANSALP SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"PCX SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"ST 125 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"PCX 150 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CBR 500 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"ADV 750 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CBR 1000 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CBR 600 SERIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalSeries",
+			"ComponentName":"CB 500 F SERIES",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"Series.subsets/Series.json",
+		"Series.subsets/Series-L0.json",
+		"Series.subsets/SeriesByMD.json",
+		"Series.subsets/Total.json"
+	]
+}

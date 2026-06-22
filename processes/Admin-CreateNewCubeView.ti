@@ -1,0 +1,15 @@
+#region Prolog
+
+# Validate Parameters
+IF(TRIM(pCubeName) @= ''); 
+    ItemReject('Cube Name Blank'); 
+ENDIF;
+
+IF(TRIM(pViewName) @= ''); 
+    ItemReject('View Name Blank'); 
+ENDIF;
+
+# Create View based on Parameters
+ViewCreate( pCubeName, pViewName);
+
+#endregion

@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"MeasureIndentMD",
+	"Alias":"DisplayName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureDistIndentMD')/Hierarchies('MeasureDistIndentMD')/Elements('QtyIndentDealer')"
+		}
+	]
+}

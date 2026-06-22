@@ -1,0 +1,17 @@
+{
+	"@type":"Subset",
+	"Name":"MeasurePurchaseContract",
+	"Alias":"DisplayName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasurePurchaseContract')/Hierarchies('MeasurePurchaseContract')/Elements('Distribusi')"
+		},
+		{
+			"@id":"Dimensions('MeasurePurchaseContract')/Hierarchies('MeasurePurchaseContract')/Elements('Indent')"
+		},
+		{
+			"@id":"Dimensions('MeasurePurchaseContract')/Hierarchies('MeasurePurchaseContract')/Elements('Distribusi+Indent')"
+		}
+	]
+}

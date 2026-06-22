@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"Fulfillment%",
+	"Alias":"MEMBER_NAME",
+	"Expression":"{[MeasureAssumptionByMD].[MeasureAssumptionByMD].MEMBERS}"
+}

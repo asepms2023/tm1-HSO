@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureWorkdays",
+	"Hierarchies@Code.links":
+	[
+		"MeasureWorkdays.hierarchies/MeasureWorkdays.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureWorkdays')/Hierarchies('MeasureWorkdays')"
+	}
+}

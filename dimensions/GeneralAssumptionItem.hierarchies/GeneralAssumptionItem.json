@@ -1,0 +1,15 @@
+{
+	"@type":"Hierarchy",
+	"Name":"GeneralAssumptionItem",
+	"Elements":
+	[
+		{
+			"Name":"UnitPriceForReportAmount",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"GeneralAssumptionItem.subsets/GeneralAssumptionItem.json"
+	]
+}

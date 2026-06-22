@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureMappingDealerPolreg",
+	"Hierarchies@Code.links":
+	[
+		"MeasureMappingDealerPolreg.hierarchies/MeasureMappingDealerPolreg.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureMappingDealerPolreg')/Hierarchies('MeasureMappingDealerPolreg')"
+	}
+}

@@ -1,0 +1,86 @@
+#region Prolog
+
+# Validate Parameters
+if (TRIM(pYear) @= ''); 
+    ItemReject( 'Year not valid' ); 
+endif;
+
+# Define Variables
+sDim = 'Year';
+sParent = 'TotalYear';
+
+IF( DIMIX( sDim, pYear ) = 0 );
+    DimensionElementComponentAdd( sDim, sParent, pYear, 1 );
+ENDIF;
+#endregion
+#region Metadata
+
+
+#endregion
+#region Data
+
+
+#endregion
+#region Epilog
+
+# Update Attributes
+nYear = StringToNumber( pYear );
+nYearMinus1  = nYear - 1;
+nYearPlus1   = nYear + 1;
+
+sYearMinus1 = NumberToString( nYearMinus1 );
+sYearPlus1  = NumberToString( nYearPlus1 );
+sYY = SUBST( pYear, 3, 2 );
+
+AttrPutS( sYearMinus1, sDim, pYear, 'Y-1' );
+AttrPutS( sYearPlus1,  sDim, pYear, 'Y+1' );
+AttrPutS( sYY,  sDim, pYear, 'YearYY' );
+
+# Update Calendar Control
+nDayNoStart = DAYNO(pYear | '-01-01' );
+nDayNoEnd = DAYNO(sYearPlus1 | '-01-01' );
+
+nDayNo = nDayNoStart;
+sUpdYYYY = '';
+sUpdMM = '';
+sUpdDD = '';
+
+while (nDayNo < nDayNoEnd); 
+    sDate = Date( nDayNo, 1 );
+    sYYYY = SUBST( sDate, 1, 4 );
+    sMM = SUBST( sDate, 6, 2 );
+    sDD = SUBST( sDate, 9, 2 );
+
+    # Update Value DayNo of the Day
+    CellPutN( nDayNo, '00-CalendarControl', sYYYY, sMM, sDD, 'DayNo' );
+
+    # Update Day of the Day
+    nDay = MOD(nDayNo, 7);
+    CellPutN( nDay, '00-CalendarControl', sYYYY, sMM, sDD, 'Day' );
+
+    # Update EndDate of the Month
+    if (NUMBR(sDD) = 1);
+        if (NUMBR(sMM) = 1); 
+            sUpdYYYY = sYearMinus1;
+            sUpdMM = '12'; 
+            sUpdDD = '31';
+        endif;
+    CellPutN( NUMBR(sUpdDD), '00-CalendarControl', sUpdYYYY, sUpdMM, 'NoDay', 'EndDate' ); 
+    endif;
+    
+    if( NUMBR( sMM) = 12 & NUMBR( sDD) = 31 );
+        sUpdYYYY = sYYYY;
+        sUpdMM = '12'; 
+        sUpdDD = '31';
+        CellPutN( NUMBR(sUpdDD), '00-CalendarControl', sUpdYYYY, sUpdMM, 'NoDay', 'EndDate' ); 
+    endif;
+    
+    
+    
+    sUpdYYYY = sYYYY;
+    sUpdMM = sMM;
+    sUpdDD = sDD;
+    
+    nDayNo = nDayNo + 1; 
+end;
+#endregion

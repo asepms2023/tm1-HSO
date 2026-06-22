@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"MeasureDDS-AHM",
+	"Alias":"MEMBER_NAME",
+	"Expression":"{[MeasureDDS-AHM].[MeasureDDS-AHM].MEMBERS}"
+}

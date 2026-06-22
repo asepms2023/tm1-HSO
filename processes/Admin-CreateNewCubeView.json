@@ -1,0 +1,26 @@
+{
+	"@type":"Process",
+	"Name":"Admin-CreateNewCubeView",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Admin-CreateNewCubeView.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pCubeName",
+			"Prompt":"Input Cube Name",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pViewName",
+			"Prompt":"Input View Name",
+			"Value":"zTI",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

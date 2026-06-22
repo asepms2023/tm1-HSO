@@ -1,0 +1,35 @@
+{
+	"@type":"Subset",
+	"Name":"PeriodControl",
+	"Alias":"DisplayName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureCalendarControl')/Hierarchies('MeasureCalendarControl')/Elements('M+1 YYYY')"
+		},
+		{
+			"@id":"Dimensions('MeasureCalendarControl')/Hierarchies('MeasureCalendarControl')/Elements('M+1 MMM')"
+		},
+		{
+			"@id":"Dimensions('MeasureCalendarControl')/Hierarchies('MeasureCalendarControl')/Elements('M-1 YYYY')"
+		},
+		{
+			"@id":"Dimensions('MeasureCalendarControl')/Hierarchies('MeasureCalendarControl')/Elements('M-1 MMM')"
+		},
+		{
+			"@id":"Dimensions('MeasureCalendarControl')/Hierarchies('MeasureCalendarControl')/Elements('M-2 YYYY')"
+		},
+		{
+			"@id":"Dimensions('MeasureCalendarControl')/Hierarchies('MeasureCalendarControl')/Elements('M-2 MMM')"
+		},
+		{
+			"@id":"Dimensions('MeasureCalendarControl')/Hierarchies('MeasureCalendarControl')/Elements('M-3 YYYY')"
+		},
+		{
+			"@id":"Dimensions('MeasureCalendarControl')/Hierarchies('MeasureCalendarControl')/Elements('M-3 MMM')"
+		},
+		{
+			"@id":"Dimensions('MeasureCalendarControl')/Hierarchies('MeasureCalendarControl')/Elements('EndDate')"
+		}
+	]
+}

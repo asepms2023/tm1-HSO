@@ -1,0 +1,59 @@
+#region Prolog
+sDimDealer     = 'Dealer';
+sDimMainDealer = 'MainDealer';
+#endregion
+#region Metadata
+
+# --- Insert Element Dealer---
+IF( vDealerCode @<> '' & vStatus = 1 );
+    IF( DIMIX( sDimDealer, vDealerCode ) = 0 );
+        # DimensionElementInsert( sDimDealer, '', vDealerCode, 'N' );
+        DimensionElementComponentAdd( sDimDealer, 'TotalDealer', vDealerCode, 1 );
+    ENDIF;
+ENDIF;
+
+# --- Insert Element MainDealer---
+IF( vMainDealerCode @<> '' & vStatus = 1  );
+    IF( DIMIX( sDimMainDealer, vMainDealerCode ) = 0 );
+        # DimensionElementInsert( sDimMainDealer, '', vMainDealerCode, 'N' );
+        DimensionElementComponentAdd( sDimMainDealer, 'TotalMainDealer', vMainDealerCode, 1 );
+    ENDIF;
+ENDIF;
+
+
+#endregion
+#region Data
+
+
+# Jika Status bukan 1, maka skip
+IF( vStatus <> 1 );
+    ItemSkip;
+ENDIF;
+
+sMainDealerCodeName = vMainDealerCode | ' - ' | vMainDealerName;
+sDealerCodeName = vDealerCode | ' - ' | vDealerName;
+
+# --- Attribute Dealer ---
+AttrPutS( vMainDealerCode, sDimDealer, vDealerCode, 'MainDealerCode' );
+AttrPutS( vMainDealerName, sDimDealer, vDealerCode, 'MainDealerName' );
+AttrPutS( vMainDealerCodeHSO, sDimDealer, vDealerCode, 'MainDealerCodeHSO' );
+AttrPutS( vDealerName, sDimDealer, vDealerCode, 'DealerName' );
+AttrPutS( sDealerCodeName, sDimDealer, vDealerCode, 'DealerCodeName' );
+AttrPutS( vDealerAHMCode, sDimDealer, vDealerCode, 'DealerAHMCode' );
+AttrPutS( vGroupDealerCode, sDimDealer, vDealerCode, 'GroupDealerCode' );
+AttrPutS( vGroupDealerName, sDimDealer, vDealerCode, 'GroupDealerName' );
+AttrPutS( vTypeChannel,sDimDealer, vDealerCode, 'TypeChannel' );
+AttrPutS( vAreaQQ, sDimDealer, vDealerCode, 'AreaQQ' );
+AttrPutS( vIsSemiQQ, sDimDealer, vDealerCode, 'IsSemiQQ' );
+AttrPutS( vFlagQQ, sDimDealer, vDealerCode, 'FlagQQ' );
+
+# --- Attribute MainDealer ---
+AttrPutS( vMainDealerName, sDimMainDealer, vMainDealerCode, 'MainDealerName' );
+AttrPutS( sMainDealerCodeName, sDimMainDealer, vMainDealerCode, 'MainDealerCodeName' );
+AttrPutS( vAreaQQ,  sDimMainDealer, vMainDealerCode, 'AreaQQ' );
+AttrPutS( vIsSemiQQ, sDimMainDealer, vMainDealerCode, 'IsSemiQQ' );
+AttrPutS( vFlagQQ, sDimMainDealer, vMainDealerCode, 'DistType' );
+#endregion
+#region Epilog
+ExecuteProcess( 'Hierarchy-DealerGroupDealer' );
+#endregion

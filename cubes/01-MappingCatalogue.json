@@ -1,0 +1,27 @@
+{
+	"@type":"Cube",
+	"Name":"01-MappingCatalogue",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Series')"
+		},
+		{
+			"@id":"Dimensions('Type')"
+		},
+		{
+			"@id":"Dimensions('Color')"
+		},
+		{
+			"@id":"Dimensions('MeasureMappingCatalogue')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"01-MappingCatalogue.views/Default.json",
+		"01-MappingCatalogue.views/MappingCatalog.json"
+	]
+}

@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"Workdays",
+	"Alias":"DisplayName",
+	"Expression":"{{TM1FILTERBYLEVEL(TM1SUBSETALL([MeasureWorkdays].[MeasureWorkdays]) , 0)}}"
+}

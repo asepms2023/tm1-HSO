@@ -1,0 +1,15 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureDDS-AHM-InTransit",
+	"Elements":
+	[
+		{
+			"Name":"DO-InTransitAllocation",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureDDS-AHM-InTransit.subsets/DO-InTransitAllocation.json"
+	]
+}

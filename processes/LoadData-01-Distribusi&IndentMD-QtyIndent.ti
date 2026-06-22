@@ -1,0 +1,130 @@
+#region Prolog
+
+## Declare Variables
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+sCubeDestination = '01-Distribusi&IndentMD';
+
+sSyncCode = 'INMD';
+sYear = CellGetS( '00-ControlPanel', 'CurrentYear', 'String' );
+sMonth = CellGetS( '00-ControlPanel', 'CurrentMonth', 'String' );
+sDay = 'NoDay';
+sMeasure = 'QtyIndentDealer';
+
+# Logging Variables
+nErr = 0;
+nRow = 1;
+
+# Reset Data Logging
+sProcessResetDataLogging= 'Admin-ResetDataLogging';
+ExecuteProcess( sProcessResetDataLogging,
+	'pSyncCode', sSyncCode,
+	'pMainDealer', pMainDealer );
+
+# Set Cube Logging Off
+CubeSetLogChanges( sCubeDestination, 0 );
+
+sDestinationViewName = 'zD_' | sProcessName | '_' | sUser;
+sDestinationSubsetName = 'zD_' | sProcessName | '_' | sUser;
+
+## Delete Previous Data
+## Set up View Name and Subset for Zero Out
+sCubeName = sCubeDestination;
+If( ViewExists( sCubeName, sDestinationViewName) <> 0);
+     ViewDestroy( sCubeName, sDestinationViewName);
+EndIf;
+ViewCreate( sCubeName, sDestinationViewName, 1);
+
+nDimensionIndex = 1;
+While( TabDim( sCubeName, nDimensionIndex) @<>'');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If(SubsetExists( sDimensionName, sDestinationSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sDestinationSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sDestinationSubsetName, 1);
+     EndIf;
+
+     If( sDimensionName @= '' );
+	 ##No Action
+     ElseIf( sDimensionName @= 'Year' );
+          sElementName = sYear;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Month' );
+          sElementName = sMonth;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Day' );
+          sElementName = sDay;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+    ElseIf( sDimensionName @= 'MainDealer' );
+          If(DIMIX('MainDealer', pMainDealer | ' Total') <> 0);
+               sMDX = '{ DRILLDOWNMEMBER({[MainDealer].[MainDealer].[' | pMainDealer | ' Total]} , {[MainDealer].[MainDealer].[' | pMainDealer | ' Total]} , RECURSIVE) }';
+               SubsetMDXSet('MainDealer', sDestinationSubsetName, sMDX);
+          Else;
+               SubsetElementInsert('MainDealer', sDestinationSubsetName, pMainDealer, 1);
+          EndIf;
+     ElseIf( sDimensionName @= 'MeasureStockDealer' );
+          sElementName = sMeasure;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     Else;
+         sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
+         SubsetMDXSet( sDimensionName, sDestinationSubsetName, sMDX );
+     EndIf;
+     ViewSubsetAssign( sCubeName, sDestinationViewName, sDimensionName, sDestinationSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+
+ViewZeroOut( sCubeName, sDestinationViewName);
+#endregion
+#region Metadata
+
+#endregion
+#region Data
+
+if (nRow = 1); 
+    ## View zero Out ##
+    
+
+    # Retrieves Logging Data
+    sCutOffDate = vCutoffDate;
+    sCutOffTime = vCutoffTime;
+    sRequestData = '';
+
+    nRow = nRow + 1;
+endif;
+
+sSeries = CellGetS( '}ElementAttributes_Type', vKode_Tipe_Unit, 'Series' );
+sKab = CellGetS( '}ElementAttributes_Dealer', vDealerCode, 'PolregCode' );
+
+
+if (CellIsUpdateable(sCubeDestination, sYear, sMonth, sDay, vMainDealerCode, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sMeasure ) <> 0); 
+    CellIncrementN( vQtyIndent, sCubeDestination, sYear, sMonth, sDay, vMainDealerCode, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sMeasure); 
+endif;
+
+#endregion
+#region Epilog
+# Set Cube Logging On
+CubeSetLogChanges( sCubeDestination, 1 );
+
+# Record Data Logging
+sProcessRecordDataLogging= 'Admin-RecordDataLogging';
+if (nErr = 0); 
+    nStatus = 1;
+    sMessage = 'Data Processed Successfully.';
+else;
+    nStatus = 0;
+    sMessage = 'Error while Processing Data. Check Logs for details.';
+endif;
+ExecuteProcess( sProcessRecordDataLogging,
+	'pSyncCode', sSyncCode,
+	'pMainDealer', pMainDealer,
+	'pMessage', sMessage,
+	'pStatus', nStatus,
+	'pCutOffDate', sCutOffDate,
+	'pCutOffTime', sCutOffTime,
+	'pRequestDate', '' );
+#endregion

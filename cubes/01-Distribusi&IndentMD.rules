@@ -1,0 +1,65 @@
+SKIPCHECK;
+
+FEEDERS;
+
+# ====EXTERNAL====#
+#Region External Cube 20-3MonthlyDistributionSeries
+  
+# Feed E001 - Rule 120 Cube 20-3MonthlyDistributionSeries
+['Day':'Day':'TotalDay','Kabupaten':'Kabupaten':'TotalKabupaten','Type':'Type':'TotalType','Color':'Color':'TotalColor','Dealer':'Dealer':'TotalDealer','MeasureDistIndentMD':'MeasureDistIndentMD':'DistMD'] =>
+  DB( '20-3MonthlyDistributionSeries', 'Target', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series, 'DistMD M-1' );
+
+# Feed E002 - Rule 230 Cube 20-3MonthlyDistributionSeries
+['Day':'Day':'NoDay','Kabupaten':'Kabupaten':'TotalKabupaten','Type':'Type':'TotalType','Color':'Color':'TotalColor','Dealer':'Dealer':'TotalDealer'] =>
+  DB( '20-3MonthlyDistributionSeries', 'Target', !Year, !Month, !MainDealer, !Series, 'Indent' );
+
+#EndRegion
+
+#Region External Cube 20-4MonthlyDistributionType
+  
+# Feed E001 - Rule 120 Cube 20-4MonthlyDistributionType
+['Day':'Day':'TotalDay','Kabupaten':'Kabupaten':'TotalKabupaten','Color':'Color':'TotalColor','Dealer':'Dealer':'TotalDealer','MeasureDistIndentMD':'MeasureDistIndentMD':'DistMD'] =>
+  DB( '20-4MonthlyDistributionType', 'Target', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series, !Type, 'DistMD M-1' );
+
+# Feed E002 - Rule 230 Cube 20-4MonthlyDistributionType
+['Day':'Day':'NoDay','Kabupaten':'Kabupaten':'TotalKabupaten','Color':'Color':'TotalColor','Dealer':'Dealer':'TotalDealer'] =>
+  DB( '20-4MonthlyDistributionType', 'Target', !Year, !Month, !MainDealer, !Series,!Type, 'Indent' );
+
+#EndRegion
+
+  
+#Region External Cube 20-5MonthlyDistributionTypeColor
+  
+# Feed E001 - Rule 120 Cube 20-5MonthlyDistributionTypeColor
+['Day':'Day':'TotalDay','Kabupaten':'Kabupaten':'TotalKabupaten','Dealer':'Dealer':'TotalDealer','MeasureDistIndentMD':'MeasureDistIndentMD':'DistMD'] =>
+  DB( '20-5MonthlyDistributionTypeColor', 'Target', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series,!Color, !Type, 'DistMD M-1' );
+
+# Feed E002 - Rule 230 Cube 20-5MonthlyDistributionTypeColor
+['Day':'Day':'NoDay','Kabupaten':'Kabupaten':'TotalKabupaten','Dealer':'Dealer':'TotalDealer'] =>
+  DB( '20-5MonthlyDistributionTypeColor', 'Target', !Year, !Month, !MainDealer, !Series,!Color, !Type, 'Indent' );
+
+#EndRegion
+
+  
+#Region External Cube 20-6MonthlyDistributionKabupaten
+  
+# Feed E001 - Rule 110 Cube 20-6MonthlyDistributionKabupaten
+['Day':'Day':'NoDay','Dealer':'Dealer':'TotalDealer','MeasureDistIndentMD':'MeasureDistIndentMD':'QtyIndentDealer'] =>
+  DB( '20-6MonthlyDistributionKabupaten', 'Target', !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Indent' );
+
+#EndRegion
+
+
+#Region External Cube 20-7MonthlyDistributionDealer
+  
+# Feed E001 - Rule 110 Cube 20-7MonthlyDistributionDealer
+['Day':'Day':'NoDay','MeasureDistIndentMD':'MeasureDistIndentMD':'QtyIndentDealer'] =>
+  DB( '20-7MonthlyDistributionDealer', 'Target', !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Indent' );
+
+#EndRegion

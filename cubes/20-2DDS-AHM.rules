@@ -1,0 +1,26 @@
+SKIPCHECK;
+
+# Rule 010 - Validate Correct Date - No Feeder
+[] = N:
+  IF( DB( '00-CalendarControl', !Year, !Month, !Day, 'DayNo' ) = 0, 
+  0, 
+  CONTINUE );
+
+['Revision':'Revision':'0'] = N:
+    IF( DB( '00-TransactionLogging', !Year, !Month, 'NoDay', !MainDealer, 'PC-AHM-Confirmation', 'Flag' ) = 1,
+  DB( '20-2DDS-AHM', !Year, !Month, !Day, !MainDealer, DB( '00-TransactionLogging', !Year, !Month, 'NoDay', !MainDealer, 'DDS-AHM-Confirmation', 'Revision' ),
+      !Series, !Color, !Type, !MeasureDDS-AHM ), CONTINUE);
+
+# Rule 100 - Calc InTransit - Feeder 100
+['MeasureDDS-AHM':'MeasureDDS-AHM':'InTransit'] = N:
+  ROUNDP( 
+    ['MeasureDDS-AHM':'MeasureDDS-AHM':'DDS'] * 
+    DB( '20-2DDS-AHM-InTransit', !Year, !Month, !Day, !MainDealer, !Revision, 'DO-InTransitAllocation' ), 
+    0 );
+
+
+FEEDERS;
+
+# Feeder 100 - Feeds Rule 100
+['MeasureDDS-AHM':'MeasureDDS-AHM':'DDS'] =>
+  ['MeasureDDS-AHM':'MeasureDDS-AHM':'InTransit'],['Revision':'Revision':'0'];

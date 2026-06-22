@@ -1,0 +1,15 @@
+{
+	"@type":"Hierarchy",
+	"Name":"ControlPanelAPIItem",
+	"Elements":
+	[
+		{
+			"Name":"SourceFileLocation",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"ControlPanelAPIItem.subsets/ControlPanelItem.json"
+	]
+}

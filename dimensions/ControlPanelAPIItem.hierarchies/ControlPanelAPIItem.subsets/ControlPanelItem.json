@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"ControlPanelItem",
+	"Expression":"{{TM1FILTERBYLEVEL(TM1SUBSETALL([ControlPanelAPIItem].[ControlPanelAPIItem]) , 0)}}"
+}

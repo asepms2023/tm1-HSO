@@ -1,0 +1,17 @@
+#region Prolog
+
+# AttrInsert( 'MainDealer', 'MainDealerName', 'MainDealerCodeName', 'A' );
+# AttrInsert( 'Day', 'DD', 'DayDD', 'A' );
+# AttrInsert( 'Month', 'MM', 'MonthMM', 'A' );
+# AttrInsert( 'SyncCode', 'FileName', 'Description', 'A' );
+# AttrInsert( 'SyncCode', 'Description', 'Code Description', 'A' );
+
+# AttrInsert( 'MainDealer', 'MainDealerCodeName', 'MainDealerCodeHSO','A' );
+# AttrInsert( 'MainDealer', 'MainDealerCodeHSO', 'MainDealerCodeNameHSO','A' );
+
+# AttrInsert( 'Dealer', 'MainDealerCodeHSO', 'MainDealerCodeTM1', 'S' );
+# AttrInsert( 'MainDealer', 'MainDealerCodeNameHSO', 'Region', 'S' );
+
+AttrInsert('Type','','UnitName','S');
+# AttrInsert('Type','UnitName','CommercialName','A');
+#endregion

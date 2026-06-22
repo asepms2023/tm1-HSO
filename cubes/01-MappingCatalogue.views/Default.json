@@ -1,0 +1,47 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[Color].[Color]" : "MEMBER_NAME",
+			"[MainDealer].[MainDealer]" : "MEMBER_NAME",
+			"[Series].[Series]" : "MEMBER_NAME",
+			"[Type].[Type]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[Color].[Color]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Color"
+			},
+			"[Series].[Series]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Series"
+			},
+			"[Type].[Type]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Type"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Color].[Color]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureMappingCatalogue].[MeasureMappingCatalogue]" : false,
+			"[Series].[Series]" : false,
+			"[Type].[Type]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"TypeColor-L0",
+	"Expression":"{{TM1FILTERBYLEVEL(TM1SUBSETALL([TypeColor].[TypeColor]) , 0)}}"
+}

@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"Konfirmasi-DDS-AHM",
+	"Alias":"MEMBER_NAME",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('TransactionRecord')/Hierarchies('TransactionRecord')/Elements('DDS-AHM-Confirmation')"
+		}
+	]
+}

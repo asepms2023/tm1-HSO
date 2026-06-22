@@ -1,0 +1,23 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasurePC-AHM",
+	"Elements":
+	[
+		{
+			"Name":"DistPlan",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DistPlan(Override)",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DistPlan(Final)",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasurePC-AHM.subsets/MeasurePC-AHM.json"
+	]
+}

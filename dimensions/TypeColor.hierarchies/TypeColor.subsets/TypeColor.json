@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"TypeColor",
+	"Expression":"{ORDER(DRILLDOWNMEMBER([TypeColor].[TypeColor].LEVELS(0).MEMBERS , {[TypeColor].[TypeColor].[TotalTypeColor]} , RECURSIVE) , [TypeColor].[TypeColor].CURRENTMEMBER.PROPERTIES(\"MEMBER_NAME\") , ASC)}"
+}

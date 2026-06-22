@@ -1,0 +1,174 @@
+SKIPCHECK;
+
+#Region Rule Default
+
+#Rule 010 - Enable Rule For Selected Version - No Feeder
+[] = IF( DB( '}ElementAttributes_Version', !Version, 'EnableRule' ) @= 'Yes', CONTINUE,STET);
+
+#Rule 011 - Allow Calculation only for mapped Catalouge
+[] = N:IF( 
+  DB('01-MappingDealerPolreg', !MainDealer, !Kabupaten, !Dealer, 'Mapping' ) = 0, 0, CONTINUE);
+
+#EndRegion
+
+#Region Stock M-1
+
+#Rule100 - Stock M-1 - Feeder E001 Cube 01-StockDealer
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Stock M-1'] = N: 
+  IF(
+  DB( '01-StockDealer',
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Kabupaten, !Series, !Type, !Color, !Dealer, 'QtyOnHand' ) > 0,
+  DB( '01-StockDealer',
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Kabupaten, !Series, !Type, !Color, !Dealer, 'QtyOnHand' ),
+  CONTINUE);
+
+#Rule101 - Stock M-1 -  Feeder E001 Cube 01-StockDealer
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Stock M-1'] = N: 
+  IF(
+  DB( '01-StockDealer',
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Kabupaten, !Series, !Type, !Color, !Dealer, 'QtyOnHand' ) <= 0 &
+  DB( '}ElementAttributes_MainDealer', !MainDealer, 'DistType' ) @<> 'Reguler',
+  DB( '01-StockDealer',
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-DataLogging', 'SD01', SUBST( !MainDealer, 1,3 ), 'LastUpdatedDD' ), !MainDealer, !Kabupaten, !Series, !Type, !Color, !Dealer, 'QtyOnHand' ),
+  CONTINUE);
+
+#Rule102 - Stock M-1 - Feeder E001 Cube 01-StockDealer
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Stock M-1'] = N: 
+  IF(
+  DB( '01-StockDealer',
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Kabupaten, !Series, !Type, !Color, !Dealer, 'QtyOnHand' ) <= 0,
+  DB( '01-StockDealer',
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-DataLogging', 'SD01', !MainDealer, 'LastUpdatedDD' ), !MainDealer, !Kabupaten, !Series, !Type, !Color, !Dealer, 'QtyOnHand' ),
+  CONTINUE);
+
+#EndRegion
+
+#Rule 110 - Indent - Feeder E001 Cube 01-Distribusi&IndentMD
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Indent'] = N:
+  DB( '01-Distribusi&IndentMD', !Year, !Month, 'NoDay', !MainDealer, !Kabupaten, !Series, !Type, !Color, !Dealer, 'QtyIndentDealer' );
+
+# Rule 120 - FulfillIndent - Feeder 100, 101
+['MeasureMonthlyDistribution2':'FulfillIndent'] = N:
+    IF( DB('20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'FulfillIndentOverride') < 0 %
+    (DB('20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'FulfillIndentOverride') >
+     DB('20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Stock M-1'))  , 
+        DB('20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Indent'), 
+        CONTINUE
+    );
+
+# Rule 121 - FulfillIndent - Feeder 100, 101
+['MeasureMonthlyDistribution2':'FulfillIndent'] = N:
+   IF(
+  DB('20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'FulfillIndentOverride') > 0,
+  DB('20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'FulfillIndentOverride'), 
+  DB('20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Indent'));
+
+# Rule 130 - Days - Feeder E001 Cube 20-6MonthlyDistributionKabupaten'
+# ======DAYS INI GUA BELOM TAU REFER KEMANA, SEMENTARA REFER KE 20-6==========#
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Days'] = DB( '20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Days' );
+
+
+# Rule 140 - Rounded Days - Feeder 102
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'RoundedDays'] = ROUND( DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Days' ) );
+
+#Rule 150 - Sales - Feeder E001 Cube 10-ReportDailySalesTarget
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Sales'] = N:
+  DB( '10-ReportDailySalesTarget', !Version, 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ),
+      'Day':'TotalDay', !MainDealer, !Kabupaten, !Series, !Type, !Color, !Dealer, 'SalesTarget' );
+
+# Rule 160 - Dist - No Feeder 
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Dist'] = N:
+  IF(
+  DB('20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Sales') < 1, 0, CONTINUE);
+
+# Rule 161 - Dist - Feeder 104
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Dist'] = N:
+  ROUND( DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'MeasureMonthlyDistribution2':'Dist (Calc)' ) );
+
+# Rule 170 - Stock - Feeder
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Stock'] = N:
+  IF( 
+  DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Sales' ) <= 0, 
+  DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'MeasureMonthlyDistribution2':'Stock (Calc)' ), 
+  CONTINUE );
+
+# Rule 171 - Stock - Feeder 105
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Stock'] = N:
+  IF(
+  DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Sales' ) > 0,
+  DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'RoundedDays' ) *
+  (DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Sales' ) \
+  DB( '01-Workdays', !Year, !Month, 'WorkingDays')), CONTINUE);
+
+# Rule 180 - Contr - Feeder 104
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Contr'] = 
+  DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Dist' ) \
+  DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Dealer':'TotalDealer', 'Dist' ) ;
+
+# Rule 190 - Contr*Dist - Feeder 104
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Contr*Dist'] = N:
+  DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Contr' ) *
+  DB( '20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Contr*Dist' );
+
+# Rule 200 - DistFinal - NoFeeder
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DistFinal'] = N:
+  IF( 
+  DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DistOverride' ) < 0, 0, CONTINUE );
+
+# Rule 201 - DistFinal - Feeder 103, 104
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DistFinal'] = N:
+  IF( 
+  DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DistOverride' ) > 0, 
+  DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DistOverride' ), 
+  DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Contr*Dist' ));
+
+# Rule 210 - DaysFinal - Feeder 106
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DaysFinal'] = 
+  DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DistFinal' ) \
+  (DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Sales' ) \
+  DB( '01-Workdays', !Year, !Month, 'WorkingDays'));
+
+
+FEEDERS;
+
+# Feeder 100 - Feeds Rule 120, 121
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'FulfillIndentOverride'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'FulfillIndent'];
+
+# Feeder 101 - Feeds Rule 120, 121
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Indent'] =>  
+  DB( IF( DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'FulfillIndentOverride') = 0, '20-7MonthlyDistributionDealer',''),
+                                                                              !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'FulfillIndent' );
+
+
+# Feeder 102 - Feeds Rule 140
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Days'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'RoundedDays'];
+
+# Feeder 103 - Feeds Rule 201
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DistOverride'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DistFinal'];
+
+# Feeder 104 - Feeds Rule 161, 180, 190, 201
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Dist (Calc)'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Dist'],
+  ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Contr'],
+  ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Contr*Dist'],
+  DB( IF( DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DistOverride') = 0, '20-7MonthlyDistributionDealer', ''),
+      !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DistFinal');
+  
+# Feeder 105 - Feeds Rule 170
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Stock (Calc)'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Stock'];
+
+# Feeder 106 - Feeds Rule 210
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'StockFinal'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DaysFinal'];

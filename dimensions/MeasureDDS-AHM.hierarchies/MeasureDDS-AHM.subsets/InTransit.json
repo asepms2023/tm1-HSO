@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"InTransit",
+	"Alias":"MEMBER_NAME",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureDDS-AHM')/Hierarchies('MeasureDDS-AHM')/Elements('InTransit')"
+		}
+	]
+}

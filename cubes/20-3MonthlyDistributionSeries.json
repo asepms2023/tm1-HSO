@@ -1,0 +1,32 @@
+{
+	"@type":"Cube",
+	"Name":"20-3MonthlyDistributionSeries",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Version')"
+		},
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Series')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')"
+		}
+	],
+	"Rules@Code.link":"20-3MonthlyDistributionSeries.rules",
+	"Views@Code.links":
+	[
+		"20-3MonthlyDistributionSeries.views/Dummy-MonthlyDistributionBySeries.json",
+		"20-3MonthlyDistributionSeries.views/MonthlyDistributionBySeries.json",
+		"20-3MonthlyDistributionSeries.views/zMonthlyDistributionBySeries.json"
+	]
+}

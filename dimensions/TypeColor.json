@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"TypeColor",
+	"Hierarchies@Code.links":
+	[
+		"TypeColor.hierarchies/TypeColor.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('TypeColor')/Hierarchies('TypeColor')"
+	}
+}

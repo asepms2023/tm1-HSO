@@ -1,0 +1,105 @@
+#region Prolog
+
+
+# Check if file exist
+if (FileExists( pFileName ) = 0); 
+    ItemReject( 'File does not exist' ); 
+endif;
+
+## Declare Variables
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+sCubeSource = '20-RekapPerSeries';
+sCubeDestination = '20-RekapPerSeries';
+
+sDestinationViewName = 'zD_' | sProcessName | '_' | sUser;
+sDestinationSubsetName = 'zD_' | sProcessName | '_' | sUser;
+
+## Delete Previous Data
+## Set up View Name and Subset for Zero Out
+sCubeName = sCubeDestination;
+If( ViewExists( sCubeName, sDestinationViewName) <> 0);
+     ViewDestroy( sCubeName, sDestinationViewName);
+EndIf;
+ViewCreate( sCubeName, sDestinationViewName, 1);
+
+nDimensionIndex = 1;
+While( TabDim( sCubeName, nDimensionIndex) @<>'');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If(SubsetExists( sDimensionName, sDestinationSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sDestinationSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sDestinationSubsetName, 1);
+     EndIf;
+
+     If( sDimensionName @= '' );
+	 ##No Action
+     ElseIf( sDimensionName @= 'Year' );
+         # sElementName = vYear;
+         # SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Month' );
+         # sElementName = vMonth;
+         # SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1); 
+     ElseIf( sDimensionName @= 'MainDealer' );
+         # sElementName = vMainDealer;
+         # SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     Else;
+         sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
+         SubsetMDXSet( sDimensionName, sDestinationSubsetName, sMDX );
+     EndIf;
+     ViewSubsetAssign( sCubeName, sDestinationViewName, sDimensionName, sDestinationSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+#endregion
+#region Metadata
+
+if (SubsetElementExists( 'Year', sDestinationSubsetName, vYear ) = 0);
+    sElementName = vYear;
+    SubsetElementInsert( 'Year', sDestinationSubsetName, sElementName, 1);
+endif;
+
+if (SubsetElementExists( 'Month', sDestinationSubsetName, vMonth ) = 0);
+    sElementName = vMonth;
+    SubsetElementInsert( 'Month', sDestinationSubsetName, sElementName, 1);
+endif;
+
+if (SubsetElementExists( 'MainDealer', sDestinationSubsetName, vMainDealer ) = 0);
+    sElementName = vMainDealer;
+    SubsetElementInsert( 'MainDealer', sDestinationSubsetName, sElementName, 1);
+endif;
+#endregion
+#region Data
+
+## View zero Out ##
+# ViewZeroOut( sCubeName, sDestinationViewName);
+
+# Insert Value
+IF(CellIsUpdateable( sCubeDestination, vYear, vMonth, vMainDealer, vSeries, 'StockMD M-1' ) <> 0);
+    CellPutN( vSTOCK_MD_M1, sCubeDestination, vYear, vMonth, vMainDealer, vSeries, 'StockMD M-1' );
+ENDIF;
+
+IF(CellIsUpdateable( sCubeDestination, vYear, vMonth, vMainDealer, vSeries, 'StockD M-1' ) <> 0);
+    CellPutN( vSTOCK_D_M1, sCubeDestination, vYear, vMonth, vMainDealer, vSeries, 'StockD M-1' );
+ENDIF;
+
+IF(CellIsUpdateable( sCubeDestination, vYear, vMonth, vMainDealer, vSeries, 'Intr M-1' ) <> 0);
+    CellPutN( vINTR_M1, sCubeDestination, vYear, vMonth, vMainDealer, vSeries, 'Intr M-1' );
+ENDIF;
+
+IF(CellIsUpdateable( sCubeDestination, vYear, vMonth, vMainDealer, vSeries, 'PC-AHM' ) <> 0);
+    CellPutN( vPC_AHM, sCubeDestination, vYear, vMonth, vMainDealer, vSeries, 'PC-AHM' );
+ENDIF;
+
+IF(CellIsUpdateable( sCubeDestination, vYear, vMonth, vMainDealer, vSeries, 'OLIntr' ) <> 0);
+    CellPutN( vOL_INTR, sCubeDestination, vYear, vMonth, vMainDealer, vSeries, 'OLIntr' );
+ENDIF;
+
+IF(CellIsUpdateable( sCubeDestination, vYear, vMonth, vMainDealer, vSeries, 'TargetSales' ) <> 0);
+    CellPutN( vTARGET_SALES, sCubeDestination, vYear, vMonth, vMainDealer, vSeries, 'TargetSales' );
+ENDIF;
+#endregion

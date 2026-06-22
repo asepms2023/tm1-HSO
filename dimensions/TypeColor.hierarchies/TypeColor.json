@@ -1,0 +1,5824 @@
+{
+	"@type":"Hierarchy",
+	"Name":"TypeColor",
+	"Elements":
+	[
+		{
+			"Name":"GF4 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GF4 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LK1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LK1A LS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LKCA BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LKCA BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LKCA BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LKCA SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TotalTypeColor",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"NE0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NE0 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NE0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JX0 CS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LR1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LR1 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LR1 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LR1 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HDP MP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HDP PP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HDP WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HDN BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJ9 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LY1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LY1 HM",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LY1 HS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ1 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ1 GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LVE BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LVE WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LN3B MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LN3B SH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LP3B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LP3B WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LR1 SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MH0 SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MH0A SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"KA0 B",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0 CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0 GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ1 AR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MD1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MD1 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MD1 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LP3B EH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0 CRR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ0B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ0B MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ0B PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MK0B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MK0B SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LP3B WG",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JM2 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"KEA BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0 SH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRA BP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRA CW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JZ1 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JZ1 GR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0B MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0B SH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS0B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS0B WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT0 SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV0 SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MW0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MW0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MN0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MN0 SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MN0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0B H",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0 CCR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0B CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0B RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESF AG",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG1D BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG1D GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MGAD RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG1 BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG1 GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MGA RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG1D BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF1 CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF1 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG1 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NF0 HV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ND0 GH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ND0 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NF0 AE",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NF0 BR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NE0B BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NE0B RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NE0B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0 BKK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT1 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT1 SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT1 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG1D GNGN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"KA0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"KAA BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"KB0 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"KC0 AR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"KCA MP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"KCB RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JNT RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JN1 HS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JMG RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JNU MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ES6 MP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESE BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESF PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESF GH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJK MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJK HS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJ9 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJ9 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GD4 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GD4 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HD7 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HD7 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HDN MP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HDP BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JS0 SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JS0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JS0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JXA HS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JX0 MS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JX0 GC",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LS1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LS1 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LS1 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LS1 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LS1 BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LS1 BK]",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AZ0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM0C BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM0C BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0E MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0E SH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSAE GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSAE RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML0C BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML0C BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML0C GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV0 NK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0B MHM",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ES7 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESK PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ1 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ1 PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MK1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MK1 GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML1 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML1 BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM1 BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM1 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ1A MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ1A PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MK1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MK1A GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML1A BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML1A BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ES7A RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESKA PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MC1B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MC1B MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MD1B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MD1B BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MD1B RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0D BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0D CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0D RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0D BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0D GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0D WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0D BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0E H",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NC0 BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0E SH'",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS0K BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LY2 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS0K WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LY2 PD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LY2 PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ2 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ2 BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ2 GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRB BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRB CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRB GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRB RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSB CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSB GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSB GR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS1E BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS1E RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS1E WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ND0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JMH MP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF1D BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF1D CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF1D WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MA0 GR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MA0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MA0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MA0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NA0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NA0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NA0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LYP PD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LYP PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESLA BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESLA GH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MW1 BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MW1 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JMM BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ME0A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ME0A RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ME0A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AM1 AP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AM1 MP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRAB BP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRAB CW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0B GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0B WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0B WG",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0B BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"KG0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"KG0 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JTB HN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MK0C BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MK0C SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AMB GR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSAB GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSAB RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"KE0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JT2 HN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ME0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ME0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ME0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MC1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MC1 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MD1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MD1A BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MD1A RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MD1A D",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSA GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSA RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRAE BP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRAE CW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ0C BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ0C MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ0C PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ0C BR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM1A BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM1A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS1 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS1 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW1 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW1 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GB4 B",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GB4 BB",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GB4 BR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GE5 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GF5 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GF5 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JR0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JR0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MP0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MP0 SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MP0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV1 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV1 GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV1 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MB0 BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MB0 QH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MB0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MB0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MB0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JM1 HS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JMJ MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM0A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM0A BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LH2A BH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LH2A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LH2A MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LH2A SH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSBE CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSBE GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSBE GR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NF0C AE",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NF0C BR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NF0C HV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ND0B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ND0B GH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ND0B MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NB0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NB0 BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NB0 GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRBE BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRBE CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRBE GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRBE RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRBE C",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NF0B AE",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NF0B BR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NF0B HV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS0E BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS0E WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"KF0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESL BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESL GH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESL BKB",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FB2 AH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FB2 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FB2 PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FB2 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV1 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV1 BA",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV1 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV1 H540",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MC1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MC1A MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML0B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML0B BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML0B GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML0B 32",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JML MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MX0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MX0 GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MX0 OR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MX0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MX0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JNS OP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJA BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJA BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ1A AR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJ0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ1A BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ1A GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LJ2A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LJ2A SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJ3 HM",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJ3 HO",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJ0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LYPA PD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LYPA PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LY2A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV1B RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV1B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV1B BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW1B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW1B BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW1B WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LVEB BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LVEB WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJ6 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJ6 HM",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJ6 HO",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HJ6 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LY1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LY1A HM",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LY1A HS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LY1A KK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EH2 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ2A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ2A BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ2A GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FB1 AH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FB1 BH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FB1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FB1 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ0 PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ0 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JC1 H540",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AXA BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AX1 PC",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JC1 GH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JC1 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JC1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MJ0 MHS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AW0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AS1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ASB PB",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AW0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LYJ PD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LYJ PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"BB1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"BB1 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AX0 PC",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MK0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MK0 SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM0 BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML0 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML0 GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ML0 2L",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ET6 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JY1 PM",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JY1 PA",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JY1 SK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JV3 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JV3 GR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MW0A RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT0A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT0A RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT0A SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT0A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MW0A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV1A H540",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LVEA QH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV1A BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV1A RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LVEA BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LVEA WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ASA PB",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JN0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JNA OP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LWA BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV1A BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV1A GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MW1A RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV1A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MW1A BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LS1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LS1A BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LS1A RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LS1A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LS1A BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LS1A SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV0A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV0A RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV0A SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MV0A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LNJB BP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LNJB CK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW1A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW1A BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW1A 1K",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT1A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT1A RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT1A SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MT1A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GW0 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GW0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HDPA BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LK2A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LK2A SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LK2A BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LK2A GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LK2A BK.",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS1K BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS1K WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HDNP MP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JZ0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JZ0 GR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JF0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JF0 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HD7A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HD7A MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LJ2 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LJ2 SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV0A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LV0A RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF1X BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF1X CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF1X WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRBX BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRBX CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRBX GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRBX RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRBC GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRBC RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRBC BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRBC CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM1B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM1B BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MM1B WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS0C WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0C MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0C SH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRAC BP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRAC CW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS0C BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0X MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0X SH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LVA BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0X BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0X GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0X WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0X BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0X BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0X CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0X RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG1X BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG1X BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG1X GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0A RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0A CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0A GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0A SH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MR0A MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRAA BP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MRAA CW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GB4A BB",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GB4A BR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GD4A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GD4A MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GE5A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GF5A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GF5A MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LP3A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LP3A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESFB PH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESFB AG",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESFB GH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ES6B MP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ESEB BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HZ4A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HZ4A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF1C BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF1C CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF1C WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG1C GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG1C BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG1C BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MGAC RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSBC CR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSBC GR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSBC GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0A BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0C WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0C BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0C BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0C GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0C BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MF0C RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSAC GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSAC RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MG0A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS0A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS0A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS1C BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS1C RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MS1C WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LKC BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSAA GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MSAA RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LKC BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LKC SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LKC BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ0 BW",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LZ0 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GB1 96",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GB1 BB",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GB1 BG",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GB1 BR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EG2 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EG2 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JM0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW0A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LW0A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HV0 BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JDA BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LPDB GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LPDB RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JB0 GR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JB0 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EJA HP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JH3 PC",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LPD GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LPD RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LPDB MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LK2B BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LK2B BL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LK2B GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LK2B SV",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JL1 MN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EJA HM",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JF1 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JE0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JE0 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LH0A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LH0A WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LH0A MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LH0A BP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EXG HM",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EYB OP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JE1 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EY0 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EY0 HM",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JK0 MN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JP0 MN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JA0 HS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LP3 BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LP3 WH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LP3 GN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JF2 MH",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ELH BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ELJ RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EK2 RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MC0A BK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MC0A RD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JF2 1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EKH BK",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NE0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NE0 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NE0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JX0 CS",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LR1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LR1 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LR1 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LR1 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HDP MP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HDP PP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HDP WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HDN BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJ9 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LY1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LY1 HM",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LY1 HS",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ1 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ1 GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LVE BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LVE WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LN3B MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LN3B SH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LP3B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LP3B WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LR1 SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MH0 SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MH0A SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"KA0 B",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0 CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0 GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ1 AR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MD1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MD1 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MD1 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LP3B EH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0 CRR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ0B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ0B MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ0B PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MK0B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MK0B SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LP3B WG",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JM2 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"KEA BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0 SH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRA BP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRA CW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JZ1 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JZ1 GR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0B MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0B SH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS0B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS0B WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT0 SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV0 SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MW0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MW0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MN0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MN0 SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MN0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0B H",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0 CCR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0B CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0B RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESF AG",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG1D BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG1D GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MGAD RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG1 BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG1 GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MGA RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG1D BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF1 CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF1 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG1 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NF0 HV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ND0 GH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ND0 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NF0 AE",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NF0 BR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NE0B BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NE0B RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NE0B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0 BKK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT1 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT1 SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT1 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG1D GNGN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"KA0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"KAA BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"KB0 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"KC0 AR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"KCA MP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"KCB RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JNT RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JN1 HS",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JMG RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JNU MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ES6 MP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESE BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESF PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESF GH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJK MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJK HS",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJ9 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJ9 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GD4 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GD4 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HD7 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HD7 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HDN MP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HDP BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JS0 SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JS0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JS0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JXA HS",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JX0 MS",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JX0 GC",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LS1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LS1 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LS1 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LS1 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LS1 BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LS1 BK]",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"AZ0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM0C BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM0C BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0E MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0E SH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSAE GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSAE RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML0C BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML0C BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML0C GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV0 NK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0B MHM",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ES7 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESK PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ1 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ1 PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MK1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MK1 GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML1 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML1 BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM1 BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM1 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ1A MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ1A PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MK1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MK1A GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML1A BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML1A BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ES7A RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESKA PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MC1B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MC1B MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MD1B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MD1B BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MD1B RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0D BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0D CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0D RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0D BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0D GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0D WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0D BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0E H",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NC0 BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0E SH'",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS0K BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LY2 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS0K WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LY2 PD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LY2 PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ2 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ2 BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ2 GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRB BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRB CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRB GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRB RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSB CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSB GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSB GR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS1E BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS1E RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS1E WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ND0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JMH MP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF1D BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF1D CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF1D WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MA0 GR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MA0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MA0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MA0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NA0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NA0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NA0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LYP PD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LYP PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESLA BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESLA GH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MW1 BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MW1 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JMM BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ME0A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ME0A RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ME0A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"AM1 AP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"AM1 MP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRAB BP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRAB CW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0B GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0B WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0B WG",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0B BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"KG0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"KG0 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JTB HN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MK0C BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MK0C SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"AMB GR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSAB GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSAB RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"KE0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JT2 HN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ME0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ME0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ME0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MC1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MC1 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MD1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MD1A BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MD1A RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MD1A D",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSA GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSA RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRAE BP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRAE CW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ0C BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ0C MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ0C PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ0C BR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM1A BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM1A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS1 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS1 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW1 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW1 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GB4 B",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GB4 BB",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GB4 BR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GE5 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GF5 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GF5 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JR0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JR0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MP0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MP0 SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MP0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV1 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV1 GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV1 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MB0 BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MB0 QH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MB0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MB0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MB0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JM1 HS",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JMJ MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM0A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM0A BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LH2A BH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LH2A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LH2A MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LH2A SH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSBE CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSBE GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSBE GR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NF0C AE",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NF0C BR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NF0C HV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ND0B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ND0B GH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ND0B MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NB0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NB0 BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NB0 GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRBE BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRBE CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRBE GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRBE RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRBE C",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NF0B AE",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NF0B BR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"NF0B HV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS0E BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS0E WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"KF0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESL BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESL GH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESL BKB",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"FB2 AH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"FB2 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"FB2 PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"FB2 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV1 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV1 BA",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV1 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV1 H540",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MC1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MC1A MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML0B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML0B BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML0B GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML0B 32",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JML MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MX0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MX0 GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MX0 OR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MX0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MX0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JNS OP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJA BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJA BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ1A AR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJ0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ1A BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ1A GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LJ2A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LJ2A SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJ3 HM",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJ3 HO",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJ0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LYPA PD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LYPA PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LY2A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV1B RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV1B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV1B BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW1B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW1B BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW1B WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LVEB BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LVEB WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJ6 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJ6 HM",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJ6 HO",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HJ6 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LY1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LY1A HM",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LY1A HS",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LY1A KK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"EH2 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ2A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ2A BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ2A GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"FB1 AH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"FB1 BH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"FB1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"FB1 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ0 PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ0 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JC1 H540",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"AXA BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"AX1 PC",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JC1 GH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JC1 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JC1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MJ0 MHS",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"AW0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"AS1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ASB PB",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"AW0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LYJ PD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LYJ PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"BB1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"BB1 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"AX0 PC",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MK0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MK0 SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM0 BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML0 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML0 GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ML0 2L",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ET6 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JY1 PM",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JY1 PA",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JY1 SK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JV3 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JV3 GR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MW0A RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT0A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT0A RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT0A SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT0A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MW0A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV1A H540",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LVEA QH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV1A BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV1A RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LVEA BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LVEA WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ASA PB",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JN0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JNA OP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LWA BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV1A BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV1A GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MW1A RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV1A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MW1A BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LS1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LS1A BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LS1A RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LS1A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LS1A BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LS1A SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV0A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV0A RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV0A SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MV0A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LNJB BP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LNJB CK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW1A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW1A BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW1A 1K",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT1A RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT1A SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MT1A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GW0 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GW0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HDPA BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LK2A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LK2A SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LK2A BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LK2A GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LK2A BK.",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS1K BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS1K WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HDNP MP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JZ0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JZ0 GR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JF0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JF0 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HD7A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HD7A MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LJ2 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LJ2 SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV0A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LV0A RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF1X BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF1X CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF1X WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRBX BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRBX CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRBX GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRBX RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRBC GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRBC RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRBC BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRBC CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM1B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM1B BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MM1B WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS0C WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0C MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0C SH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRAC BP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRAC CW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS0C BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0X MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0X SH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LVA BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0X BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0X GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0X WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0X BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0X BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0X CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0X RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG1X BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG1X BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG1X GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0A RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0A CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0A GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0A SH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MR0A MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRAA BP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MRAA CW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GB4A BB",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GB4A BR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GD4A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GD4A MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GE5A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GF5A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GF5A MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LP3A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LP3A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESFB PH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESFB AG",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESFB GH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ES6B MP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ESEB BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HZ4A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HZ4A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF1C BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF1C CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF1C WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG1C GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG1C BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG1C BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MGAC RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSBC CR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSBC GR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSBC GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0A BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0C WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0C BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0C BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0C GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0C BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MF0C RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSAC GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSAC RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MG0A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS0A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS0A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS1C BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS1C RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MS1C WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LKC BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSAA GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MSAA RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LKC BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LKC SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LKC BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ0 BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LZ0 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GB1 96",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GB1 BB",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GB1 BG",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GB1 BR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"EG2 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"EG2 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JM0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW0A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LW0A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"HV0 BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JDA BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LPDB GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LPDB RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JB0 GR",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JB0 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"EJA HP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JH3 PC",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LPD GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LPD RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LPDB MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LK2B BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LK2B BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LK2B GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LK2B SV",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JL1 MN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"EJA HM",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JF1 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JE0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JE0 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LH0A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LH0A WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LH0A MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LH0A BP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"EXG HM",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"EYB OP",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JE1 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"EY0 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"EY0 HM",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JK0 MN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JP0 MN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JA0 HS",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LP3 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LP3 WH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LP3 GN",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JF2 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ELH BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"ELJ RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"EK2 RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MC0A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"MC0A RD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"JF2 1",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"EKH BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GF4 MH",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"GF4 BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LK1A BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LK1A LS",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LKCA BK",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LKCA BL",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LKCA BW",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalTypeColor",
+			"ComponentName":"LKCA SV",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"TypeColor.subsets/TypeColor.json",
+		"TypeColor.subsets/TypeColor-L0.json"
+	]
+}

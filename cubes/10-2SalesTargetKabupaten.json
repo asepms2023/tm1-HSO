@@ -1,0 +1,36 @@
+{
+	"@type":"Cube",
+	"Name":"10-2SalesTargetKabupaten",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Version')"
+		},
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('Day')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Kabupaten')"
+		},
+		{
+			"@id":"Dimensions('MeasureSalesTarget')"
+		}
+	],
+	"Rules@Code.link":"10-2SalesTargetKabupaten.rules",
+	"Views@Code.links":
+	[
+		"10-2SalesTargetKabupaten.views/zTI.json",
+		"10-2SalesTargetKabupaten.views/contrfinal%.json",
+		"10-2SalesTargetKabupaten.views/SalesTarget.json",
+		"10-2SalesTargetKabupaten.views/ValidationByKab.json"
+	]
+}

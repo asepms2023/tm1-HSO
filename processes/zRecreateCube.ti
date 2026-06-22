@@ -1,0 +1,164 @@
+#region Prolog
+
+#Region
+# sDimMeasure = 'MeasureAssumptionByMD';
+# DimensionCreate( sDimMeasure );
+
+# sCubeName = '02-AssumptionByMD';
+# CubeCreate( sCubeName, 'Year',
+# 'Month',
+# 'MainDealer',
+# 'MeasureAssumptionByMD'
+#  );
+
+# sDimMeasure = 'MeasureRekapPerSeries';
+# DimensionCreate( sDimMeasure );
+
+# sCubeName = '20-RekapPerSeries';
+# CubeCreate( sCubeName, 
+# 'Year',
+# 'Month',
+# 'MainDealer',
+# 'Series',
+# 'MeasureRekapPerSeries');
+
+
+# sDimMeasure = 'MeasureMonthlyDistribution';
+# DimensionCreate( sDimMeasure );
+# sCubeName = '20-3MonthlyDistributionSeries';
+# CubeCreate( sCubeName, 
+# 'Version',
+# 'Year',
+# 'Month',
+# 'MainDealer',
+# 'Series',
+# 'MeasureMonthlyDistribution');
+
+# sCubeName = '20-4MonthlyDistributionType';
+# CubeCreate( sCubeName, 
+# 'Version',
+# 'Year',
+# 'Month',
+# 'MainDealer',
+# 'Series',
+#             'Type',
+# 'MeasureMonthlyDistribution');
+
+# sCubeName = '20-5MonthlyDistributionTypeColor';
+# CubeCreate( sCubeName, 
+# 'Version',
+# 'Year',
+# 'Month',
+# 'MainDealer',
+# 'Series',
+#             'Color',
+#             'Type',
+# 'MeasureMonthlyDistribution');
+
+# sCubeName = '20-6MonthlyDistributionKabupaten';
+# CubeCreate( sCubeName, 
+# 'Version',
+# 'Year',
+# 'Month',
+# 'MainDealer',
+#             'Kabupaten',
+# 'Series',
+#             'Color',
+#             'Type',
+# 'MeasureMonthlyDistribution2');
+
+# sCubeName = '20-7MonthlyDistributionDealer';
+# CubeCreate( sCubeName, 
+# 'Version',
+# 'Year',
+# 'Month',
+# 'MainDealer',
+#             'Kabupaten',
+# 'Series',
+#             'Color',
+#             'Type',
+#             'Dealer',
+# 'MeasureMonthlyDistribution2');
+
+
+# sDimMeasure = 'MeasurePurchaseContract';
+# DimensionCreate( sDimMeasure );
+
+# sCubeName = '20-PurchaseContractDealer';
+# CubeCreate( sCubeName, 
+# 'Version',
+# 'Year',
+# 'Month',
+# 'MainDealer',
+#             'Kabupaten',
+# 'Series',
+#             'Color',
+#             'Type',
+#             'Dealer',
+# 'MeasurePurchaseContract');
+#EndRegion
+
+# sDimMeasure = 'MeasureStockDealer';
+# DimensionCreate( sDimMeasure );
+
+# sCubeName = '01-StockDealer';
+# CubeCreate( sCubeName, 
+# 'Year',
+# 'Month',
+# 'Day',
+# 'MainDealer',
+# 'Kabupaten',
+# 'Series',
+# 'Type',
+# 'Color',
+# 'Dealer',
+# 'MeasureStockDealer'
+#  );
+
+# sDimMeasure = 'MeasureStockAHM';
+# DimensionCreate( sDimMeasure );
+
+# sCubeName = '01-StockAHM';
+# CubeCreate( sCubeName, 
+# 'Year',
+# 'Month',
+# 'Day',
+# 'MainDealer',
+# 'Series',
+# 'Type',
+# 'Color',
+# 'MeasureStockAHM'
+#  );
+
+# sDimMeasure = 'MeasureStockMD';
+# DimensionCreate( sDimMeasure );
+
+# sCubeName = '01-StockMD';
+# CubeCreate( sCubeName, 
+# 'Year',
+# 'Month',
+# 'Day',
+# 'MainDealer',
+# 'Series',
+# 'Type',
+# 'Color',
+# 'MeasureStockMD'
+#  );
+
+# sDimMeasure = 'MeasureDistIndentMD';
+# DimensionCreate( sDimMeasure );
+
+# sCubeName = '01-Distribusi&IndentMD';
+# CubeCreate( sCubeName, 
+# 'Year',
+# 'Month',
+# 'Day',
+# 'MainDealer',
+# 'Kabupaten',
+# 'Series',
+# 'Type',
+# 'Color',
+# 'Dealer',
+# 'MeasureDistIndentMD'
+#  );
+#endregion

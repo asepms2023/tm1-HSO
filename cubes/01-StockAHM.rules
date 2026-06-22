@@ -1,0 +1,80 @@
+SKIPCHECK;
+
+FEEDERS;
+
+# ====EXTERNAL====#
+#Region External Cube 20-3MonthlyDistributionSeries
+  
+# Feed E001 - Rule 100 Cube 20-3MonthlyDistributionSeries
+['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
+  DB( '20-3MonthlyDistributionSeries', 'Target',
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ),!MainDealer, !Series, 'DistAHM M-1' );
+
+# Feed E002 - Rule 110,111,112 Cube 20-3MonthlyDistributionSeries
+['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
+  DB( '20-3MonthlyDistributionSeries', 'Target',
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ),!MainDealer, !Series, 'Intr M-1' );
+
+# Feed E003 - Rule 210 Cube 20-3MonthlyDistributionSeries
+['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
+  DB( '20-3MonthlyDistributionSeries', 'Target', !Year, !Month, !MainDealer, !Series, 'DistAHM' );
+
+# Feed E004 - Rule 220, 221, 222 Cube 20-3MonthlyDistributionSeries
+['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
+  DB( '20-3MonthlyDistributionSeries', 'Target', !Year, !Month, !MainDealer, !Series, 'Intr' );
+
+#EndRegion
+
+
+#Region External Cube 20-4MonthlyDistributionType
+  
+# Feed E001 - Rule 100 Cube 20-4MonthlyDistributionType
+['Day':'Day':'TotalDay','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
+  DB( '20-4MonthlyDistributionType', 'Target',
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ),!MainDealer, !Series, !Type, 'DistAHM M-1' );
+
+# Feed E002 - Rule 110,111,112 Cube 20-4MonthlyDistributionType
+['Day':'Day':'TotalDay','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
+  DB( '20-4MonthlyDistributionType', 'Target',
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ),!MainDealer, !Series, !Type, 'Intr M-1' );
+
+# Feed E003 - Rule 210 Cube 20-4MonthlyDistributionType
+['Day':'Day':'TotalDay','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
+  DB( '20-4MonthlyDistributionType', 'Target', !Year, !Month, !MainDealer, !Series, !Type, 'DistAHM' );
+
+# Feed E004 - Rule 220, 221, 222 Cube 20-4MonthlyDistributionType
+['Day':'Day':'TotalDay','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
+  DB( '20-4MonthlyDistributionType', 'Target', !Year, !Month, !MainDealer, !Series, !Type, 'Intr' );
+
+#EndRegion
+
+
+
+#Region External Cube 20-5MonthlyDistributionTypeColor
+  
+# Feed E001 - Rule 100 Cube 20-5MonthlyDistributionTypeColor
+['Day':'Day':'TotalDay','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
+  DB( '20-5MonthlyDistributionTypeColor', 'Target',
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ),!MainDealer, !Series, !Color, !Type, 'DistAHM M-1' );
+
+# Feed E002 - Rule 110,111,112 Cube 20-5MonthlyDistributionTypeColor
+['Day':'Day':'TotalDay','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
+  DB( '20-5MonthlyDistributionTypeColor', 'Target',
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ),!MainDealer, !Series, !Color, !Type, 'Intr M-1' );
+
+# Feed E003 - Rule 210 Cube 20-5MonthlyDistributionTypeColor
+['Day':'Day':'TotalDay','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
+  DB( '20-5MonthlyDistributionTypeColor', 'Target', !Year, !Month, !MainDealer, !Series, !Color, !Type,'DistAHM' );
+
+# Feed E004 - Rule 220, 221, 222 Cube 20-5MonthlyDistributionTypeColor
+['Day':'Day':'TotalDay','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
+  DB( '20-5MonthlyDistributionTypeColor', 'Target', !Year, !Month, !MainDealer, !Series, !Color, !Type, 'Intr' );
+
+#EndRegion
+

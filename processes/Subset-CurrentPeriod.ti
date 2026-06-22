@@ -1,0 +1,92 @@
+#region Prolog
+
+# =============================================================================
+# 1. YEAR
+# =============================================================================
+sDimYear = 'Year';
+sSubYear = 'Year-L0';
+
+IF ( SubsetExists( sDimYear, sSubYear ) = 0 ); 
+    SubsetCreate( sDimYear, sSubYear ); 
+ELSE;
+    SubsetDeleteAllElements( sDimYear, sSubYear );
+ENDIF;
+
+sCurrentYear = CellGetS( '00-ControlPanel', 'CurrentYear', 'String' );
+SubsetElementInsert( sDimYear, sSubYear, sCurrentYear, 1 );
+
+nYearIdx = 1;
+nYearDimSize = DimSiz( sDimYear );
+nYearInsertPos = 2;
+
+WHILE ( nYearIdx <= nYearDimSize );
+    sYearElName = DimNm( sDimYear, nYearIdx );
+
+    IF ( Ellev( sDimYear, sYearElName ) = 0 & sYearElName @<> sCurrentYear );
+        SubsetElementInsert( sDimYear, sSubYear, sYearElName, nYearInsertPos );
+        nYearInsertPos = nYearInsertPos + 1;
+    ENDIF;
+    nYearIdx = nYearIdx + 1;
+END;
+
+
+# =============================================================================
+# 2. MONTH
+# =============================================================================
+sDimMonth = 'Month';
+sSubMonth = 'Month-L0';
+
+# --- Buat / Kosongkan Subset ---
+IF ( SubsetExists( sDimMonth, sSubMonth ) = 0 ); 
+    SubsetCreate( sDimMonth, sSubMonth ); 
+ELSE;
+    SubsetDeleteAllElements( sDimMonth, sSubMonth );
+ENDIF;
+
+sCurrentMonth = CellGetS( '00-ControlPanel', 'CurrentMonth', 'String' );
+SubsetElementInsert( sDimMonth, sSubMonth, sCurrentMonth, 1 );
+
+nMonthCnt = 2;
+sMonth = CellGetS( '}ElementAttributes_Month', sCurrentMonth, 'M+1' );
+WHILE ( nMonthCnt <= 12 );
+    SubsetElementInsert( sDimMonth, sSubMonth, sMonth, nMonthCnt );
+    nMonthCnt = nMonthCnt + 1; 
+    
+    IF ( nMonthCnt <= 12 ); 
+        sMonth = CellGetS( '}ElementAttributes_Month', sMonth, 'M+1' );
+    ENDIF;
+END;
+
+
+# =============================================================================
+# 3. DAY
+# =============================================================================
+sDimDay = 'Day';
+sSubDay = 'Day-L0';
+
+IF ( SubsetExists( sDimDay, sSubDay ) = 0 ); 
+    SubsetCreate( sDimDay, sSubDay ); 
+ELSE;
+    SubsetDeleteAllElements( sDimDay, sSubDay );
+ENDIF;
+
+sCurrentDay = CellGetS( '00-ControlPanel', 'CurrentDay', 'String' );
+SubsetElementInsert( sDimDay, sSubDay, sCurrentDay, 1 );
+
+nDayIdx = 1;
+nDayDimSize = DimSiz( sDimDay );
+nDayInsertPos = 2;
+
+WHILE ( nDayIdx <= nDayDimSize );
+    sDayElName = DimNm( sDimDay, nDayIdx );
+    IF ( Ellev( sDimDay, sDayElName ) = 0 & sDayElName @<> 'NoDay' & sDayElName @<> sCurrentDay );
+        SubsetElementInsert( sDimDay, sSubDay, sDayElName, nDayInsertPos );
+        nDayInsertPos = nDayInsertPos + 1;
+    ENDIF;
+    nDayIdx = nDayIdx + 1;
+END;
+
+#endregion
+#region Epilog
+
+#endregion
