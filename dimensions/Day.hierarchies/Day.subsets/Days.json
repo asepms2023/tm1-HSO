@@ -1,7 +1,6 @@
 {
 	"@type":"Subset",
 	"Name":"Days",
-	"Alias":"MEMBER_NAME",
 	"Elements":
 	[
 		{

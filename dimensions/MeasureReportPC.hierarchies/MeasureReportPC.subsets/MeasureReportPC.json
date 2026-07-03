@@ -1,7 +1,6 @@
 {
 	"@type":"Subset",
 	"Name":"MeasureReportPC",
-	"Alias":"MEMBER_NAME",
 	"Elements":
 	[
 		{

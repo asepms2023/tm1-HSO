@@ -1,7 +1,6 @@
 {
 	"@type":"Subset",
 	"Name":"RekapPerSeries",
-	"Alias":"MEMBER_NAME",
 	"Elements":
 	[
 		{

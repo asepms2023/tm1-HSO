@@ -1,7 +1,6 @@
 {
 	"@type":"Subset",
 	"Name":"DailySalesTarget-Start",
-	"Alias":"MEMBER_NAME",
 	"Elements":
 	[
 		{

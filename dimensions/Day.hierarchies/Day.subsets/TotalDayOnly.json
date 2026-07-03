@@ -1,7 +1,6 @@
 {
 	"@type":"Subset",
 	"Name":"TotalDayOnly",
-	"Alias":"MEMBER_NAME",
 	"Elements":
 	[
 		{

@@ -1,6 +1,5 @@
 {
 	"@type":"Subset",
 	"Name":"Plot",
-	"Alias":"MEMBER_NAME",
 	"Expression":"{[MeasurePlotting].[MeasurePlotting].MEMBERS}"
 }

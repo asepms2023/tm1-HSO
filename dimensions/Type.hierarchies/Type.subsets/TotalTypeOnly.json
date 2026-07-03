@@ -1,6 +1,5 @@
 {
 	"@type":"Subset",
 	"Name":"TotalTypeOnly",
-	"Alias":"MEMBER_NAME",
 	"Expression":"{DRILLUPMEMBER(ORDER(DRILLDOWNMEMBER({[Type].[Type].[TotalType]} , {[Type].[Type].[TotalType]} , RECURSIVE) , [Type].[Type].CURRENTMEMBER.PROPERTIES(\"MEMBER_NAME\") , ASC) , {[Type].[Type].[TotalType]})}"
 }

@@ -1,7 +1,6 @@
 {
 	"@type":"Subset",
 	"Name":"MeasureDataLoggingUser",
-	"Alias":"MEMBER_NAME",
 	"Elements":
 	[
 		{

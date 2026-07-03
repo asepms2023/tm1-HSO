@@ -1,7 +1,6 @@
 {
 	"@type":"Subset",
 	"Name":"InTransit",
-	"Alias":"MEMBER_NAME",
 	"Elements":
 	[
 		{

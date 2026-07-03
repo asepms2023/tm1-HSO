@@ -1,6 +1,5 @@
 {
 	"@type":"Subset",
 	"Name":"DDS+InTransit",
-	"Alias":"MEMBER_NAME",
 	"Expression":"{[MeasureDDS-AHM].[MeasureDDS-AHM].MEMBERS}"
 }

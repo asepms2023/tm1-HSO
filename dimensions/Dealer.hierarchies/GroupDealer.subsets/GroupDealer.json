@@ -1,6 +1,5 @@
 {
 	"@type":"Subset",
 	"Name":"GroupDealer",
-	"Alias":"MEMBER_NAME",
 	"Expression":"{TM1DRILLDOWNMEMBER(DRILLUPMEMBER([Dealer].[GroupDealer].LEVELS(0).MEMBERS , {[Dealer].[GroupDealer].[TotalDealer-byGroupDealer]}), {[Dealer].[GroupDealer].[TotalDealer-byGroupDealer]}, RECURSIVE)}"
 }

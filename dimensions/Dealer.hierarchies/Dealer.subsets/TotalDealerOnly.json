@@ -1,6 +1,5 @@
 {
 	"@type":"Subset",
 	"Name":"TotalDealerOnly",
-	"Alias":"MEMBER_NAME",
 	"Expression":"{DRILLUPMEMBER(ORDER([Dealer].[Dealer].MEMBERS , [Dealer].[Dealer].CURRENTMEMBER.PROPERTIES(\"MEMBER_NAME\") , ASC) , {[Dealer].[Dealer].[TotalDealer]})}"
 }

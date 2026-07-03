@@ -1,6 +1,5 @@
 {
 	"@type":"Subset",
 	"Name":"AllGroupDealers(NoTotal)",
-	"Alias":"MEMBER_NAME",
 	"Expression":"{EXCEPT(DRILLDOWNMEMBER([Dealer].[GroupDealer].LEVELS(0).MEMBERS , {[Dealer].[GroupDealer].[TotalDealer-byGroupDealer]} , RECURSIVE) , {[Dealer].[GroupDealer].[TotalDealer-byGroupDealer]} , ALL)}"
 }

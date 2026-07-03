@@ -12,8 +12,33 @@
 			"[Dealer].[GroupDealer]" : "DealerCodeName",
 			"[Kabupaten].[Kabupaten]" : "KabupatenName",
 			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
-			"[MeasureReportPC].[MeasureReportPC]" : "MEMBER_NAME",
-			"[Version].[Version]" : "MEMBER_NAME"
+			"[MeasureReportPC].[MeasureReportPC]" : "MEMBER_NAME"
+		},
+		"CalculatedMembers" : 
+		{
+			"[MeasureReportPC].[MeasureReportPC]" : 
+			[
+				
+				{
+					"Anchor" : "[MeasureReportPC].[MeasureReportPC].[TOTAL DIST + INDENT]",
+					"Caption" : "% TARGET DIST MONTHLY",
+					"InsertionPosition" : "AFTER",
+					"MemberID" : "[MeasureReportPC].[MeasureReportPC].[% TARGET DIST MONTHLY]",
+					"Parent" : "[MeasureReportPC].[MeasureReportPC].[TOTAL DIST + INDENT]"
+				},
+				
+				{
+					"Caption" : "% TARGET SALES MONTHLY",
+					"InsertionPosition" : "AFTER",
+					"MemberID" : "[MeasureReportPC].[MeasureReportPC].[% TARGET SALES MONTHLY]"
+				},
+				
+				{
+					"Caption" : "% OL STOCK D+SO",
+					"InsertionPosition" : "AFTER",
+					"MemberID" : "[MeasureReportPC].[MeasureReportPC].[% OL STOCK D+SO]"
+				}
+			]
 		},
 		"ContextSets" : 
 		{
@@ -43,8 +68,7 @@
 			},
 			"[Type].[Type]" : 
 			{
-				"IsPublic" : true,
-				"SubsetName" : "TypeStandardByMD"
+				"Expression" : "{[Type].[Type].[TotalType],[Type].[Type].[MM1],[Type].[Type].[MJ1]}"
 			},
 			"[Version].[Version]" : 
 			{

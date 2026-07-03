@@ -1,7 +1,6 @@
 {
 	"@type":"Subset",
 	"Name":"Version-Star",
-	"Alias":"MEMBER_NAME",
 	"Elements":
 	[
 		{

@@ -1,7 +1,6 @@
 {
 	"@type":"Subset",
 	"Name":"MeasureRekapPerSeriesDaily",
-	"Alias":"MEMBER_NAME",
 	"Elements":
 	[
 		{
