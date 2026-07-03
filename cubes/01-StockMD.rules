@@ -32,3 +32,22 @@ FEEDERS;
       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series,!Color, !Type, 'StockMD M-1' );
 
 #EndRegion
+
+#Region External Cube 20-RekapPerSeries
+  
+# Feed 001 - Rule 100,101,102 Cube 20-3MonthlyDistributionSeries
+['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockMD':'MeasureStockMD':'QtyOnHandMD'] =>
+  DB( '20-RekapPerSeries',  
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series, 'StockMD M-1' );
+
+#EndRegion
+
+#Region External Cube 30-RekapPerSeriesDaily
+
+# Feed 001 - Rule 100 Cube 30-RekapPerSeriesDaily
+['Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockMD':'MeasureStockMD':'QtyOnHandMD'] => 
+  DB( '30-RekapPerSeriesDaily', 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 MMM' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 DD' ), !MainDealer, !Series, 'StockMD H-1');

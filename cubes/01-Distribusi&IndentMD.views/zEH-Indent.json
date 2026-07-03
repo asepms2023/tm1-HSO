@@ -1,0 +1,71 @@
+{
+	"@type":"MDXView",
+	"Name":"zEH-Indent",
+	"MDX@Code.link":"zEH-Indent.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[Day].[Day]" : "MEMBER_NAME",
+			"[Kabupaten].[Kabupaten]" : "KabupatenName",
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureDistIndentMD].[MeasureDistIndentMD]" : "DisplayName"
+		},
+		"ContextSets" : 
+		{
+			"[Color].[Color]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "ColorByMD"
+			},
+			"[Dealer].[Dealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "DealerByMD"
+			},
+			"[Kabupaten].[Kabupaten]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "KabupatenByMD"
+			},
+			"[MainDealer].[MainDealer]" : 
+			{
+				"Expression" : "{DRILLDOWNMEMBER({[MainDealer].[MainDealer].[W01 Total]} , {[MainDealer].[MainDealer].[W01 Total]})}"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Type].[Type]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "TypeByMD"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Color].[Color]" : false,
+			"[Day].[Day]" : false,
+			"[Dealer].[Dealer]" : false,
+			"[Kabupaten].[Kabupaten]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureDistIndentMD].[MeasureDistIndentMD]" : false,
+			"[Month].[Month]" : false,
+			"[Series].[Series]" : false,
+			"[Type].[Type]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

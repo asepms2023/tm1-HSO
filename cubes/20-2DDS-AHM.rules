@@ -1,26 +1,49 @@
 SKIPCHECK;
 
+# Rule 001 - Mapping Catalogue
+[] = IF( DB( '01-MappingCatalogue', !MainDealer, !Series, !Type, !Color, 'Mapping' ) = 0,0, CONTINUE );
+
 # Rule 010 - Validate Correct Date - No Feeder
-[] = N:
+[] = 
   IF( DB( '00-CalendarControl', !Year, !Month, !Day, 'DayNo' ) = 0, 
   0, 
   CONTINUE );
 
+# Rule 099 - Revision 0 to Revision by confirmed - Feeder 001
 ['Revision':'Revision':'0'] = N:
-    IF( DB( '00-TransactionLogging', !Year, !Month, 'NoDay', !MainDealer, 'PC-AHM-Confirmation', 'Flag' ) = 1,
-  DB( '20-2DDS-AHM', !Year, !Month, !Day, !MainDealer, DB( '00-TransactionLogging', !Year, !Month, 'NoDay', !MainDealer, 'DDS-AHM-Confirmation', 'Revision' ),
-      !Series, !Color, !Type, !MeasureDDS-AHM ), CONTINUE);
+    IF( DB( '00-TransactionLogging', !Year, !Month, 'NoDay', !MainDealer, 'DDS-AHM-Confirmation', 'Flag' ) = 1,
+  DB( '20-2DDS-AHM', !Year, !Month, !Day, !MainDealer, 
+      DB( '00-TransactionLogging', !Year, !Month, 'NoDay', !MainDealer, 'DDS-AHM-Confirmation', 'Revision' ), !Series, !Color, !Type, !MeasureDDS-AHM), CONTINUE);
 
 # Rule 100 - Calc InTransit - Feeder 100
 ['MeasureDDS-AHM':'MeasureDDS-AHM':'InTransit'] = N:
-  ROUNDP( 
+ROUNDP( 
     ['MeasureDDS-AHM':'MeasureDDS-AHM':'DDS'] * 
     DB( '20-2DDS-AHM-InTransit', !Year, !Month, !Day, !MainDealer, !Revision, 'DO-InTransitAllocation' ), 
     0 );
 
-
 FEEDERS;
 
+# Feeder 001 - Rule 010
+['Revision':'Revision':'TotalRevision'] => ['Revision':'Revision':'0'];
+  
 # Feeder 100 - Feeds Rule 100
 ['MeasureDDS-AHM':'MeasureDDS-AHM':'DDS'] =>
-  ['MeasureDDS-AHM':'MeasureDDS-AHM':'InTransit'],['Revision':'Revision':'0'];
+  ['MeasureDDS-AHM':'MeasureDDS-AHM':'InTransit'];
+
+
+# ====EXTERNAL====#
+
+# Feed E001 - Rule 220, 221, 222 Cube 20-3MonthlyDistributionSeries
+['Day':'Day':'TotalDay','Revision':'Revision':'0','Color':'Color':'TotalColor','Type':'Type':'TotalType','MeasureDDS-AHM':'MeasureDDS-AHM':'InTransit'] =>
+  DB( '20-3MonthlyDistributionSeries', 'Target', !Year, !Month, !MainDealer, !Series, 'Intr' );
+
+# Feed E002 - Rule 220, 221, 222 Cube 20-4MonthlyDistributionType
+['Day':'Day':'TotalDay','Revision':'Revision':'0','Color':'Color':'TotalColor','MeasureDDS-AHM':'MeasureDDS-AHM':'InTransit'] =>
+  DB( '20-4MonthlyDistributionType', 'Target', !Year, !Month, !MainDealer, !Series, !Type, 'Intr' );
+
+# Feed E003 - Rule 220, 221, 222 Cube 20-5MonthlyDistributionTypeColor
+['Day':'Day':'TotalDay','Revision':'Revision':'0','MeasureDDS-AHM':'MeasureDDS-AHM':'InTransit'] =>
+  DB( '20-5MonthlyDistributionTypeColor', 'Target', !Year, !Month, !MainDealer, !Series, !Color, !Type, 'Intr' );
+
+

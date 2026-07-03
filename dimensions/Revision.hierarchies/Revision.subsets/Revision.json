@@ -2,5 +2,5 @@
 	"@type":"Subset",
 	"Name":"Revision",
 	"Alias":"MEMBER_NAME",
-	"Expression":"{EXCEPT([Revision].[Revision].MEMBERS , {[Revision].[Revision].[0]} , ALL)}"
+	"Expression":"{EXCEPT([Revision].[Revision].LEVELS(1).MEMBERS , {[Revision].[Revision].[0]})}"
 }

@@ -1,0 +1,35 @@
+{
+	"@type":"Cube",
+	"Name":"}Hold_Harmony LDAP_pm_}}_z20-5MonthlyDistributionTypeColor",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Version')"
+		},
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Series')"
+		},
+		{
+			"@id":"Dimensions('Color')"
+		},
+		{
+			"@id":"Dimensions('Type')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')"
+		},
+		{
+			"@id":"Dimensions('}Hold')"
+		}
+	],
+	"Views@Code.links":[]
+}

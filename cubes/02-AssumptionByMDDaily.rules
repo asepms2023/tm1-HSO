@@ -1,0 +1,11 @@
+SKIPCHECK;
+
+# Rule 020 - Limit Input Area - No Feeder
+# Disabled rule Sales Target for No Day
+['Day':'Day':'NoDay','MeasureAssumptionByMD':'MeasureAssumptionByMD':'Fulfillment%'] = N: 0;
+['MeasureAssumptionByMD':'MeasureAssumptionByMD':'Fulfillment%'] = N: IF( DB( '00-CalendarControl', !Year, !Month, !Day, 'DayNo' ) = 0,0,CONTINUE);
+
+['MeasureAssumptionByMD':'MeasureAssumptionByMD':'Fulfillment%'] = C: 0;
+
+
+FEEDERS;

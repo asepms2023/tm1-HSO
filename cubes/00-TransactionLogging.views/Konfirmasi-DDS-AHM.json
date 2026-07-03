@@ -18,12 +18,7 @@
 			"[Day].[Day]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "NoDay"
-			},
-			"[MainDealer].[MainDealer]" : 
-			{
-				"IsPublic" : true,
-				"SubsetName" : "MainDealerCodeName-L0"
+				"SubsetName" : "Day-L0"
 			},
 			"[Month].[Month]" : 
 			{

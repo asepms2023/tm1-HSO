@@ -1,0 +1,34 @@
+{
+	"@type":"MDXView",
+	"Name":"LatestSyncDataForMonthlyDistribution",
+	"MDX@Code.link":"LatestSyncDataForMonthlyDistribution.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureDataLogging].[MeasureDataLogging]" : "MEMBER_NAME",
+			"[SyncCode].[SyncCode]" : "Code Description"
+		},
+		"ContextSets" : 
+		{
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealerCodeName-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureDataLogging].[MeasureDataLogging]" : false,
+			"[SyncCode].[SyncCode]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

@@ -30,7 +30,9 @@
 	[
 		"10-2SalesTargetKabupaten.views/zTI.json",
 		"10-2SalesTargetKabupaten.views/contrfinal%.json",
+		"10-2SalesTargetKabupaten.views/ContrFinalPerKabupaten%.json",
 		"10-2SalesTargetKabupaten.views/SalesTarget.json",
+		"10-2SalesTargetKabupaten.views/SalesTargetByKabupaten.json",
 		"10-2SalesTargetKabupaten.views/ValidationByKab.json"
 	]
 }

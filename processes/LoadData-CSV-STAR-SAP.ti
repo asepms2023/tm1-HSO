@@ -1,0 +1,64 @@
+#region Prolog
+
+# Generate File Upload
+sProcessName = 'LoadData-GenerateListFileUpload';
+ExecuteProcess( sProcessName );
+
+# Declare Variables
+sDimSyncCode = 'SyncCode';
+nSyncCode = DIMSIZ( sDimSyncCode );
+# ItemReject( NumberToString( nSyncCode ) );
+
+
+sProcessMove = 'LoadData-MoveFileUploaded';
+sPathFrom = CellGetS('00-ControlPanel', 'DataUploadFolderLocation', 'String' );
+sPathTo = CellGetS('00-ControlPanel', 'DataUploadedFolderLocation', 'String' );
+#endregion
+#region Data
+
+nCnt = 1; 
+bProcessExecuted = 0;
+
+while (nCnt <= nSyncCode); 
+    sSyncCode = DIMNM( sDimSyncCode, nCnt );
+    
+    if (DTYPE( sDimSyncCode, sSyncCode ) @<> 'C'); 
+        
+        sByMD = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'ByMD' );
+        sFileName = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'FileNamePrefix' );
+        
+        if (TRIM(sFileName) @<> '');
+            nScan = SCAN( UPPER(sFileName), UPPER(vFileName) );
+            
+            if (sByMD @= 'Y' & nScan <> 0); 
+                # ItemReject(NumberToString( nScan ));
+                # ItemReject( sByMD );
+                nFileName = LONG( sFileName );
+                sMD = SUBST( vFileName, nFileName + 2, 3 );
+                sProcessName = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'ProcessLoadData' ); 
+                
+                if (TRIM(sProcessName) @<> '');
+                    ExecuteProcess( sProcessName, 
+                        'pFileName', vFileName, 
+                        'pMainDealer', sMD,
+                        'pPath', sPathFrom
+                    );
+                    bProcessExecuted = 1;
+                    
+                endif;
+            endif;
+        endif;
+    endif;
+    
+    nCnt = nCnt + 1; 
+end;
+
+if (bProcessExecuted = 1);
+    ExecuteProcess( sProcessMove, 
+        'pPathFrom', sPathFrom, 
+        'pPathTo', sPathTo, 
+        'pFileName', vFileName 
+    );
+endif;
+
+#endregion

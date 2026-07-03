@@ -78,6 +78,10 @@ While( TabDim( sCubeName, nDimensionIndex) @<>'');
      nDimensionIndex = nDimensionIndex + 1;
 End;
 
+# DataSource
+DatasourceNameForServer = pPath | '\' | pFileName;
+
+## View zero Out ##
 ViewZeroOut( sCubeName, sDestinationViewName);
 #endregion
 #region Metadata
@@ -99,10 +103,13 @@ endif;
 
 sSeries = CellGetS( '}ElementAttributes_Type', vKode_Tipe_Unit, 'Series' );
 sKab = CellGetS( '}ElementAttributes_Dealer', vDealerCode, 'PolregCode' );
+sType = CellGetS( '}ElementAttributes_Type', vKode_Tipe_Unit, 'UnitVariantStandar' );
+if( sType @= '' );
+    sType = vKode_Tipe_Unit;
+endif;
 
-
-if (CellIsUpdateable(sCubeDestination, sYear, sMonth, sDay, vMainDealerCode, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sMeasure ) <> 0); 
-    CellIncrementN( vQtyIndent, sCubeDestination, sYear, sMonth, sDay, vMainDealerCode, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sMeasure); 
+if (CellIsUpdateable(sCubeDestination, sYear, sMonth, sDay, vMainDealerCode, sKab, sSeries, sType, vKode_Warna_Unit, vDealerCode, sMeasure ) <> 0); 
+    CellIncrementN( vQtyIndent, sCubeDestination, sYear, sMonth, sDay, vMainDealerCode, sKab, sSeries, sType, vKode_Warna_Unit, vDealerCode, sMeasure); 
 endif;
 
 #endregion

@@ -1,0 +1,22 @@
+SKIPCHECK;
+
+['MeasurePurchaseContract':'UnitName'] = S:
+  IF( ['MeasurePurchaseContract':'MeasurePurchaseContract':'Distribusi+Indent'] <> 0, 
+  DB( '}ElementAttributes_Type', 
+      DB( 'zz20-PurchaseContractDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Dealer, !LineNumber, 'Type' ), 'UnitName' ), 
+  CONTINUE );
+
+
+['MeasurePurchaseContract':'MeasurePurchaseContract':'CommercialName'] = S:
+    IF( ['MeasurePurchaseContract':'MeasurePurchaseContract':'Distribusi+Indent'] <> 0, 
+    DB( '}ElementAttributes_Type', 
+      DB( 'zz20-PurchaseContractDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Dealer, !LineNumber, 'Type' ), 'CommercialName' ),
+  CONTINUE);
+
+['MeasurePurchaseContract':'MeasurePurchaseContract':'ColorName'] = S:
+    IF( ['MeasurePurchaseContract':'MeasurePurchaseContract':'Distribusi+Indent'] <> 0, 
+  DB( '}ElementAttributes_Color', 
+      DB( 'zz20-PurchaseContractDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Dealer, !LineNumber, 'Color' ), 'ColorName' ),
+  CONTINUE);
+
+FEEDERS;

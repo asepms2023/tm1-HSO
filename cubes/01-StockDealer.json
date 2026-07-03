@@ -37,6 +37,9 @@
 	"Rules@Code.link":"01-StockDealer.rules",
 	"Views@Code.links":
 	[
-		"01-StockDealer.views/StockDealer.json"
+		"01-StockDealer.views/zTI.json",
+		"01-StockDealer.views/StockDealer.json",
+		"01-StockDealer.views/zAS-StockDealer.json",
+		"01-StockDealer.views/zEH-StockDealer.json"
 	]
 }

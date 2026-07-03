@@ -46,7 +46,7 @@ While( TabDim( sCubeName, nDimensionIndex) @<>'');
           sElementName = pMonth;
           SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
      # ElseIf( sDimensionName @= 'Day' );
-     #      sElementName = pDay;
+     #      sElementName = 'TotalDay';
      #      SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
      ElseIf( sDimensionName @= 'MainDealer' );
          sElementName = pMainDealer;
@@ -95,7 +95,7 @@ While( TabDim( sCubeName, nDimensionIndex) @<> '');
           sElementName = pMonth;
           SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
      # ElseIf( sDimensionName @= 'Day' );
-     #      sElementName = pDay;
+     #      sElementName = 'TotalDay';
      #      SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
      ElseIf( sDimensionName @= 'MainDealer' );
          sElementName = pMainDealer;
@@ -122,18 +122,25 @@ DataSourceCubeview = sSourceViewName;
 #endregion
 #region Data
 
-# nValidated = CellGetN( '01-MappingDealerPolreg', pMainDealer, vKabupaten, vDealer, 'Mapping' );
+nValidated = CellGetN( '01-MappingDealerPolreg', pMainDealer, vKabupaten, vDealer, 'Mapping' );
 
-# if (nValidated = 0); 
-#     ItemSkip; 
-# endif;
+if (nValidated = 0); 
+    ItemSkip; 
+endif;
 
-# # Convert to Standard Unit, Target only Standard Unit
-# sType = CellGetS( '}ElementAttributes_Type', vType, 'UnitVariantStandar' );
+if (vDay @= 'NoDay'); 
+    ItemSkip; 
+endif;
 
-# IF( sType @= '' );
-#     sType = vType;
-# ENDIF;
+
+# Convert to Standard Unit, Target only Standard Unit
+sType = CellGetS( '}ElementAttributes_Type', vType, 'UnitVariantStandar' );
+
+IF( sType @= '' );
+    sType = vType;
+ENDIF;
+
+
 
 if (CellIsUpdateable( sCubeDestination, pVersion, pYear, pMonth, vDay, pMainDealer, vKabupaten, vSeries, vType, vColor, vDealer, sMeasure ) <> 0);
     CellPutN( vValue, sCubeDestination, pVersion, pYear, pMonth, vDay, pMainDealer, vKabupaten, vSeries, vType, vColor, vDealer, sMeasure );

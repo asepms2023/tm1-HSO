@@ -1,0 +1,1 @@
+SELECT {[MeasureDataLogging].[MeasureDataLogging].MEMBERS} ON 0, {TM1SubsetToSet([SyncCode].[SyncCode],"Distribution Data Reference","public")} DIMENSION PROPERTIES [SyncCode].[SyncCode].[Code Description] ON 1 FROM [00-DataLogging] WHERE ([MainDealer].[MainDealer].[G01]) DIMENSION PROPERTIES [MainDealer].[MainDealer].[MainDealerCodeName]

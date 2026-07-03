@@ -28,7 +28,19 @@
 	"Parameters":
 	[
 		{
+			"Name":"pFileName",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
 			"Name":"pMainDealer",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pPath",
 			"Prompt":"",
 			"Value":"",
 			"Type":"String"

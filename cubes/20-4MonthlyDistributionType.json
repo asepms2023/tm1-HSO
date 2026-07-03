@@ -29,6 +29,7 @@
 	"Views@Code.links":
 	[
 		"20-4MonthlyDistributionType.views/Dummy-MonthlyDistributionByType.json",
-		"20-4MonthlyDistributionType.views/MonthlyDistributionByType.json"
+		"20-4MonthlyDistributionType.views/MonthlyDistributionByType.json",
+		"20-4MonthlyDistributionType.views/Testing-MonthlyDistributionByType.json"
 	]
 }

@@ -403,6 +403,6 @@
 		"Series.subsets/Series.json",
 		"Series.subsets/Series-L0.json",
 		"Series.subsets/SeriesByMD.json",
-		"Series.subsets/Total.json"
+		"Series.subsets/TotalSeriesOnly.json"
 	]
 }

@@ -11,7 +11,7 @@ SKIPCHECK;
 ['MeasureSalesTarget':'MeasureSalesTarget':'Contribution%'] = N: IF( ELISANC( 'Day', 'TotalDay', !Day) <> 0, 0, CONTINUE );
 ['MeasureSalesTarget':'MeasureSalesTarget':'ContrOverride%'] = N: IF( ELISANC( 'Day', 'TotalDay', !Day) <> 0, 0, CONTINUE );
 ['MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%'] = N: IF( ELISANC( 'Day', 'TotalDay', !Day) <> 0, 0, CONTINUE );
-
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'FlagDay'] = N: STET;
 #EndRegion
 
 #=== CONTRIBUTION===#
@@ -46,15 +46,23 @@ SKIPCHECK;
 #Region Control
 
 # Rule 900 - Flag Sunday - No Feeder
-['MeasureSalesTarget':'MeasureSalesTarget':'Control'] = IF( DB( '00-CalendarControl', !Year, !Month, !Day, 'Day' ) = 2, 2, CONTINUE );
+['MeasureSalesTarget':'MeasureSalesTarget':'FlagDay'] =
+  IF( ELISANC('Day','TotalDay', !Day) <> 0
+  & DB( '00-CalendarControl', !Year, !Month, !Day, 'Day' ) = 2
+  , 2, CONTINUE );
 
 # Rule 901 - Flag Contribution % less than 100% - No Feeder
-['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Control'] = N:
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Control'] = 
   IF( DB( '10-2SalesTargetKabupaten', !Version, !Year, !Month, 'NoDay', !MainDealer, !Kabupaten, 'ContrFinal%') = 0, STET, CONTINUE );
 
 # Rule 902 - Flag Contribution % less than 100% - No Feeder
 ['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Control'] = 
   IF(ROUNDP( DB( '10-2SalesTargetKabupaten', !Version, !Year, !Month, 'NoDay', !MainDealer, 'Kabupaten':'TotalKabupaten', 'ContrFinal%'), 4 ) <> 1, 1, CONTINUE );
+
+# Rule 903 - Mapping - No Feeder
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Mapping'] = 
+  IF( DB( '10-1SalesTargetMD', !Version, !Year, !Month, 'Day':'TotalDay', !MainDealer, 'ContrFinal%' ) > 0 &
+  DB( '01-MappingDealerPolreg', !MainDealer, !Kabupaten, 'Dealer':'TotalDealer', 'Mapping' ) <> 0, 1, CONTINUE );
 
 #EndRegion
 
@@ -64,14 +72,14 @@ SKIPCHECK;
 
 # Rule 210 - Rolling Forecast - Retrieves Actual Sales - Feeder 130
 ['Version':'Version':'Target','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] = N:
-  IF( DayNo( Today( 1 ) ) > DB( '00-CalendarControl', !Year, !Month, !Day, 'DayNo' )
+  IF( DB( '00-ControlPanel', 'CurrentDate', 'Numeric' ) > DB( '00-CalendarControl', !Year, !Month, !Day, 'DayNo' )
   , ['Version':'Version':'Actual', 'MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget']
   , CONTINUE );
 
 # Rule 220 - Calc SalesTarget - Feeder 110
 ['MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] = N:
-  ['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%']
-  * DB( '10-1SalesTargetMD', !Version, !Year, !Month, !Day, !MainDealer, 'SalesTarget' );
+  ROUNDP(DB( '10-2SalesTargetKabupaten', !Version, !Year, !Month, 'NoDay', !MainDealer, !Kabupaten, 'ContrFinal%' )
+  * DB( '10-1SalesTargetMD', !Version, !Year, !Month, !Day, !MainDealer, 'SalesTarget'), 4);
 
 #EndRegion Sales Target
 

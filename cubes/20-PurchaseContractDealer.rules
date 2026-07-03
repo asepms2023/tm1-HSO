@@ -1,0 +1,30 @@
+SKIPCHECK;
+
+# Rule 100 - Attr UnitName from Type - NoFeeder
+['MeasurePurchaseContract':'UnitName'] = S:
+  IF( ['MeasurePurchaseContract':'MeasurePurchaseContract':'Distribusi+Indent'] <> 0, 
+  DB( '}ElementAttributes_Type', 
+      DB( '20-PurchaseContractDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Dealer, !LineNumber, 'Type' ), 'UnitName' ), 
+  CONTINUE );
+
+# Rule 110 - Attr CommercialName from Type - NoFeeder
+['MeasurePurchaseContract':'MeasurePurchaseContract':'CommercialName'] = S:
+    IF( ['MeasurePurchaseContract':'MeasurePurchaseContract':'Distribusi+Indent'] <> 0, 
+    DB( '}ElementAttributes_Type', 
+      DB( '20-PurchaseContractDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Dealer, !LineNumber, 'Type' ), 'CommercialName' ),
+  CONTINUE);
+
+# Rule 120 - Attr ColorName from Color - NoFeeder
+['MeasurePurchaseContract':'MeasurePurchaseContract':'ColorName'] = S:
+    IF( ['MeasurePurchaseContract':'MeasurePurchaseContract':'Distribusi+Indent'] <> 0, 
+  DB( '}ElementAttributes_Color', 
+      DB( '20-PurchaseContractDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Dealer, !LineNumber, 'Color' ), 'ColorName' ),
+  CONTINUE);
+
+# Rule 130 - Blank for Total Type
+['LineNumber':'LineNumber':'TotalLineNumber','MeasurePurchaseContract':'MeasurePurchaseContract':'Type'] = S: '';
+
+# Rule 131 - Blank for Total Type
+['LineNumber':'LineNumber':'TotalLineNumber','MeasurePurchaseContract':'MeasurePurchaseContract':'Color'] = S: '';
+
+FEEDERS;

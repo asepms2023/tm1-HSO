@@ -9,15 +9,10 @@
 	{
 		"Aliases" : 
 		{
-			"[MainDealer].[MainDealer]" : "MainDealerCodeName"
+			"[MeasureStockAHM].[MeasureStockAHM]" : "DisplayName"
 		},
 		"ContextSets" : 
 		{
-			"[Color].[Color]" : 
-			{
-				"IsPublic" : true,
-				"SubsetName" : "ColorByMD"
-			},
 			"[Day].[Day]" : 
 			{
 				"IsPublic" : true,
@@ -26,17 +21,12 @@
 			"[MainDealer].[MainDealer]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "MainDealerCodeName"
+				"SubsetName" : "MainDealer-L0"
 			},
 			"[Month].[Month]" : 
 			{
 				"IsPublic" : true,
 				"SubsetName" : "Month-L0"
-			},
-			"[Type].[Type]" : 
-			{
-				"IsPublic" : true,
-				"SubsetName" : "TypeByMD"
 			},
 			"[Year].[Year]" : 
 			{

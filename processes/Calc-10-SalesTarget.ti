@@ -1,5 +1,11 @@
 #region Prolog
 
+# Declare Variables
+sUser = TM1User();
+sCubeLogging = '00-TransactionLogging';
+
+
+# Run Process To Calculate Contribution
 sProcessName = 'Calc-10-2-SalesTargetKabupaten-3M';
 ExecuteProcess( sProcessName,
 	'pMainDealer', pMainDealer,
@@ -33,4 +39,12 @@ ExecuteProcess( sProcessName,
 	'pMainDealer', pMainDealer,
 	'pYear', pYear,
 	'pMonth', pMonth );
+#endregion
+#region Epilog
+
+# Mark period and maindealer has processed
+sTimeStamp = TIMST( NOW(), '\Y-\m-\d \h:\i', 1 );
+CellPutN( 1, sCubeLogging, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Start', 'Flag' );
+CellPutS( sTimestamp, sCubeLogging, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Start', 'DateTime' );
+CellPutS( sUser, sCubeLogging, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Start', 'User' );
 #endregion

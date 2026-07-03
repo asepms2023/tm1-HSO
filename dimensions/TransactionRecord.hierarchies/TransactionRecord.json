@@ -4,6 +4,10 @@
 	"Elements":
 	[
 		{
+			"Name":"DailySalesTarget-Start",
+			"Type":"Numeric"
+		},
+		{
 			"Name":"DailySalesTarget-Final",
 			"Type":"Numeric"
 		},
@@ -34,6 +38,8 @@
 	],
 	"Subsets@Code.links":
 	[
+		"TransactionRecord.subsets/DailySalesTarget-Final.json",
+		"TransactionRecord.subsets/DailySalesTarget-Start.json",
 		"TransactionRecord.subsets/DailyTransactionRecords.json",
 		"TransactionRecord.subsets/Konfirmasi-DDS-AHM.json",
 		"TransactionRecord.subsets/Konfirmasi-PC-AHM.json",

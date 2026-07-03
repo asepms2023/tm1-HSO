@@ -1,0 +1,29 @@
+{
+	"@type":"Cube",
+	"Name":"}Hold_Harmony LDAP_pm_}}_30-RekapPerSeriesDaily",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('Day')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Series')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')"
+		},
+		{
+			"@id":"Dimensions('}Hold')"
+		}
+	],
+	"Views@Code.links":[]
+}

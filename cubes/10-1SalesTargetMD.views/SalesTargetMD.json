@@ -9,18 +9,16 @@
 	{
 		"Aliases" : 
 		{
-			"[Day].[Day]" : "MEMBER_NAME",
-			"[MainDealer].[MainDealer]" : "MEMBER_NAME",
-			"[MeasureSalesTarget].[MeasureSalesTarget]" : "MEMBER_NAME",
-			"[Month].[Month]" : "MEMBER_NAME",
-			"[Year].[Year]" : "MEMBER_NAME"
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureSalesTarget].[MeasureSalesTarget]" : "DisplayName",
+			"[Version].[Version]" : "MEMBER_NAME"
 		},
 		"ContextSets" : 
 		{
 			"[MainDealer].[MainDealer]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "MainDealer"
+				"SubsetName" : "MainDealerCodeNameReguler-L0"
 			},
 			"[Month].[Month]" : 
 			{
@@ -29,7 +27,8 @@
 			},
 			"[Version].[Version]" : 
 			{
-				"Expression" : "{[Version].[Version].MEMBERS}"
+				"IsPublic" : true,
+				"SubsetName" : "Version-L0"
 			},
 			"[Year].[Year]" : 
 			{

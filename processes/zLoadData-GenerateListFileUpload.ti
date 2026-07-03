@@ -1,0 +1,53 @@
+#region Prolog
+
+
+# get path
+sPathFrom = CellGetS('00-ControlPanel', 'DataUploadFolderLocation', 'String' );
+sPathTo = CellGetS('00-ControlPanel', 'SourceFileLocation', 'String' );
+# Declare File
+sTargetTxtName = 'ListFile.txt';
+sFullTxtPath = sPathTo | '\' | sTargetTxtName;
+
+# Delete the old text file
+sCmdDeleteOld = 'cmd /c del /f /q "' | sFullTxtPath | '"';
+ExecuteCommand( sCmdDeleteOld, 1 );
+
+# Disable global ""
+DatasourceASCIIQuoteCharacter = '';
+
+# Write .txt without data
+AsciiOutput( sFullTxtPath, '' );
+#endregion
+#region Data
+
+sByMD = CellGetS( '}ElementAttributes_SyncCode', vSyncCode, 'ByMD' );
+IF( sByMD @<> 'Y' );
+    ItemSkip;
+ENDIF;
+
+sName = CellGetS( '}ElementAttributes_SyncCode', vSyncCode, 'FileNamePrefix' );
+IF( sName @= '' );
+    ItemSkip;
+ENDIF;
+
+sFilePattern = '*' | sName | '*.csv';
+sFileName = '';
+sFileName = WildcardFileSearch( sPathFrom | '\' | sFilePattern, '' );
+
+WHILE( sFileName @<> '' );
+    
+    IF( sFileName @<> '' & LONG( TRIM( sFileName ) ) > 5 );
+
+        # Write the filename to sPathTo
+        AsciiOutput( sFullTxtPath, sFileName );
+
+    ENDIF;
+    
+    # Read sFile sPathFrom
+    sFileName = WildcardFileSearch( sPathFrom | '\' | sFilePattern, sFileName );
+END;
+#endregion
+#region Epilog
+
+ExecuteProcess( 'zLoadData-CSV-STAR-SAP' );
+#endregion

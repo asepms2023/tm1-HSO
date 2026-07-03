@@ -26,6 +26,7 @@
 	"Views@Code.links":
 	[
 		"10-1SalesTargetMD.views/zTI.json",
+		"10-1SalesTargetMD.views/SalesTargetByMD.json",
 		"10-1SalesTargetMD.views/SalesTargetMD.json",
 		"10-1SalesTargetMD.views/SalesTargetStar.json",
 		"10-1SalesTargetMD.views/SetFullMonthTarget.json",

@@ -18,6 +18,10 @@
 		{
 			"Name":"Revision",
 			"Type":"String"
+		},
+		{
+			"Name":"DisplayMessage",
+			"Type":"String"
 		}
 	],
 	"Subsets@Code.links":

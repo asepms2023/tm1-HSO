@@ -1,0 +1,55 @@
+#region Prolog
+
+
+sPath = CellGetS('00-ControlPanel', 'DataUploadFolderLocation', 'String' );
+sMovePath = CellGetS('00-ControlPanel', 'DataUploadedFolderLocation', 'String' );
+
+IF( pFileName @= '' );
+    sFilePattern = 'Sales_Dealer_*.csv';
+    sFileName = WildcardFileSearch( sPath | '\' | sFilePattern, '' );
+ELSE;
+    sFileName = pFileName;
+ENDIF;
+
+# Validation
+IF( sFileName @= '' );
+    ItemReject('File Sales Target Dealer Not Found');
+ENDIF;
+
+DatasourceNameForServer = sPath | '\' | sFileName;
+
+sMainDealer = SUBST( sFileName, 14, 3 );
+
+
+ExecuteProcess( 'zLoadData-SalesDealer-10-1',
+	'pMainDealer', sMainDealer,
+	'pCubeDestination', '10-1SalesTargetMD',
+    'pFileName', sFileName);
+
+ExecuteProcess( 'zLoadData-SalesDealer-10-1',
+	'pMainDealer', sMainDealer,
+	'pCubeDestination', '10-2SalesTargetKabupaten',
+    'pFileName', sFileName);
+
+ExecuteProcess( 'zLoadData-SalesDealer-10-1',
+	'pMainDealer', sMainDealer,
+	'pCubeDestination', '10-3SalesTargetSeries',
+    'pFileName', sFileName);
+
+ExecuteProcess( 'zLoadData-SalesDealer-10-1',
+	'pMainDealer', sMainDealer,
+	'pCubeDestination', '10-4SalesTargetType',
+    'pFileName', sFileName);
+
+ExecuteProcess( 'zLoadData-SalesDealer-10-1',
+	'pMainDealer', sMainDealer,
+	'pCubeDestination', '10-5SalesTargetTypeColor',
+    'pFileName', sFileName);
+
+
+ExecuteProcess( 'zLoadData-SalesDealer-10-1',
+	'pMainDealer', sMainDealer,
+	'pCubeDestination', '10-6SalesTargetTypeDealer',
+    'pFileName', sFileName);
+
+#endregion

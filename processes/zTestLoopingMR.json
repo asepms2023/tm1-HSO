@@ -1,0 +1,12 @@
+{
+	"@type":"Process",
+	"Name":"zTestLoopingMR",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"zTestLoopingMR.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[]
+}

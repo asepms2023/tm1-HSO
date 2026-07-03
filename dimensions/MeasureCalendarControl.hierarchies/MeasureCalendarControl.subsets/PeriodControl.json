@@ -1,7 +1,7 @@
 {
 	"@type":"Subset",
 	"Name":"PeriodControl",
-	"Alias":"DisplayName",
+	"Alias":"MEMBER_NAME",
 	"Elements":
 	[
 		{

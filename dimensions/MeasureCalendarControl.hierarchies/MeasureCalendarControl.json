@@ -8,6 +8,38 @@
 			"Type":"Numeric"
 		},
 		{
+			"Name":"H-1 DD",
+			"Type":"String"
+		},
+		{
+			"Name":"H-1 MM",
+			"Type":"String"
+		},
+		{
+			"Name":"H-1 MMM",
+			"Type":"String"
+		},
+		{
+			"Name":"H-1 YYYY",
+			"Type":"String"
+		},
+		{
+			"Name":"H+1 DD",
+			"Type":"String"
+		},
+		{
+			"Name":"H+1 MM",
+			"Type":"String"
+		},
+		{
+			"Name":"H+1 MMM",
+			"Type":"String"
+		},
+		{
+			"Name":"H+1 YYYY",
+			"Type":"String"
+		},
+		{
 			"Name":"M+1 YYYY",
 			"Type":"String"
 		},

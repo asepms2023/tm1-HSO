@@ -1,0 +1,14 @@
+#region Metadata
+
+sDim = 'LineNumber';
+sParent = 'TotalLineNumber';
+
+nLine = StringToNumber( pLineNumber );
+
+while ( DIMIX(sDim, pLineNumber) > 0 );
+    nLine = nLine + 1;
+    pLineNumber = NumberToString(nLine);
+end;
+
+DimensionElementComponentAdd(sDim, sParent, pLineNumber, 1);
+#endregion

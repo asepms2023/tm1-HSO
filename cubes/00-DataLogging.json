@@ -15,6 +15,10 @@
 	],
 	"Views@Code.links":
 	[
-		"00-DataLogging.views/Default.json"
+		"00-DataLogging.views/zTI.json",
+		"00-DataLogging.views/Data Logging.json",
+		"00-DataLogging.views/Default.json",
+		"00-DataLogging.views/LatestSyncDataForMonthlyDistribution.json",
+		"00-DataLogging.views/LatestSyncDataForSales.json"
 	]
 }

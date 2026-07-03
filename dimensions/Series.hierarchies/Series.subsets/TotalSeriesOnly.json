@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"TotalSeriesOnly",
+	"Alias":"MEMBER_NAME",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Series')/Hierarchies('Series')/Elements('TotalSeries')"
+		}
+	]
+}

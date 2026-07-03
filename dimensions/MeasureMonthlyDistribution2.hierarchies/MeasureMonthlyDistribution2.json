@@ -48,10 +48,6 @@
 			"Type":"Numeric"
 		},
 		{
-			"Name":"AVGDays",
-			"Type":"Numeric"
-		},
-		{
 			"Name":"Contr",
 			"Type":"Numeric"
 		},
@@ -72,19 +68,39 @@
 			"Type":"Consolidated"
 		},
 		{
+			"Name":"DaysFinal2",
+			"Type":"Numeric"
+		},
+		{
 			"Name":"DaysFinal",
 			"Type":"Numeric"
 		},
 		{
-			"Name":"RoundedDaysFinal",
-			"Type":"Numeric"
-		},
-		{
-			"Name":"AVGDaysFinal",
-			"Type":"Numeric"
-		},
-		{
 			"Name":"Stock (Calc)",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Indent2",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Dist2",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Days2",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"RoundedDays2",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"RoundedDaysFinal2",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Dist+Indent",
 			"Type":"Consolidated"
 		}
 	],
@@ -129,10 +145,22 @@
 			"ParentName":"Stock (Calc)",
 			"ComponentName":"Dist",
 			"Weight":1
+		},
+		{
+			"ParentName":"Dist+Indent",
+			"ComponentName":"FulfillIndent",
+			"Weight":1
+		},
+		{
+			"ParentName":"Dist+Indent",
+			"ComponentName":"DistFinal",
+			"Weight":1
 		}
 	],
 	"Subsets@Code.links":
 	[
+		"MeasureMonthlyDistribution2.subsets/Card.json",
+		"MeasureMonthlyDistribution2.subsets/Days2.json",
 		"MeasureMonthlyDistribution2.subsets/MonthlyDistribution.json"
 	]
 }

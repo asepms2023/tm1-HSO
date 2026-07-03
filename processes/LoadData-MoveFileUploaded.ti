@@ -1,0 +1,22 @@
+#region Prolog
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+
+if( pFileName @<> '' );
+    DatasourceNameForServer = pPathFrom | '\' | pFileName;
+    sMovedCsv = 'cmd /c move /Y "' | pPathFrom | '\' | pFileName | '" "' | pPathTo | '\' | pFileName | '"';
+    ExecuteCommand( sMovedCsv, 1 );
+endif;
+
+#endregion
+#region Metadata
+
+#endregion
+#region Data
+
+#endregion

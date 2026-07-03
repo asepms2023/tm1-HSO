@@ -1,0 +1,23 @@
+{
+	"@type":"Subset",
+	"Name":"Distribution Data Reference",
+	"Alias":"Code Description",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('SyncCode')/Hierarchies('SyncCode')/Elements('SD01')"
+		},
+		{
+			"@id":"Dimensions('SyncCode')/Hierarchies('SyncCode')/Elements('DIDM')"
+		},
+		{
+			"@id":"Dimensions('SyncCode')/Hierarchies('SyncCode')/Elements('SKMD')"
+		},
+		{
+			"@id":"Dimensions('SyncCode')/Hierarchies('SyncCode')/Elements('INMD')"
+		},
+		{
+			"@id":"Dimensions('SyncCode')/Hierarchies('SyncCode')/Elements('DSMD')"
+		}
+	]
+}

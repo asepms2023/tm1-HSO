@@ -9,13 +9,32 @@ sProcessName = GetProcessName();
 # EndIf;
 
 sCubeDestination = '10-1SalesTargetMD';
-
 sSyncCode = 'STDD';
 sVersion = 'STAR';
-sYear = CellGetS( '00-ControlPanel', 'CurrentYear', 'String' );
-sMonth = CellGetS( '00-ControlPanel', 'CurrentMonth', 'String' );
 sNoday = 'NoDay';
 sMeasure = 'SalesTarget';
+# sPath = CellGetS('00-ControlPanel', 'DataUploadFolderLocation', 'String' );
+# sMovePath = CellGetS('00-ControlPanel', 'DataUploadedFolderLocation', 'String' );
+
+# IF( pFileName @= '' );
+#     sFilePattern = 'Sales_Target_Dealer_*.csv';
+#     sFileName = WildcardFileSearch( sPath | '\' | sFilePattern, '' );
+# ELSE;
+#     sFileName = pFileName;
+# ENDIF;
+
+# # Validation
+# IF( sFileName @= '' );
+#     ItemReject('File Sales Target Dealer Not Found');
+# ENDIF;
+
+# DatasourceNameForServer = sPath | '\' | pFileName | '.csv';
+
+# sMainDealer = SUBST( sFileName, 21, 3 );
+
+
+
+
 
 # Logging Variables
 nErr = 0;
@@ -56,11 +75,11 @@ While( TabDim( sCubeName, nDimensionIndex) @<>'');
          sElementName = sVersion;
          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
      ElseIf( sDimensionName @= 'Year' );
-          sElementName = sYear;
-          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+          # sElementName = sYear;
+          # SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
      ElseIf( sDimensionName @= 'Month' );
-          sElementName = sMonth;
-          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+          # sElementName = sMonth;
+          # SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
      ElseIf( sDimensionName @= 'Day' );
           sElementName = sNoday;
           SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
@@ -81,17 +100,31 @@ While( TabDim( sCubeName, nDimensionIndex) @<>'');
      ViewSubsetAssign( sCubeName, sDestinationViewName, sDimensionName, sDestinationSubsetName);
      nDimensionIndex = nDimensionIndex + 1;
 End;
+
+# DataSource
+DatasourceNameForServer = pPath | '\' | pFileName;
 #endregion
 #region Metadata
 
-# if (SubsetElementExists( 'MainDealer', sDestinationSubsetName, vMainDealerCode ) = 0);
-#     sElementName = vMainDealerCode;
-#     SubsetElementInsert( 'MainDealer', sDestinationSubsetName, sElementName, 1);
-# endif;
+
+nYearIndex = SubsetElementGetIndex('Year', sDestinationSubsetName, vPeriodYear, 1);
+IF( nYearIndex = 0 );
+    SubsetElementInsert( 'Year', sDestinationSubsetName, vPeriodYear, 1);
+ENDIF;
+
+sMonthM = CellGetS( '}ElementAttributes_Month', vPeriodMonth, 'MonthM' );
+nMonthIndex = SubsetElementGetIndex('Month', sDestinationSubsetName, sMonthM, 1);
+
+IF( nMonthIndex = 0 );
+    SubsetElementInsert( 'Month', sDestinationSubsetName, sMonthM, 1);
+ENDIF;
 #endregion
 #region Data
 
+
+
 if (nRow = 1); 
+
     ## View zero Out ##
     ViewZeroOut( sCubeName, sDestinationViewName);
 
@@ -125,6 +158,8 @@ IF(
     CellIsUpdateable( sCubeDestination, sVersion, vPeriodYear, sMonthM,sNoday, sMD, sMeasure ) <> 0 );
     CellIncrementN( vQtySalesTarget, sCubeDestination, sVersion, vPeriodYear, sMonthM,sNoday, sMD, sMeasure );
 ENDIF;
+
+
 #endregion
 #region Epilog
 
@@ -142,11 +177,14 @@ else;
 endif;
 ExecuteProcess( sProcessRecordDataLogging,
 	'pSyncCode', sSyncCode,
-	'pMainDealer', '',
+	'pMainDealer', pMainDealer,
 	'pMessage', sMessage,
 	'pStatus', nStatus,
 	'pCutOffDate', sCutOffDate,
 	'pCutOffTime', sCutOffTime,
 	'pRequestDate', '' ,
     'pUser', sUser);
+
+
+# ExecuteProcess( 'Copy-10-1SalesTargetMD-FullMonthSTAR');
 #endregion

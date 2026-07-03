@@ -4,9 +4,6 @@
 	"Elements":
 	[
 		{
-			"@id":"Dimensions('Month')/Hierarchies('Month')/Elements('Jun')"
-		},
-		{
 			"@id":"Dimensions('Month')/Hierarchies('Month')/Elements('Jul')"
 		},
 		{
@@ -38,6 +35,9 @@
 		},
 		{
 			"@id":"Dimensions('Month')/Hierarchies('Month')/Elements('May')"
+		},
+		{
+			"@id":"Dimensions('Month')/Hierarchies('Month')/Elements('Jun')"
 		}
 	]
 }

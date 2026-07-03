@@ -1,0 +1,51 @@
+{
+	"@type":"MDXView",
+	"Name":"RekapPerSeriesDaily",
+	"MDX@Code.link":"RekapPerSeriesDaily.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureRekapPerSeriesDaily].[MeasureRekapPerSeriesDaily]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[Day].[Day]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Day-L0"
+			},
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealerCodeName-L0"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Day].[Day]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureRekapPerSeriesDaily].[MeasureRekapPerSeriesDaily]" : false,
+			"[Month].[Month]" : false,
+			"[Series].[Series]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

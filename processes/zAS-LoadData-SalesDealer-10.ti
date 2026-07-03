@@ -1,0 +1,26 @@
+#region Prolog
+
+sProcessName = 'LoadData-SalesDealer-10-1';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer );
+
+sProcessName = 'LoadData-SalesDealer-10-2';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer );
+
+sProcessName = 'LoadData-SalesDealer-10-3';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer );
+
+sProcessName = 'LoadData-SalesDealer-10-4';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer );
+
+sProcessName = 'LoadData-SalesDealer-10-5';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer );
+
+sProcessName = 'LoadData-SalesDealer-10-6';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer );
+#endregion

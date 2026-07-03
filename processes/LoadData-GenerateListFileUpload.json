@@ -1,0 +1,12 @@
+{
+	"@type":"Process",
+	"Name":"LoadData-GenerateListFileUpload",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"LoadData-GenerateListFileUpload.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[]
+}

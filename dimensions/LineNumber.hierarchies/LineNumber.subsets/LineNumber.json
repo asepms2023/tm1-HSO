@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"LineNumber",
+	"Alias":"DisplayName",
+	"Expression":"{TM1FILTERBYLEVEL([LineNumber].[LineNumber].MEMBERS , 0),[LineNumber].[LineNumber].[TOTAL]}"
+}

@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"LineNumber-L0",
+	"Alias":"DisplayName",
+	"Expression":"{{TM1FILTERBYLEVEL(TM1SUBSETALL([LineNumber].[LineNumber]) , 0)}}"
+}

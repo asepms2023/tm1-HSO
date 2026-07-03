@@ -4,7 +4,7 @@ SaveDataAll;
 
 ## Declare Variables
 sBackupDir = CellGetS( '00-ControlPanel', 'BackupDataFolderLocation', 'String' );
-sDataDir = CellGetS( '00-ControlPanel', 'SourceFileLocation', 'String' );
+sDataDir = CellGetS( '00-ControlPanel', 'DataFolderLocation', 'String' );
 sPrefix = CellGetS( '00-ControlPanel', 'BackupFilePrefix', 'String' );
 sFolderBackup = sBackupDir | '\';
 

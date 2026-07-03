@@ -35,6 +35,7 @@
 	"Views@Code.links":
 	[
 		"20-6MonthlyDistributionKabupaten.views/Dummy-MonthlyDistributionByKabupaten.json",
-		"20-6MonthlyDistributionKabupaten.views/MonthlyDistributionByKabupaten.json"
+		"20-6MonthlyDistributionKabupaten.views/MonthlyDistributionByKabupaten.json",
+		"20-6MonthlyDistributionKabupaten.views/Testing-MonthlyDistributionByKabupaten.json"
 	]
 }

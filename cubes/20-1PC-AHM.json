@@ -31,9 +31,11 @@
 	"Rules@Code.link":"20-1PC-AHM.rules",
 	"Views@Code.links":
 	[
+		"20-1PC-AHM.views/zTI.json",
 		"20-1PC-AHM.views/PC-AHM.json",
 		"20-1PC-AHM.views/PC-AHM-Rev 0.json",
 		"20-1PC-AHM.views/zDummy(AS)PC-AHM.json",
-		"20-1PC-AHM.views/zPC-AHM.json"
+		"20-1PC-AHM.views/zPC-AHM.json",
+		"20-1PC-AHM.views/ztesting-PC-AHM.json"
 	]
 }

@@ -1,0 +1,142 @@
+#region Prolog
+
+## Validate Parameters
+nErr = 0;
+if (TRIM(pCubename) @= '' % DIMIX('}Cubes', pCubename) = 0); 
+    nErr = 1;
+    ItemReject( 'Cube not valid' ); 
+endif;
+if (TRIM( pYear ) @= '' % DIMIX('Year', pYear) = 0); 
+    nErr = 1;
+    ItemReject( 'Year not Valid' ); 
+endif;
+if (TRIM( pMonth ) @= '' % DIMIX('Month', pMonth) = 0); 
+    nErr = 1;
+    ItemReject( 'Month not Valid' ); 
+endif;
+if (TRIM(pMainDealer) @= '' % DIMIX('MainDealer', pMainDealer) = 0); 
+    nErr = 1;
+    ItemReject( 'MainDealer not valid' ); 
+endif;
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+## Declare Variables
+
+sCubeSource = '10-ReportDailySalesTarget';
+sCubeDestination = pCubeName;
+
+# sCubeDestination = 'z20-3MonthlyDistributionSeries';
+sCubeCalendar = '00-CalendarControl';
+sMoPrev1MM = CellGetS( sCubeCalendar, pYear, pMonth, 'NoDay', 'M-1 MMM' );
+sMoPrev1YYYY = CellGetS( sCubeCalendar, pYear, pMonth, 'NoDay', 'M-1 YYYY' );
+
+sVersion = 'Target';
+sMeasureFrom = 'SalesTarget';
+sMeasureTo = 'SALES M-1';
+
+sSourceViewName = 'zS_' | sProcessName | '_' | sUser;
+sSourceSubsetName = 'zS_' | sProcessName | '_' | sUser;
+sDestinationViewName = 'zD_' | sProcessName | '_' | sUser;
+sDestinationSubsetName = 'zD_' | sProcessName | '_' | sUser;
+
+## Create View As Data Source
+## Set up View Name and Subset as Data Source
+sCubeName = sCubeSource;
+If( ViewExists( sCubeName, sSourceViewName) <> 0);
+     ViewDestroy( sCubeName, sSourceViewName);
+EndIf;
+ViewCreate( sCubeName, sSourceViewName, 1);
+
+nDimensionIndex =1;
+While( TabDim( sCubeName, nDimensionIndex) @<> '');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If( SubsetExists( sDimensionName, sSourceSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sSourceSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sSourceSubsetName, 1);
+     EndIf;
+
+     If( sDimensionName @= '' );
+	 ##no action
+     ElseIf( sDimensionName @= 'Year' );
+          sElementName = pYear;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Month' );
+          sElementName = pMonth;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Day' );
+          sElementName = 'TotalDay';
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MainDealer' );
+         sElementName = pMainDealer;
+         SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MeasureSalesTarget' );
+          sElementName = sMeasureFrom;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     Else;
+         sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
+         SubsetMDXSet( sDimensionName, sSourceSubsetName, sMDX );
+     EndIf;
+     ViewSubsetAssign( sCubeName, sSourceViewName, sDimensionName, sSourceSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+
+ViewExtractSkipCalcsSet (sCubeName, sSourceViewName, 0);
+ViewExtractSkipZeroesSet (sCubeName, sSourceViewName, 1);
+ViewExtractSkipRuleValuesSet (sCubeName, sSourceViewName, 0);
+
+DataSourceType = 'View';
+DataSourceNameForServer = sCubeName;
+DataSourceCubeview = sSourceViewName;
+#endregion
+#region Data
+
+if( pCubeName @= 'z20-3MonthlyDistributionSeries' );
+    
+    nValidated = CellGetN( '01-MappingCatalogue', pMainDealer, vSeries, 'Type':'TotalType','Color':'TotalColor', 'Mapping' );
+    if (nValidated <> 0); 
+    
+        # Cube 20-3
+        nSales = CellGetN( 
+            sCubeSource, sVersion, sMoPrev1YYYY, sMoPrev1MM, 'Day':'TotalDay', pMainDealer, 'Kabupaten':'TotalKabupaten', vSeries, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', sMeasureFrom );
+        
+        if (CellIsUpdateable( sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, sMeasureTo ) <> 0); 
+            CellPutN( nSales,  sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, sMeasureTo ); 
+        endif;
+    endif;
+ 
+elseif( pCubeName @= 'z20-4MonthlyDistributionType');
+
+    nValidated = CellGetN( '01-MappingCatalogue', pMainDealer, vSeries, vType,'Color':'TotalColor', 'Mapping' );
+    if (nValidated <> 0); 
+        
+        #Cube 20-4
+        nSales = CellGetN( 
+            sCubeSource, sVersion, sMoPrev1YYYY, sMoPrev1MM, 'Day':'TotalDay', pMainDealer, 'Kabupaten':'TotalKabupaten', vSeries, vType, 'Color':'TotalColor', 'Dealer':'TotalDealer', sMeasureFrom );
+        
+        if (CellIsUpdateable( sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, vType, sMeasureTo ) <> 0); 
+            CellPutN( nSales,  sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, vType, sMeasureTo ); 
+        endif;
+    endif;
+
+elseif( pCubeName @= 'z20-5MonthlyDistributionTypeColor');
+    
+    nValidated = CellGetN( '01-MappingCatalogue', pMainDealer, vSeries, vType, vColor, 'Mapping' );
+    if (nValidated <> 0); 
+        
+        #Cube 20-5
+        nSales = CellGetN( 
+            sCubeSource, sVersion, sMoPrev1YYYY, sMoPrev1MM, 'Day':'TotalDay', pMainDealer, 'Kabupaten':'TotalKabupaten', vSeries, vType, vColor, 'Dealer':'TotalDealer', sMeasureFrom );
+        
+        if (CellIsUpdateable( sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, vColor, vType, sMeasureTo ) <> 0); 
+            CellPutN( nSales,  sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, vColor, vType, sMeasureTo ); 
+        endif;
+    endif;
+    
+endif;
+#endregion

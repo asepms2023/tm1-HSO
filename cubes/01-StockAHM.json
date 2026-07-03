@@ -31,7 +31,9 @@
 	"Rules@Code.link":"01-StockAHM.rules",
 	"Views@Code.links":
 	[
-		"01-StockAHM.views/Dummy-StockAHM.json",
-		"01-StockAHM.views/StockAHM.json"
+		"01-StockAHM.views/zTI.json",
+		"01-StockAHM.views/StockAHM.json",
+		"01-StockAHM.views/zAS-StockAHM-M1.json",
+		"01-StockAHM.views/ZEH-StockAHM.json"
 	]
 }

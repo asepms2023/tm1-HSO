@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"}HierarchyAttributes_MeasureControlPanel",
+	"Hierarchies@Code.links":
+	[
+		"}HierarchyAttributes_MeasureControlPanel.hierarchies/}HierarchyAttributes_MeasureControlPanel.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('}HierarchyAttributes_MeasureControlPanel')/Hierarchies('}HierarchyAttributes_MeasureControlPanel')"
+	}
+}

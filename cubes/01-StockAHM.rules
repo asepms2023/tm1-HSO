@@ -17,13 +17,13 @@ FEEDERS;
       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ),!MainDealer, !Series, 'Intr M-1' );
 
-# Feed E003 - Rule 210 Cube 20-3MonthlyDistributionSeries
-['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
-  DB( '20-3MonthlyDistributionSeries', 'Target', !Year, !Month, !MainDealer, !Series, 'DistAHM' );
+# # Feed E003 - Rule 210 Cube 20-3MonthlyDistributionSeries
+# ['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
+#   DB( '20-3MonthlyDistributionSeries', 'Target', !Year, !Month, !MainDealer, !Series, 'DistAHM' );
 
-# Feed E004 - Rule 220, 221, 222 Cube 20-3MonthlyDistributionSeries
-['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
-  DB( '20-3MonthlyDistributionSeries', 'Target', !Year, !Month, !MainDealer, !Series, 'Intr' );
+# # Feed E004 - Rule 220, 221, 222 Cube 20-3MonthlyDistributionSeries
+# ['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
+#   DB( '20-3MonthlyDistributionSeries', 'Target', !Year, !Month, !MainDealer, !Series, 'Intr' );
 
 #EndRegion
 
@@ -42,13 +42,13 @@ FEEDERS;
       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ),!MainDealer, !Series, !Type, 'Intr M-1' );
 
-# Feed E003 - Rule 210 Cube 20-4MonthlyDistributionType
-['Day':'Day':'TotalDay','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
-  DB( '20-4MonthlyDistributionType', 'Target', !Year, !Month, !MainDealer, !Series, !Type, 'DistAHM' );
+# # Feed E003 - Rule 210 Cube 20-4MonthlyDistributionType
+# ['Day':'Day':'TotalDay','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
+#   DB( '20-4MonthlyDistributionType', 'Target', !Year, !Month, !MainDealer, !Series, !Type, 'DistAHM' );
 
-# Feed E004 - Rule 220, 221, 222 Cube 20-4MonthlyDistributionType
-['Day':'Day':'TotalDay','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
-  DB( '20-4MonthlyDistributionType', 'Target', !Year, !Month, !MainDealer, !Series, !Type, 'Intr' );
+# # Feed E004 - Rule 220, 221, 222 Cube 20-4MonthlyDistributionType
+# ['Day':'Day':'TotalDay','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
+#   DB( '20-4MonthlyDistributionType', 'Target', !Year, !Month, !MainDealer, !Series, !Type, 'Intr' );
 
 #EndRegion
 
@@ -77,4 +77,37 @@ FEEDERS;
   DB( '20-5MonthlyDistributionTypeColor', 'Target', !Year, !Month, !MainDealer, !Series, !Color, !Type, 'Intr' );
 
 #EndRegion
+
+#Region External Cube 20-RekapPerSeries
+  
+# Feed E001 - Rule 130 Cube 20-RekapPerSeries
+# ['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
+#   DB( '20-RekapPerSeries', 
+#       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+#       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series, 'PC-AHM' );
+
+['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
+  DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'PC-AHM' );
+
+# Feed E002 - Rule 120,121,122 Cube 20-RekapPerSeries
+['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
+  DB( '20-RekapPerSeries', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series, 'Intr M-1' );
+
+# Feed E003 - Rule 140, 141, 142 Cube 20-RekapPerSeries
+['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
+  DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'OLIntr' );
+
+#EndRegion
+
+#Region External Cube 30-RekapPerSeriesDaily
+
+# Feed E001 - Rule 120 Cube 30-RekapPerSeriesDaily
+['Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
+  DB( '30-RekapPerSeriesDaily', 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 MMM' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 DD' ), !MainDealer, !Series, 'Intr H-1' );
+
 

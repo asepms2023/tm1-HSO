@@ -58,10 +58,16 @@ SKIPCHECK;
 ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Indent'] = N:
   DB( '01-Distribusi&IndentMD', !Year, !Month, 'NoDay', !MainDealer, !Kabupaten, !Series, !Type, !Color, 'Dealer':'TotalDealer', 'QtyIndentDealer' );
 
+# Rule 122 - FulfillIndent - No Feeder
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'FulfillIndent'] = N:
+     IF(
+  DB('20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'FulfillIndentOverride') < 0, 0, CONTINUE);
+
 # Rule 120 - FulfillIndent - Feeder 100, 101
 ['MeasureMonthlyDistribution2':'FulfillIndent'] = N:
-    IF( DB('20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'FulfillIndentOverride') < 0 %
-    (DB('20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'FulfillIndentOverride') >DB('20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Stock M-1'))  , 
+    IF( DB('20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'FulfillIndentOverride') = 0 %
+    (DB('20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'FulfillIndentOverride') >
+     DB('20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Stock M-1'))  , 
         DB('20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Indent'), 
         CONTINUE
     );
@@ -70,7 +76,10 @@ SKIPCHECK;
 ['MeasureMonthlyDistribution2':'FulfillIndent'] = N:
    IF(
   DB('20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'FulfillIndentOverride') > 0,
-  DB('20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'FulfillIndentOverride'), DB('20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Indent'));
+  DB('20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'FulfillIndentOverride'), 
+  DB('20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Indent'));
+
+
 
 # Rule 130 - Days - Feeder E001 Cube 20-5MonthlyDistributionTypeColor
 ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Days'] = DB( '20-5MonthlyDistributionTypeColor', !Version, !Year, !Month, !MainDealer, !Series, !Color, !Type, 'DaysD' );
@@ -110,9 +119,9 @@ SKIPCHECK;
   DB( '01-Workdays', !Year, !Month, 'WorkingDays')), CONTINUE);
 
 # Rule 180 - Contr - Feeder 104
-['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Contr'] = 
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Contr'] =
   DB( '20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Dist' ) \
-  DB( '20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, !Color, !Type, 'Dist' ) ;
+  DB( '20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, !Color, !Type, 'Dist' );
 
 # Rule 190 - Contr*Dist - Feeder 104
 ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Contr*Dist'] = N:
@@ -133,10 +142,42 @@ SKIPCHECK;
 
 # Rule 210 - DaysFinal - Feeder 106
 ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DaysFinal'] = 
-  DB( '20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'DistFinal' ) \
+  DB( '20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'MeasureMonthlyDistribution2':'StockFinal' ) \
   (DB( '20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Sales' ) \
   DB( '01-Workdays', !Year, !Month, 'WorkingDays'));
 
+#Region for card
+
+#Rule 220 - DaysFinal2 - No Feeder
+# ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DaysFinal2'] = 
+#   DB( '20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, !Color, !Type, 'DaysFinal')
+#   \ (DB( '20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, !Color, !Type, 'Sales')
+#   \ DB( '01-Workdays', !Year, !Month, 'WorkingDays' ));
+
+
+# Rule 230 - Indent2 - Feeder E002 Cube 20-5MonthlyDistributionTypeColor
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Indent2'] = 
+  DB( '20-5MonthlyDistributionTypeColor', !Version, !Year, !Month, !MainDealer, !Series, !Color, !Type, 'Indent' );
+
+# Rule 240 - Dist2 - Feeder E003 Cube 20-5MonthlyDistributionTypeColor
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Dist2'] = 
+  DB( '20-5MonthlyDistributionTypeColor', !Version, !Year, !Month, !MainDealer, !Series, !Color, !Type, 'DistMD' );
+
+# Rule 250 - Days2 - Feeder108
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Days2'] = 
+  DB( '20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, !Color, !Type, 'Stock' ) \
+  (DB( '20-6MonthlyDistributionKabupaten', !Version, !Year, !Month, !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, !Color, !Type, 'Sales' ) \
+  DB( '01-Workdays', !Year, !Month, 'WorkingDays' ));
+
+# Rule 260 - RoundedDays2 - Feeder108
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'RoundedDays2'] = 
+  ROUNDP(['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Days2'],4);
+
+# Rule 270 - RoundedDays2 - Feeder107
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'RoundedDaysFinal2'] =
+  ROUNDP( ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DaysFinal'], 4 );
+
+#EndRegion
 
 FEEDERS;
 
@@ -149,7 +190,7 @@ FEEDERS;
                                                                               !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'FulfillIndent' );
 
 
-# Feeder 102 - Feeds Rule 140
+# Feeder 102 - Feeds Rule 140, 250, 60
 ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Days'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'RoundedDays'];
 
 # Feeder 103 - Feeds Rule 201
@@ -168,8 +209,22 @@ FEEDERS;
 # Feeder 106 - Feeds Rule 210
 ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'StockFinal'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DaysFinal'];
 
+# Feeder107 - Feeds Rule 270
+ ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DaysFinal2'] =>
+  ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'RoundedDaysFinal2'];
 
+# Feeder 108 - Feeds Rule 250, 260
+['Kabupaten':'Kabupaten':'TotalKabupaten','MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Sales'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Days2'],
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'RoundedDays2'];
+
+  
 # ====EXTERNAL=====#
 
 # Feeder E001 - Rule 130 Cube 20-7MonthlyDistributionDealer
 ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Days'] => DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Dealer':'TotalDealer', 'Days' );
+
+# Feeder E002 - Rule 230 Cube 20-7MonthlyDistributionDealer
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'FulfillIndent'] => DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Dealer':'TotalDealer', 'Indent2' );
+
+# Feeder E003 - Rule 240 Cube 20-7MonthlyDistributionDealer
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DistFinal'] => DB( '20-7MonthlyDistributionDealer', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, 'Dealer':'TotalDealer', 'Dist2' );

@@ -10,7 +10,7 @@ sProcessName = GetProcessName();
 
 sCubeDestination = '01-StockDealer';
 
-sSyncCode = 'WD01';
+sSyncCode = 'SD01';
 sYear = CellGetS( '00-ControlPanel', 'CurrentYear', 'String' );
 sMonth = CellGetS( '00-ControlPanel', 'CurrentMonth', 'String' );
 sDay = CellGetS( '00-ControlPanel', 'CurrentDay', 'String' );
@@ -73,6 +73,9 @@ While( TabDim( sCubeName, nDimensionIndex) @<>'');
      nDimensionIndex = nDimensionIndex + 1;
 End;
 
+
+# DataSource
+DatasourceNameForServer = pPath | '\' | pFileName;
 #endregion
 #region Metadata
 
@@ -97,10 +100,15 @@ endif;
 
 sKab = CellGetS( '}ElementAttributes_Dealer', vDealerCode, 'PolregCode' );
 sSeries = CellGetS( '}ElementAttributes_Type', vKode_Tipe_Unit, 'Series' );
+sType = CellGetS( '}ElementAttributes_Type', vKode_Tipe_Unit, 'UnitVariantStandar' );
+if( sType @= '' );
+    sType = vKode_Tipe_Unit;
+endif;
 
 
-if (CellIsUpdateable( sCubeDestination, sYear, sMonth, sDay, vMainDealerCode, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sMeasure ) <> 0); 
-    CellIncrementN( vQtyOnhand, sCubeDestination, sYear, sMonth, sDay, vMainDealerCode, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sMeasure ); 
+
+if (CellIsUpdateable( sCubeDestination, sYear, sMonth, sDay, vMainDealerCode, sKab, sSeries, sType, vKode_Warna_Unit, vDealerCode, sMeasure ) <> 0); 
+    CellIncrementN( vQtyOnhand, sCubeDestination, sYear, sMonth, sDay, vMainDealerCode, sKab, sSeries, sType, vKode_Warna_Unit, vDealerCode, sMeasure ); 
 endif;
 #endregion
 #region Epilog
@@ -118,7 +126,7 @@ else;
 endif;
 ExecuteProcess( sProcessRecordDataLogging,
 	'pSyncCode', sSyncCode,
-	'pMainDealer', '',
+	'pMainDealer', pMainDealer,
 	'pMessage', sMessage,
 	'pStatus', nStatus,
 	'pCutOffDate', sCutOffDate,

@@ -34,8 +34,10 @@
 	"Rules@Code.link":"20-2DDS-AHM.rules",
 	"Views@Code.links":
 	[
+		"20-2DDS-AHM.views/zTI.json",
 		"20-2DDS-AHM.views/DDS-AHM.json",
 		"20-2DDS-AHM.views/DDS-AHM-Rev 0.json",
-		"20-2DDS-AHM.views/Default.json"
+		"20-2DDS-AHM.views/Default.json",
+		"20-2DDS-AHM.views/ztesting-DDS-AHM.json"
 	]
 }

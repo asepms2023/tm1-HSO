@@ -40,6 +40,7 @@
 		"20-7MonthlyDistributionDealer.views/zTI.json",
 		"20-7MonthlyDistributionDealer.views/Dummy-MonthlyDistributionDealer.json",
 		"20-7MonthlyDistributionDealer.views/MonthlyDistributionByDealer.json",
-		"20-7MonthlyDistributionDealer.views/MonthlyDistributionDealer.json"
+		"20-7MonthlyDistributionDealer.views/MonthlyDistributionDealer.json",
+		"20-7MonthlyDistributionDealer.views/zAS-PurchaseContract.json"
 	]
 }

@@ -1,0 +1,27 @@
+#region Prolog
+
+# get path
+sPathFrom = CellGetS('00-ControlPanel', 'DataUploadFolderLocation', 'String' );
+sPathTo = CellGetS('00-ControlPanel', 'SourceFileLocation', 'String' );
+# Declare File
+sTargetTxtName = 'ListFile.txt';
+sFullTxtPath = sPathTo | '\' | sTargetTxtName;
+
+# Delete the old text file
+sCmdDeleteOld = 'cmd /c del /f /q "' | sFullTxtPath | '"';
+ExecuteCommand( sCmdDeleteOld, 1 );
+
+# Generate Text File 
+sCmdGenListFileCSV = 'cmd /c dir /b "' | sPathFrom | '\*.csv" > "' | sFullTxtPath | '"';
+ExecuteCommand( sCmdGenListFileCSV, 1 );
+
+#endregion
+#region Data
+
+
+#endregion
+#region Epilog
+
+
+
+#endregion

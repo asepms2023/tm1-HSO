@@ -1127,6 +1127,7 @@
 		"Kabupaten.subsets/KabupatenCodeName.json",
 		"Kabupaten.subsets/KabupatenCodeName-L0.json",
 		"Kabupaten.subsets/KabupatenName.json",
-		"Kabupaten.subsets/KabupatenName-L0.json"
+		"Kabupaten.subsets/KabupatenName-L0.json",
+		"Kabupaten.subsets/TotalKabupatenOnly.json"
 	]
 }

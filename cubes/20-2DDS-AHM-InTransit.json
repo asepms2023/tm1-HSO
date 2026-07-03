@@ -25,6 +25,7 @@
 	"Views@Code.links":
 	[
 		"20-2DDS-AHM-InTransit.views/DDS-AHM-InTransit.json",
-		"20-2DDS-AHM-InTransit.views/Default.json"
+		"20-2DDS-AHM-InTransit.views/Default.json",
+		"20-2DDS-AHM-InTransit.views/ztesting-DDS-AHM-InTransit.json"
 	]
 }

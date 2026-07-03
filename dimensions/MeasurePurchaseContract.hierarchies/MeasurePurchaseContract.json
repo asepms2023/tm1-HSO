@@ -12,6 +12,26 @@
 			"Type":"Numeric"
 		},
 		{
+			"Name":"Type",
+			"Type":"String"
+		},
+		{
+			"Name":"UnitName",
+			"Type":"String"
+		},
+		{
+			"Name":"CommercialName",
+			"Type":"String"
+		},
+		{
+			"Name":"Color",
+			"Type":"String"
+		},
+		{
+			"Name":"ColorName",
+			"Type":"String"
+		},
+		{
 			"Name":"Distribusi+Indent",
 			"Type":"Consolidated"
 		}

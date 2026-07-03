@@ -1,0 +1,41 @@
+#region Prolog
+
+# Run Process Load Data
+nCnt = 1;
+sDimSyncCode = 'SyncCode';
+nSyncCode = DIMSIZ( sDimSyncCode );
+n = 1;
+while (n <= 100);
+    ItemReject( NumberToString( n ) );
+    n = n + 1;
+ end;
+
+# while (nCnt <= 100); 
+#     ItemReject( NumberToString( nCnt ) | ' of ' | NumberToString(nSyncCode) );
+#     nCnt = nCnt + 1; 
+#     # sSyncCode = DIMNM( sDimSyncCode, nCnt );
+#     #         ItemReject( sSyncCode );
+#     # if (DTYPE( sDimSyncCode, sSyncCode ) @<> 'C'); 
+#     #     ItemReject( sSyncCode );
+#     # #     sByMD = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'ByMD' );
+#     # #     sFileName = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'FileNamePrefix' );
+#     # #     nScan = SCAN( vFileName, sFileName );
+#     # #                         ItemReject( sByMD | ' ' | sFileName | ' ' | vFileName  | ' ' | NumberToString( nScan ));
+#     # #     if (sByMD @= 'Y' & SCAN( vFileName, sFileName ) <> 0); 
+#     # #     # if (sByMD @= 'Y' ); 
+#     # #         nFileName = LONG( sFileName );
+#     # #         sMD = SUBST( vFileName, nFileName + 2, 3 );
+#     # #         sProcessName = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'ProcessLoadData' ); 
+#     # #         if(TRIM(sProcessName) @<>'');
+#     # #             # ExecuteProcess( sProcessName, 'pMainDealer', sMD );
+#     # #             ExecuteProcess( sProcessName, 
+#     # #                 'pFileName', vFileName, 
+#     # #                 'pMainDealer', sMD 
+#     # #             );
+#     # #             ExecuteProcess( sProcessMove, 'pPathFrom', sPathFrom, 'pPathTo', sPathTo,	'pFileName', vFileName );
+#     # #         endif;    
+#     # #     endif;
+#     # endif;
+
+# end;
+#endregion

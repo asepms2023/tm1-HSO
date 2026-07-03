@@ -1082,6 +1082,10 @@
 		{
 			"Name":"EKH",
 			"Type":"Numeric"
+		},
+		{
+			"Name":"LK1",
+			"Type":"Numeric"
 		}
 	],
 	"Edges":
@@ -2423,6 +2427,11 @@
 		},
 		{
 			"ParentName":"TotalType",
+			"ComponentName":"LK1",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalType",
 			"ComponentName":"LK1A",
 			"Weight":1
 		},
@@ -2434,7 +2443,7 @@
 	],
 	"Subsets@Code.links":
 	[
-		"Type.subsets/Total.json",
+		"Type.subsets/TotalTypeOnly.json",
 		"Type.subsets/Type.json",
 		"Type.subsets/Type-L0.json",
 		"Type.subsets/TypeByMD.json",

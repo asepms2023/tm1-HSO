@@ -10,35 +10,44 @@
 		"Aliases" : 
 		{
 			"[Color].[Color]" : "MEMBER_NAME",
-			"[Day].[Day]" : "Alias Name",
-			"[Kabupaten].[Kabupaten]" : "KabupatenName",
+			"[Day].[Day]" : "MEMBER_NAME",
+			"[Kabupaten].[Kabupaten]" : "KabupatenCodeName",
 			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
-			"[MeasureSalesTarget].[MeasureSalesTarget]" : "DisplayName"
+			"[MeasureSalesTarget].[MeasureSalesTarget]" : "DisplayName",
+			"[Series].[Series]" : "MEMBER_NAME",
+			"[Version].[Version]" : "MEMBER_NAME"
 		},
 		"ContextSets" : 
 		{
-			"[Color].[Color]" : 
-			{
-				"IsPublic" : true,
-				"SubsetName" : "TotalColorOnly"
-			},
 			"[Day].[Day]" : 
 			{
-				"Expression" : "{[Day].[Day].[NoDay]}"
+				"IsPublic" : true,
+				"SubsetName" : "TotalDayOnly"
+			},
+			"[Kabupaten].[Kabupaten]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "TotalKabupatenOnly"
 			},
 			"[MainDealer].[MainDealer]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "MainDealerCodeName-L0"
+				"SubsetName" : "MainDealerCodeNameReguler-L0"
 			},
 			"[Month].[Month]" : 
 			{
 				"IsPublic" : true,
 				"SubsetName" : "Month-L0"
 			},
+			"[Series].[Series]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "TotalSeriesOnly"
+			},
 			"[Version].[Version]" : 
 			{
-				"Expression" : "{[Version].[Version].MEMBERS}"
+				"IsPublic" : true,
+				"SubsetName" : "Version-L0"
 			},
 			"[Year].[Year]" : 
 			{

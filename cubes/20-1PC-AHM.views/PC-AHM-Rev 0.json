@@ -10,6 +10,7 @@
 		"Aliases" : 
 		{
 			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasurePC-AHM].[MeasurePC-AHM]" : "DisplayName",
 			"[Revision].[Revision]" : "MEMBER_NAME"
 		},
 		"ContextSets" : 
@@ -27,7 +28,7 @@
 			"[Revision].[Revision]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "0"
+				"SubsetName" : "Revision"
 			},
 			"[Year].[Year]" : 
 			{

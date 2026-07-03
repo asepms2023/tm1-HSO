@@ -38,6 +38,7 @@
 	],
 	"Subsets@Code.links":
 	[
-		"MeasureDataLogging.subsets/MeasureDataLogging.json"
+		"MeasureDataLogging.subsets/MeasureDataLogging.json",
+		"MeasureDataLogging.subsets/MeasureDataLoggingUser.json"
 	]
 }

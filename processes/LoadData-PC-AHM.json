@@ -11,7 +11,6 @@
 		"VarType=32\fColType=827\f",
 		"VarType=32\fColType=827\f",
 		"VarType=32\fColType=827\f",
-		"VarType=32\fColType=827\f",
 		"VarType=33\fColType=827\f"
 	],
 	"DataSource":
@@ -23,8 +22,8 @@
 		"asciiHeaderRecords":1,
 		"asciiQuoteCharacter":"\"",
 		"asciiThousandSeparator":",",
-		"dataSourceNameForClient":"model_upload/Dummy-PC-AHM.csv",
-		"dataSourceNameForServer":"model_upload/Dummy-PC-AHM.csv"
+		"dataSourceNameForClient":"model_upload/PC-AHM.csv",
+		"dataSourceNameForServer":"model_upload/PC-AHM.csv"
 	},
 	"Parameters":
 	[
@@ -66,7 +65,7 @@
 			"EndByte":0
 		},
 		{
-			"Name":"vSeries",
+			"Name":"vType",
 			"Type":"String",
 			"Position":5,
 			"StartByte":0,
@@ -80,16 +79,9 @@
 			"EndByte":0
 		},
 		{
-			"Name":"vType",
-			"Type":"String",
-			"Position":7,
-			"StartByte":0,
-			"EndByte":0
-		},
-		{
 			"Name":"vDistPlan",
 			"Type":"Numeric",
-			"Position":8,
+			"Position":7,
 			"StartByte":0,
 			"EndByte":0
 		}

@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"MainDealerCodeNameReguler-L0",
+	"Alias":"MainDealerCodeName",
+	"Expression":"{FILTER(TM1FILTERBYLEVEL(TM1SUBSETALL([MainDealer].[MainDealer]), 0), ([MainDealer].[MainDealer].CURRENTMEMBER.PROPERTIES(\"DistType\") = \"Reguler\"))}"
+}

@@ -1,0 +1,1 @@
+SELECT {TM1SubsetToSet([MeasureDataLogging].[MeasureDataLogging],"MeasureDataLoggingUser","public")} ON 0, {TM1SubsetToSet([SyncCode].[SyncCode],"Sales Data Reference","public")} DIMENSION PROPERTIES [SyncCode].[SyncCode].[Code Description] ON 1 FROM [00-DataLogging] WHERE ([MainDealer].[MainDealer].[W01]) DIMENSION PROPERTIES [MainDealer].[MainDealer].[MainDealerCodeName]

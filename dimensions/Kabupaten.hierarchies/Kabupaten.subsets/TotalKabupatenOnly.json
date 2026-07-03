@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"TotalKabupatenOnly",
+	"Alias":"KabupatenCodeName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Kabupaten')/Hierarchies('Kabupaten')/Elements('TotalKabupaten')"
+		}
+	]
+}

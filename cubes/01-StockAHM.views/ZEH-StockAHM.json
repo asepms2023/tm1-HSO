@@ -1,0 +1,61 @@
+{
+	"@type":"MDXView",
+	"Name":"ZEH-StockAHM",
+	"MDX@Code.link":"ZEH-StockAHM.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName"
+		},
+		"ContextSets" : 
+		{
+			"[Color].[Color]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "ColorByMD"
+			},
+			"[Day].[Day]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Day-L0"
+			},
+			"[MainDealer].[MainDealer]" : 
+			{
+				"Expression" : "{DRILLDOWNMEMBER({[MainDealer].[MainDealer].[W01 Total]} , {[MainDealer].[MainDealer].[W01 Total]})}"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Type].[Type]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "TypeByMD"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Color].[Color]" : false,
+			"[Day].[Day]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureStockAHM].[MeasureStockAHM]" : false,
+			"[Month].[Month]" : false,
+			"[Series].[Series]" : false,
+			"[Type].[Type]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

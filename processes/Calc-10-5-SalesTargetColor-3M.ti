@@ -74,7 +74,7 @@ While( TabDim( sCubeName, nDimensionIndex) @<>'');
           sElementName = pMonth;
           SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
      ElseIf( sDimensionName @= 'Day' );
-          sElementName = 'TotalDay';
+          sElementName = 'Noday';
           SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
      ElseIf( sDimensionName @= 'MainDealer' );
          sElementName = pMainDealer;

@@ -36,7 +36,9 @@
 	[
 		"10-4SalesTargetType.views/zTI.json",
 		"10-4SalesTargetType.views/contrfinal%.json",
+		"10-4SalesTargetType.views/ContrFinalPerType%.json",
 		"10-4SalesTargetType.views/SalesTarget.json",
+		"10-4SalesTargetType.views/SalesTargetByType.json",
 		"10-4SalesTargetType.views/ValidationByType.json"
 	]
 }

@@ -1,0 +1,39 @@
+{
+	"@type":"MDXView",
+	"Name":"Dummy-AssumptionByMD",
+	"MDX@Code.link":"Dummy-AssumptionByMD.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureAssumptionByMD].[MeasureAssumptionByMD]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureAssumptionByMD].[MeasureAssumptionByMD]" : false,
+			"[Month].[Month]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

@@ -1,0 +1,32 @@
+{
+	"@type":"Process",
+	"Name":"Copy-20-MonthlyDistribution",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Copy-20-MonthlyDistribution.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pYear",
+			"Prompt":"Enter Year",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pMonth",
+			"Prompt":"Enter Month",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pMainDealer",
+			"Prompt":"Enter MainDealer",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

@@ -88,4 +88,9 @@ ExecuteProcess( sProcessRecordDataLogging,
 	'pCutOffTime', sCutOffTime,
 	'pRequestDate', '',
     'pUser', sUser);
+
+# Case error if error happens 
+if (nErr = 1);
+    ProcessQuit;
+endif;
 #endregion

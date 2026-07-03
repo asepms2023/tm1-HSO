@@ -1,0 +1,28 @@
+{
+	"@type":"Process",
+	"Name":"zLoadData-GenerateListFileUpload",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"zLoadData-GenerateListFileUpload.ti",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"TM1DimensionSubset",
+		"dataSourceNameForClient":"SyncCode:SyncCode",
+		"dataSourceNameForServer":"SyncCode:SyncCode",
+		"subset":"SyncCode-L0"
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"vSyncCode",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

@@ -26,15 +26,13 @@
 				"IsPublic" : true,
 				"SubsetName" : "Day-L0"
 			},
+			"[Dealer].[Dealer]" : 
+			{
+				"Expression" : "{[Dealer].[Dealer].[13772]}"
+			},
 			"[Kabupaten].[Kabupaten]" : 
 			{
-				"IsPublic" : true,
-				"SubsetName" : "KabupatenCodeName-L0"
-			},
-			"[MainDealer].[MainDealer]" : 
-			{
-				"IsPublic" : true,
-				"SubsetName" : "MainDealerCodeName-L0"
+				"Expression" : "{[Kabupaten].[Kabupaten].[AMBON]}"
 			},
 			"[Month].[Month]" : 
 			{

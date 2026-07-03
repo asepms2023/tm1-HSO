@@ -26,6 +26,38 @@
 		{
 			"Name":"5",
 			"Type":"Numeric"
+		},
+		{
+			"Name":"TotalRevision",
+			"Type":"Consolidated"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"TotalRevision",
+			"ComponentName":"1",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalRevision",
+			"ComponentName":"2",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalRevision",
+			"ComponentName":"3",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalRevision",
+			"ComponentName":"4",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalRevision",
+			"ComponentName":"5",
+			"Weight":1
 		}
 	],
 	"Subsets@Code.links":

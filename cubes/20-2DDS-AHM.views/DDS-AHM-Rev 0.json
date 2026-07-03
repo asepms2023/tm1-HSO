@@ -15,6 +15,11 @@
 		},
 		"ContextSets" : 
 		{
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealerCodeName-L0"
+			},
 			"[Month].[Month]" : 
 			{
 				"IsPublic" : true,
@@ -23,12 +28,7 @@
 			"[Revision].[Revision]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "0"
-			},
-			"[Series].[Series]" : 
-			{
-				"IsPublic" : true,
-				"SubsetName" : "Series-L0"
+				"SubsetName" : "Revision"
 			},
 			"[Year].[Year]" : 
 			{

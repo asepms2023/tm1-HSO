@@ -40,11 +40,13 @@
 	"Rules@Code.link":"10-ReportDailySalesTarget.rules",
 	"Views@Code.links":
 	[
+		"10-ReportDailySalesTarget.views/zTI.json",
 		"10-ReportDailySalesTarget.views/Dummy-ReportDailySalesTarget.json",
-		"10-ReportDailySalesTarget.views/SalesTargetByColorMD.json",
-		"10-ReportDailySalesTarget.views/SalesTargetByDealerMD.json",
-		"10-ReportDailySalesTarget.views/SalesTargetByKabupatenMD.json",
-		"10-ReportDailySalesTarget.views/SalesTargetBySeriesMD.json",
-		"10-ReportDailySalesTarget.views/SalesTargetByTypeMD.json"
+		"10-ReportDailySalesTarget.views/ReportSalesTargetByColorMD.json",
+		"10-ReportDailySalesTarget.views/ReportSalesTargetByDealerMD.json",
+		"10-ReportDailySalesTarget.views/ReportSalesTargetByKabupatenMD.json",
+		"10-ReportDailySalesTarget.views/ReportSalesTargetBySeriesMD.json",
+		"10-ReportDailySalesTarget.views/ReportSalesTargetByTypeMD.json",
+		"10-ReportDailySalesTarget.views/zDummy-ReportDailySalesTarget.json"
 	]
 }

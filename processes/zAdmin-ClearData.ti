@@ -1,5 +1,47 @@
 #region Prolog
 
+# sCubeName = '10-1SalesTargetMD';
+# CubeClearData( sCubeName );
+
+
 # sCubeName = '10-2SalesTargetKabupaten';
+# CubeClearData( sCubeName );
+
+
+# sCubeName = '10-3SalesTargetSeries';
+# CubeClearData( sCubeName );
+
+
+# sCubeName = '10-4SalesTargetType';
+# CubeClearData( sCubeName );
+
+
+# sCubeName = '10-5SalesTargetTypeColor';
+# CubeClearData( sCubeName );
+
+
+# sCubeName = '10-6SalesTargetTypeDealer';
+# CubeClearData( sCubeName );
+
+
+# sCubeName = '10-ReportDailySalesTarget';
+# CubeClearData( sCubeName );
+
+# sCubeName = '01-StockAHM';
+# CubeClearData( sCubeName );
+
+# sCubeName = '01-Distribusi&IndentMD';
+# CubeClearData( sCubeName );
+
+# sCubeName = '01-StockDealer';
+# CubeClearData( sCubeName );
+
+# sCubeName = '01-StockMD';
+# CubeClearData( sCubeName );
+
+# sCubeName = '20-1PC-AHM';
+# CubeClearData( sCubeName );
+
+# sCubeName = '20-DDS-AHM';
 # CubeClearData( sCubeName );
 #endregion

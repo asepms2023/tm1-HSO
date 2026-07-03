@@ -1,0 +1,6 @@
+SKIPCHECK;
+
+['MeasureAssumptionByMD':'MeasureAssumptionByMD':'Fulfillment%'] = C: ConsolidatedAvg(0, '', !Year, !Month, !MainDealer, 'Fulfillment%');
+
+
+FEEDERS;

@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"DailySalesTarget-Start",
+	"Alias":"MEMBER_NAME",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('TransactionRecord')/Hierarchies('TransactionRecord')/Elements('DailySalesTarget-Start')"
+		}
+	]
+}

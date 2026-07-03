@@ -79,6 +79,10 @@ While( TabDim( sCubeName, nDimensionIndex) @<>'');
      nDimensionIndex = nDimensionIndex + 1;
 End;
 
+# DataSource
+DatasourceNameForServer = pPath | '\' | pFileName;
+
+## View zero Out ##
 ViewZeroOut( sCubeName, sDestinationViewName);
 #endregion
 #region Metadata
@@ -102,6 +106,10 @@ sSeries = CellGetS( '}ElementAttributes_Type', vKode_Tipe_Unit, 'Series' );
 sKab = CellGetS( '}ElementAttributes_Dealer', vDealerCode, 'PolregCode' );
 sAreaQQ = CellGetS( '}ElementAttributes_Dealer', vDealerCode, 'AreaQQ' );
 
+sType = CellGetS( '}ElementAttributes_Type', vKode_Tipe_Unit, 'UnitVariantStandar' );
+if( sType @= '' );
+    sType = vKode_Tipe_Unit;
+endif;
 
 if (sAreaQQ @<> '' ); 
     if(DIMIX( 'MainDealer', vMainDealerCode | '-QQ-' | sAreaQQ) <> 0 );
@@ -117,12 +125,12 @@ else;
 endif;
 
 
-if (CellIsUpdateable(sCubeDestination, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, 'QtyDistributedMD' ) <> 0); 
-    CellIncrementN( vQtyDistributed_MD, sCubeDestination, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, 'QtyDistributedMD'); 
+if (CellIsUpdateable(sCubeDestination, sYear, sMonth, sDay, sMD, sKab, sSeries, sType, vKode_Warna_Unit, vDealerCode, 'QtyDistributedMD' ) <> 0); 
+    CellIncrementN( vQtyDistributed_MD, sCubeDestination, sYear, sMonth, sDay, sMD, sKab, sSeries, sType, vKode_Warna_Unit, vDealerCode, 'QtyDistributedMD'); 
 endif;
 
-if (CellIsUpdateable(sCubeDestination, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, 'QtyCancelledMD' ) <> 0); 
-    CellIncrementN( vQtyCancelled_MD, sCubeDestination, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, 'QtyCancelledMD'); 
+if (CellIsUpdateable(sCubeDestination, sYear, sMonth, sDay, sMD, sKab, sSeries, sType, vKode_Warna_Unit, vDealerCode, 'QtyCancelledMD' ) <> 0); 
+    CellIncrementN( vQtyCancelled_MD, sCubeDestination, sYear, sMonth, sDay, sMD, sKab, sSeries, sType, vKode_Warna_Unit, vDealerCode, 'QtyCancelledMD'); 
 endif;
 
 #endregion

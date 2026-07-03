@@ -1,0 +1,59 @@
+{
+	"@type":"Subset",
+	"Name":"MeasureRekapPerSeriesDaily",
+	"Alias":"MEMBER_NAME",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('StockMD H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('StockD H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('Intr H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('Indent')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('ReadyToDist')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('DistMD%')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('DistOverrideMD%')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('DistFinalMD%')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('OLDistMD')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('TargetSalesToday')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('DailySalesAVG')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('OLStockMD')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('DaysMD')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('OLStockD')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('DaysD')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('MarketStock')"
+		},
+		{
+			"@id":"Dimensions('MeasureRekapPerSeriesDaily')/Hierarchies('MeasureRekapPerSeriesDaily')/Elements('MarketDays')"
+		}
+	]
+}

@@ -5,6 +5,21 @@
 	"Elements":
 	[
 		{
+			"@id":"Dimensions('MeasurePurchaseContract')/Hierarchies('MeasurePurchaseContract')/Elements('Type')"
+		},
+		{
+			"@id":"Dimensions('MeasurePurchaseContract')/Hierarchies('MeasurePurchaseContract')/Elements('UnitName')"
+		},
+		{
+			"@id":"Dimensions('MeasurePurchaseContract')/Hierarchies('MeasurePurchaseContract')/Elements('CommercialName')"
+		},
+		{
+			"@id":"Dimensions('MeasurePurchaseContract')/Hierarchies('MeasurePurchaseContract')/Elements('Color')"
+		},
+		{
+			"@id":"Dimensions('MeasurePurchaseContract')/Hierarchies('MeasurePurchaseContract')/Elements('ColorName')"
+		},
+		{
 			"@id":"Dimensions('MeasurePurchaseContract')/Hierarchies('MeasurePurchaseContract')/Elements('Distribusi')"
 		},
 		{

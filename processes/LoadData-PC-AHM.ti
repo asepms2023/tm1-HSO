@@ -8,8 +8,12 @@ sProcessName = GetProcessName();
      sUser = 'Admin';
 # EndIf;
 
+sPath = CellGetS('00-ControlPanel', 'SourceFileLocation', 'String' );
+
 sCubeDestination = '20-1PC-AHM';
 vMeasure = 'DistPlan';
+sFileName = pFileName;
+DatasourceNameForServer = sPath | '\' | sFileName | '.csv';
 
 # Logging Variables
 nErr = 0;
@@ -84,7 +88,16 @@ if (nRow = 1);
     nRow = nRow + 1;
 endif;
 
-IF(CellIsUpdateable( sCubeDestination, vYear, vMonth, vMainDealer, vRevision, vSeries, vColor, vType, vMeasure) <> 0);
-    CellPutN( vDistPlan, sCubeDestination, vYear, vMonth, vMainDealer, vRevision, vSeries, vColor, vType, vMeasure);
+sSeries = CellGetS( '}ElementAttributes_Type', vType, 'Series');
+sType = CellGetS( '}ElementAttributes_Type', vType, 'UnitVariantStandar' );
+if( sType @= '' );
+    sType = vType;
+endif;
+
+IF(CellIsUpdateable( sCubeDestination, vYear, vMonth, vMainDealer, vRevision, sSeries, vColor, sType, vMeasure) <> 0);
+    CellPutN( vDistPlan, sCubeDestination, vYear, vMonth, vMainDealer, vRevision, sSeries,vColor,sType, vMeasure);
     endif;
+#endregion
+#region Epilog
+
 #endregion

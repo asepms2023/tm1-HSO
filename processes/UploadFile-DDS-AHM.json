@@ -1,0 +1,20 @@
+{
+	"@type":"Process",
+	"Name":"UploadFile-DDS-AHM",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"UploadFile-DDS-AHM.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pFileName",
+			"Prompt":"Enter File Name",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

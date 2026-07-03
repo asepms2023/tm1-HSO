@@ -106,7 +106,7 @@ IF(
 #EndRegion
 
 #Rule 140 - Calc MDDays M-1 - Feeder 100
-['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'MDDays M-1'] = N:
+['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'MDDays M-1'] =
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'StockMD M-1'] \
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DailySales M-1'];
 
@@ -154,7 +154,7 @@ IF(
 #EndRegion
 
 #Rule 160 - Calc DDays M-1 - Feeder 100
-['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DDays M-1'] = N:
+['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DDays M-1'] =
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'StockD M-1'] \
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DailySales M-1'];
 
@@ -169,51 +169,80 @@ IF(
 #Rule 180 - Calc DailySales M-1 - Feeder 100
 ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DailySales M-1'] = N:
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'Sales M-1'] \ 
-  # 19;
-  DB( '01-Workdays',
-      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
-      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 'WorkingDays');
+  19;
+  # DB( '01-Workdays',
+  #     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+  #     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 'WorkingDays');
 
-#Rule 190 - Calc MarketStock M-1 - Feeder 100
-['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'MarketDays M-1'] = N:
+#Rule 190 - Calc MarketDays M-1 - Feeder 100
+['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'MarketDays M-1'] =
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'MarketStock M-1'] \ 
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DailySales M-1'];
 
 #Rule 200 - Calc TotalDays M-1 - Feeder 100
-['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'TotalDays M-1'] = N:
+['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'TotalDays M-1'] =
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'TotalStock M-1'] \
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DailySales M-1'];
 
-#Rule 210 - Calc DistAHM - Cube 01-StockAHM
+#Rule 210 - Calc DistAHM - Feeder E001 - Cube 20-1PC-AHM
 ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DistAHM'] = N:
-  DB( '01-StockAHM', !Year, !Month, 'Day':'TotalDay', !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyDistributed' );
-
-#Rule 220 - Calc Intr - Cube 01-StockAHM
-['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'Intr'] = N:
-  IF(
-  DB( '01-StockAHM', !Year, !Month,
-      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit') > 0,
-  DB( '01-StockAHM', !Year, !Month,
-      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit'), CONTINUE);
+  # DB( '01-StockAHM', !Year, !Month, 'Day':'TotalDay', !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyDistributed' );
+  DB( '20-1PC-AHM', !Year, !Month, !MainDealer, '0', !Series, 'Color':'TotalColor', 'Type':'TotalType', 'DistPlan(Final)' );
 
 #Region Intr
-#Rule 221 - Calc Intr - Cube 01-StockAHM
+
+# #Rule 220 - Calc Intr - Cube 01-StockAHM
+# ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'Intr'] = N:
+#   IF(
+#   DB( '01-StockAHM', !Year, !Month,
+#       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit') > 0,
+#   DB( '01-StockAHM', !Year, !Month,
+#       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit'), CONTINUE);
+
+# #Rule 221 - Calc Intr - Cube 01-StockAHM
+# ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'Intr'] = N:
+#   IF(
+#   DB( '01-StockAHM', !Year, !Month,
+#       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit') <= 0 &
+#   DB( '}ElementAttributes_MainDealer', !MainDealer, 'DistType' ) @<> 'Reguler',
+#   DB( '01-StockAHM', !Year, !Month,
+#       DB( '00-DataLogging', 'DIDM', SUBST( !MainDealer, 1,3 ), 'LastUpdatedDD' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit'), CONTINUE);
+
+# #Rule 222 - Calc Intr - Cube 01-StockAHM
+# ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'Intr'] = N:
+#   IF(
+#   DB( '01-StockAHM', !Year, !Month,
+#       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit') <= 0,
+#   DB( '01-StockAHM', !Year, !Month,
+#       DB( '00-DataLogging', 'DIDM', !MainDealer, 'LastUpdatedDD' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit'), CONTINUE);
+
+# Rule 220 - Calc Intr - Feeder E001 - Cube 20-2DDS-AHM
 ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'Intr'] = N:
   IF(
-  DB( '01-StockAHM', !Year, !Month,
-      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit') <= 0 &
+  DB( '20-2DDS-AHM', !Year, !Month, 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, '0', !Series, 'Color':'TotalColor', 'Type':'TotalType', 'InTransit' ) > 0,
+   DB( '20-2DDS-AHM', !Year, !Month, 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, '0', !Series, 'Color':'TotalColor', 'Type':'TotalType', 'InTransit' ),
+  CONTINUE);
+
+# Rule 221 - Calc Intr - Feeder E001 - Cube 20-2DDS-AHM
+['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'Intr'] = N:
+  IF(
+  DB( '20-2DDS-AHM', !Year, !Month, 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, '0', !Series, 'Color':'TotalColor', 'Type':'TotalType', 'InTransit' ) <=0 &
   DB( '}ElementAttributes_MainDealer', !MainDealer, 'DistType' ) @<> 'Reguler',
-  DB( '01-StockAHM', !Year, !Month,
-      DB( '00-DataLogging', 'DIDM', SUBST( !MainDealer, 1,3 ), 'LastUpdatedDD' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit'), CONTINUE);
+   DB( '20-2DDS-AHM', !Year, !Month, 
+      DB( '00-DataLogging', 'DIDM', SUBST( !MainDealer, 1,3 ), 'LastUpdatedDD' ), !MainDealer, '0', !Series, 'Color':'TotalColor', 'Type':'TotalType', 'InTransit' ),
+  CONTINUE);
 
-#Rule 222 - Calc Intr - Cube 01-StockAHM
+# Rule 222 - Calc Intr - Feeder E001 - Cube 20-2DDS-AHM
 ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'Intr'] = N:
   IF(
-  DB( '01-StockAHM', !Year, !Month,
-      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit') <= 0,
-  DB( '01-StockAHM', !Year, !Month,
-      DB( '00-DataLogging', 'DIDM', !MainDealer, 'LastUpdatedDD' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit'), CONTINUE);
-
+  DB( '20-2DDS-AHM', !Year, !Month, 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, '0', !Series, 'Color':'TotalColor', 'Type':'TotalType', 'InTransit' ) <=0,
+   DB( '20-2DDS-AHM', !Year, !Month, 
+      DB( '00-DataLogging', 'DIDM', !MainDealer, 'LastUpdatedDD' ), !MainDealer, '0', !Series, 'Color':'TotalColor', 'Type':'TotalType', 'InTransit' ),
+  CONTINUE);
 #EndRegion
 
 #Rule 230 - Calc Indent - Feeder E002 Cube 01-Distribusi&IndentMD
@@ -229,7 +258,7 @@ IF(
 
 #Region Dist Final
 #Rule 250 - Calc DistFinal% - No Feeder
-['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DistFinal%'] = 
+['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DistFinal%'] =
   IF(
   DB( '20-3MonthlyDistributionSeries', !Version, !Year, !Month, !MainDealer, !Series, 'DistOverride%') < 0, 0, CONTINUE);
 
@@ -261,16 +290,19 @@ IF(
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'MarketStock'];
 
 #Rule 290 - Calc DaysMD - Feeder 105
-['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DaysMD'] = N:
+['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DaysMD'] =
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'OLStockMD'] \
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DailySales'];
 
 #Rule 300 - Calc ContrStockD% - Feeder 105
 ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'ContrStockD%'] =
-  1 - ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'ContrStockMD%'];
+  IF( ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'MarketStock'] <> 0, 
+  1 - ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'ContrStockMD%'], 
+  CONTINUE );
+  
 
 #Rule 310 - Calc Days D - Feeder 105
-['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DaysD'] = N:
+['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DaysD'] =
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'OLStockD'] \
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DailySales'];
 
@@ -279,18 +311,18 @@ IF(
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'Sales M-1'];
 
 #Rule 330 - Calc DailySales - Feeder 105
-['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DailySales'] = N:
+['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DailySales'] =
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'Sales'] \ 
-  # 25;
-  DB( '01-Workdays', !Year, !Month, 'WorkingDays');
+  25;
+  # DB( '01-Workdays', !Year, !Month, 'WorkingDays');
 
 #Rule 340 - Calc MarketDays - Feeder 105
-['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'MarketDays'] = N:
+['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'MarketDays'] =
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'MarketStock'] \
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DailySales'];
 
 #Rule 350 - Calc TotalDays - Feeder 105
-['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'TotalDays'] = N:
+['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'TotalDays'] =
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'TotalStock'] \ 
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DailySales'];
 

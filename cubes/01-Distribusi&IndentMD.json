@@ -37,8 +37,12 @@
 	"Rules@Code.link":"01-Distribusi&IndentMD.rules",
 	"Views@Code.links":
 	[
+		"01-Distribusi&IndentMD.views/zTI.json",
 		"01-Distribusi&IndentMD.views/DistMD.json",
-		"01-Distribusi&IndentMD.views/Dummy-DistMD.json",
-		"01-Distribusi&IndentMD.views/IndentMD.json"
+		"01-Distribusi&IndentMD.views/IndentMD.json",
+		"01-Distribusi&IndentMD.views/zAS-DistMD-M1.json",
+		"01-Distribusi&IndentMD.views/zAS-Indent-M1.json",
+		"01-Distribusi&IndentMD.views/zEH-Indent.json",
+		"01-Distribusi&IndentMD.views/zEHDummy-Indent.json"
 	]
 }

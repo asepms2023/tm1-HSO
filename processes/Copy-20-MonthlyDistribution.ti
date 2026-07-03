@@ -1,0 +1,112 @@
+#region Prolog
+
+## Validate Parameters
+nErr = 0;
+if (TRIM( pYear ) @= '' % DIMIX('Year', pYear) = 0); 
+    nErr = 1;
+    ItemReject( 'Year not Valid' ); 
+endif;
+if (TRIM( pMonth ) @= '' % DIMIX('Month', pMonth) = 0); 
+    nErr = 1;
+    ItemReject( 'Month not Valid' ); 
+endif;
+if (TRIM(pMainDealer) @= '' % DIMIX('MainDealer', pMainDealer) = 0); 
+    nErr = 1;
+    ItemReject( 'MainDealer not valid' ); 
+endif;
+
+# VZO Cube 20-3
+sProcessName = 'Copy-20-MoDist-VZO';
+sCubeDestination = 'z20-3MonthlyDistributionSeries';
+ExecuteProcess( sProcessName,
+	'pCubename', sCubeDestination,
+	'pYear', pYear,
+	'pMonth', pMonth,
+	'pMainDealer', pMainDealer );
+
+# VZO Cube 20-4
+sProcessName = 'Copy-20-MoDist-VZO';
+sCubeDestination = 'z20-4MonthlyDistributionType';
+ExecuteProcess( sProcessName,
+	'pCubename', sCubeDestination,
+	'pYear', pYear,
+	'pMonth', pMonth,
+	'pMainDealer', pMainDealer );
+
+# VZO Cube 20-5
+sProcessName = 'Copy-20-MoDist-VZO';
+sCubeDestination = 'z20-5MonthlyDistributionTypeColor';
+ExecuteProcess( sProcessName,
+	'pCubename', sCubeDestination,
+	'pYear', pYear,
+	'pMonth', pMonth,
+	'pMainDealer', pMainDealer );
+
+# VZO Cube 20-6
+sProcessName = 'Copy-20-MoDist-VZO-1';
+sCubeDestination = 'z20-6MonthlyDistributionKabupaten';
+ExecuteProcess( sProcessName,
+	'pCubename', sCubeDestination,
+	'pYear', pYear,
+	'pMonth', pMonth,
+	'pMainDealer', pMainDealer );
+
+# VZO Cube 20-7
+sProcessName = 'Copy-20-MoDist-VZO-1';
+sCubeDestination = 'z20-7MonthlyDistributionDealer';
+ExecuteProcess( sProcessName,
+	'pCubename', sCubeDestination,
+	'pYear', pYear,
+	'pMonth', pMonth,
+	'pMainDealer', pMainDealer );
+#endregion
+#region Epilog
+
+# sProcessName = 'Copy-20-MoDist-StockDealer';
+# sCubeDestination = 'z20-3MonthlyDistributionSeries';
+# ExecuteProcess( sProcessName,
+# 	'pCubeName', sCubeDestination,
+# 	'pYear', pYear,
+# 	'pMonth', pMonth,
+# 	'pMainDealer', pMainDealer );
+
+# sProcessName = 'Copy-20-MoDist-StockMD';
+# sCubeDestination = 'z20-3MonthlyDistributionSeries';
+# ExecuteProcess( sProcessName,
+# 	'pCubeName', sCubeDestination,
+# 	'pYear', pYear,
+# 	'pMonth', pMonth,
+# 	'pMainDealer', pMainDealer );
+
+# sProcessName = 'Copy-20-MoDist-DistAHM';
+# sCubeDestination = 'z20-3MonthlyDistributionSeries';
+# ExecuteProcess( sProcessName,
+# 	'pCubeName', sCubeDestination,
+# 	'pYear', pYear,
+# 	'pMonth', pMonth,
+# 	'pMainDealer', pMainDealer );
+
+# sProcessName = 'Copy-20-MoDist-Intr';
+# sCubeDestination = 'z20-3MonthlyDistributionSeries';
+# ExecuteProcess( sProcessName,
+# 	'pCubeName', sCubeDestination,
+# 	'pYear', pYear,
+# 	'pMonth', pMonth,
+# 	'pMainDealer', pMainDealer );
+
+# sProcessName = 'Copy-20-MoDist-DistMD';
+# sCubeDestination = 'z20-3MonthlyDistributionSeries';
+# ExecuteProcess( sProcessName,
+# 	'pCubeName', sCubeDestination,
+# 	'pYear', pYear,
+# 	'pMonth', pMonth,
+# 	'pMainDealer', pMainDealer );
+
+# sProcessName = 'Copy-20-MoDist-Sales';
+# sCubeDestination = 'z20-3MonthlyDistributionSeries';
+# ExecuteProcess( sProcessName,
+# 	'pCubeName', sCubeDestination,
+# 	'pYear', pYear,
+# 	'pMonth', pMonth,
+# 	'pMainDealer', pMainDealer );
+#endregion

@@ -1,0 +1,59 @@
+{
+	"@type":"Subset",
+	"Name":"MeasureReportPC",
+	"Alias":"MEMBER_NAME",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('TARGET DIST MONTHLY')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('FULFILL INDENT')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('TOTAL DIST + INDENT')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('TARGET SALES MONTHLY')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('SALES M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('% Gr SALES')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('DAILY SALES')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('DAILY SALES M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('% Gr DAILY SALES')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('OL STOCK D+SO')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('D+SO DAYS')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('OL STOCK D+SO M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('D+SO DAYS M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('OL STOCK D')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('D DAYS')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('OL STOCK SO')"
+		},
+		{
+			"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')/Elements('SO DAYS')"
+		}
+	]
+}

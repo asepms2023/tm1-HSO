@@ -1,0 +1,19 @@
+{
+	"@type":"Cube",
+	"Name":"zTestCube",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('zDim')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"zTestCube.views/Default.json",
+		"zTestCube.views/File type must be CSV.json",
+		"zTestCube.views/Format PC AHM.csv.json"
+	]
+}

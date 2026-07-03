@@ -9,6 +9,7 @@
 	{
 		"Aliases" : 
 		{
+			"[Day].[Day]" : "MEMBER_NAME",
 			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
 			"[MeasureDDS-AHM-InTransit].[MeasureDDS-AHM-InTransit]" : "MEMBER_NAME",
 			"[Revision].[Revision]" : "MEMBER_NAME"

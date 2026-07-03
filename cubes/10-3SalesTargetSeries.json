@@ -33,7 +33,10 @@
 	[
 		"10-3SalesTargetSeries.views/zTI.json",
 		"10-3SalesTargetSeries.views/contrfinal%.json",
+		"10-3SalesTargetSeries.views/ContrFinalPerSeries%.json",
 		"10-3SalesTargetSeries.views/SalesTarget.json",
-		"10-3SalesTargetSeries.views/ValidationBySeries.json"
+		"10-3SalesTargetSeries.views/SalesTargetBySeries.json",
+		"10-3SalesTargetSeries.views/ValidationBySeries.json",
+		"10-3SalesTargetSeries.views/ZEHDummy-SalesTargetBySeries.json"
 	]
 }

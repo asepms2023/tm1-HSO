@@ -1,0 +1,21 @@
+{
+	"@type":"MDXView",
+	"Name":"Format PC AHM.csv",
+	"MDX@Code.link":"Format PC AHM.csv.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : {},
+		"ContextSets" : {},
+		"ExpandAboves" : 
+		{
+			"[Year].[Year]" : false,
+			"[zDim].[zDim]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

@@ -1,0 +1,14 @@
+{
+	"@type":"Cube",
+	"Name":"}HierarchyAttributes_MeasureControlPanel",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('}Hierarchies_MeasureControlPanel')"
+		},
+		{
+			"@id":"Dimensions('}HierarchyAttributes_MeasureControlPanel')"
+		}
+	],
+	"Views@Code.links":[]
+}

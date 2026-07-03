@@ -1,30 +1,65 @@
 #region Prolog
 
-sProcessName = 'LoadData-SalesDealer-10-1';
-ExecuteProcess( sProcessName,
-	'pMainDealer', pMainDealer );
+# Declare Variables
+sProcessName = 'LoadData-SalesDealer-10-1.6';
 
-sProcessName = 'LoadData-SalesDealer-10-2';
-ExecuteProcess( sProcessName,
-	'pMainDealer', pMainDealer );
 
-sProcessName = 'LoadData-SalesDealer-10-3';
+# 10-1
+sCubeDestination = '10-1SalesTargetMD';
 ExecuteProcess( sProcessName,
-	'pMainDealer', pMainDealer );
+	'pMainDealer', pMainDealer,
+	'pCubeDestination', sCubeDestination,
+	'pFileName', pFileName,
+	'pPath', pPath );
 
-sProcessName = 'LoadData-SalesDealer-10-4';
-ExecuteProcess( sProcessName,
-	'pMainDealer', pMainDealer );
 
-sProcessName = 'LoadData-SalesDealer-10-5';
+#  10-2
+sCubeDestination = '10-2SalesTargetKabupaten';
 ExecuteProcess( sProcessName,
-	'pMainDealer', pMainDealer );
+	'pMainDealer', pMainDealer,
+	'pCubeDestination', sCubeDestination,
+	'pFileName', pFileName,
+	'pPath', pPath );
 
-sProcessName = 'LoadData-SalesDealer-10-6';
+# 10-3
+sCubeDestination = '10-3SalesTargetSeries';
 ExecuteProcess( sProcessName,
-	'pMainDealer', pMainDealer );
+	'pMainDealer', pMainDealer,
+	'pCubeDestination', sCubeDestination,
+	'pFileName', pFileName,
+	'pPath', pPath );
 
-sProcessName ='LoadData-SalesTargetDealer-10-1';
+
+# 10-4
+sCubeDestination = '10-4SalesTargetType';
 ExecuteProcess( sProcessName,
-	'pMainDealer', pMainDealer );
+	'pMainDealer', pMainDealer,
+	'pCubeDestination', sCubeDestination,
+	'pFileName', pFileName,
+	'pPath', pPath );
+
+# 10-5
+sCubeDestination = '10-5SalesTargetTypeColor';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer,
+	'pCubeDestination', sCubeDestination,
+	'pFileName', pFileName,
+	'pPath', pPath );
+
+# 10-6
+sCubeDestination = '10-6SalesTargetTypeDealer';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer,
+	'pCubeDestination', sCubeDestination,
+	'pFileName', pFileName,
+	'pPath', pPath );
+
+# 10-ReportDailySalesTarget
+sCubeDestination = '10-ReportDailySalesTarget';
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer,
+	'pCubeDestination', sCubeDestination,
+	'pFileName', pFileName,
+	'pPath', pPath );
+
 #endregion

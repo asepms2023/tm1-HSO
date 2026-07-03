@@ -1,0 +1,260 @@
+#region Prolog
+
+## Declare Variables
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# endif;
+
+# sCubeDestination = '10-1SalesTargetMD';
+sCubeDestination = pCubeDestination;
+
+sSyncCode = 'TD01';
+sVersion = 'Actual';
+sYear = CellGetS( '00-ControlPanel', 'CurrentYear', 'String' );
+sMonth = CellGetS( '00-ControlPanel', 'CurrentMonth', 'String' );
+sDay = CellGetS( '00-ControlPanel', 'CurrentDay', 'String' );
+# sDay = 'Noday';
+sMeasure = 'SalesTarget';
+sQtyBill = 'BillingQty';
+sQtyCancel = 'CancelledQty';
+
+# Logging Variables
+nErr = 0;
+nRow = 1;
+
+# Reset Data Logging
+sProcessResetDataLogging= 'Admin-ResetDataLogging';
+ExecuteProcess( sProcessResetDataLogging,
+	'pSyncCode', sSyncCode,
+	'pMainDealer', pMainDealer );
+
+# Set Cube Logging Off
+CubeSetLogChanges( sCubeDestination, 0 );
+
+sDestinationViewName = 'zD_' | sProcessName | '_' | sUser;
+sDestinationSubsetName = 'zD_' | sProcessName | '_' | sUser;
+
+## Delete Previous Data
+## Set up View Name and Subset for Zero Out
+sCubeName = sCubeDestination;
+If( ViewExists( sCubeName, sDestinationViewName) <> 0);
+     ViewDestroy( sCubeName, sDestinationViewName);
+endif;
+ViewCreate( sCubeName, sDestinationViewName, 1);
+
+nDimensionIndex = 1;
+While( TabDim( sCubeName, nDimensionIndex) @<>'');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If(SubsetExists( sDimensionName, sDestinationSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sDestinationSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sDestinationSubsetName, 1);
+     endif;
+
+     If( sDimensionName @= '' );
+	 ##No Action
+     ElseIf( sDimensionName @= 'Version' );
+         sElementName = sVersion;
+         SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Year' );
+          sElementName = sYear;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Month' );
+          sElementName = sMonth;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Day' );
+          sElementName = sDay;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+    ElseIf( sDimensionName @= 'MainDealer' );
+          If(DIMIX('MainDealer', pMainDealer | ' Total') <> 0);
+               sMDX = '{ DRILLDOWNMEMBER({[MainDealer].[MainDealer].[' | pMainDealer | ' Total]} , {[MainDealer].[MainDealer].[' | pMainDealer | ' Total]} , RECURSIVE) }';
+               SubsetMDXSet('MainDealer', sDestinationSubsetName, sMDX);
+          Else;
+               SubsetElementInsert('MainDealer', sDestinationSubsetName, pMainDealer, 1);
+          endif;
+    ElseIf( sDimensionName @= 'MeasureSalesTarget' );
+          sElementName = sMeasure;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+          sElementName = sQtyBill;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+          sElementName = sQtyCancel;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     Else;
+         sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
+         SubsetMDXSet( sDimensionName, sDestinationSubsetName, sMDX );
+     endif;
+     ViewSubsetAssign( sCubeName, sDestinationViewName, sDimensionName, sDestinationSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+
+# DataSource
+DatasourceNameForServer = pPath | '\' | pFileName;
+#endregion
+#region Metadata
+
+# if (SubsetElementExists( 'MainDealer', sDestinationSubsetName, vMainDealerCode ) = 0);
+#     sElementName = vMainDealerCode;
+#     SubsetElementInsert( 'MainDealer', sDestinationSubsetName, sElementName, 1);
+# endif;
+
+#endregion
+#region Data
+
+if (nRow = 1); 
+    ## View zero Out ##
+    ViewZeroOut( sCubeName, sDestinationViewName);
+
+    # Retrieves Logging Data
+    sCutOffDate = vCutoffDate;
+    sCutOffTime = vCutoffTime;
+    sRequestData = '';
+
+    nRow = nRow + 1;
+endif;
+
+
+sSeries = CellGetS( '}ElementAttributes_Type', vKode_Tipe_Unit, 'Series' );
+sAreaQQ = CellGetS( '}ElementAttributes_Dealer', vDealerCode, 'AreaQQ' );
+sDistType = CellGetS( '}ElementAttributes_Dealer', vDealerCode, 'FlagQQ' );
+sMDCode = CellGetS( '}ElementAttributes_Dealer', vDealerCode, 'MainDealerCode' );
+sKab = CellGetS( '}ElementAttributes_Dealer', vDealerCode, 'PolregCode' );
+sSeries = CellGetS( '}ElementAttributes_Type', vKode_Tipe_Unit, 'Series' );
+
+
+if (sAreaQQ @<> '' % sDistType @<> 'Reguler'); 
+    if(DIMIX( 'MainDealer', sMDCode | '-QQ-' | sAreaQQ) <> 0 );
+         sMD = sMDCode | '-QQ-' | sAreaQQ;
+    elseif(DIMIX( 'MainDealer', sMDCode | '-SemiQQ-' | sAreaQQ) <> 0 );
+         sMD = sMDCode | '-SemiQQ-' | sAreaQQ;
+    else;
+        ItemReject( 'Main Dealer tidak dikenali' );
+    endif;
+    
+else;
+    sMD = vMainDealerCode;
+endif;
+
+# 10-1
+If( pCubeDestination @= '10-1SalesTargetMD' );
+    if(CellIsUpdateable( sCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sQtyBill ) <> 0);
+        CellIncrementN( vQtyBilling, sCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sQtyBill );
+    endif;
+
+    if(CellIsUpdateable( sCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sQtyCancel ) <> 0);
+        CellIncrementN( vQtyCancelled, sCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sQtyCancel );
+    endif;
+
+    nSalesTarget = vQtyBilling - vQtyCancelled;
+    if(CellIsUpdateable(  sCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sMeasure ) <> 0);
+        CellIncrementN( nSalesTarget, sCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sMeasure );
+    endif;
+
+# 10-2
+ElseIf( pCubeDestination @= '10-2SalesTargetKabupaten' );
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sQtyBill ) <> 0);
+        CellIncrementN( vQtyBilling, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sQtyBill);
+    endif;
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sQtyCancel ) <> 0);
+        CellIncrementN( vQtyCancelled, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sQtyCancel );
+    endif;
+    nSalesTarget = vQtyBilling - vQtyCancelled;
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sMeasure ) <> 0);
+        CellIncrementN( nSalesTarget, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sMeasure);
+    endif;
+
+# 10-3
+ElseIf( pCubeDestination @= '10-3SalesTargetSeries' );
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, sQtyBill ) <> 0);
+        CellIncrementN( vQtyBilling, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, sQtyBill );
+    endif;
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, sQtyCancel ) <> 0);
+        CellIncrementN( vQtyCancelled, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, sQtyCancel );
+    endif;
+    nSalesTarget = vQtyBilling - vQtyCancelled;
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, sMeasure ) <> 0);
+        CellIncrementN( nSalesTarget, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, sMeasure );
+    endif;
+
+# 10-4
+ElseIf( pCubeDestination @= '10-4SalesTargetType' );
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, sQtyBill ) <> 0);
+        CellIncrementN( vQtyBilling, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, sQtyBill );
+    endif;
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, sQtyCancel ) <> 0);
+        CellIncrementN( vQtyCancelled, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, sQtyCancel );
+    endif;
+    nSalesTarget = vQtyBilling - vQtyCancelled;
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, sMeasure ) <> 0);
+        CellIncrementN( nSalesTarget, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, sMeasure );
+    endif;
+
+# 10-5
+ElseIf( pCubeDestination @= '10-5SalesTargetTypeColor' );
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, sQtyBill ) <> 0);
+        CellIncrementN( vQtyBilling, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, sQtyBill );
+    endif;
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, sQtyCancel ) <> 0);
+        CellIncrementN( vQtyCancelled, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, sQtyCancel );
+    endif;
+    nSalesTarget = vQtyBilling - vQtyCancelled;
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, sMeasure ) <> 0);
+        CellIncrementN( nSalesTarget, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, sMeasure );
+    endif;
+
+# 10-6
+ElseIf( pCubeDestination @= '10-6SalesTargetTypeDealer' );
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sQtyBill ) <> 0);
+        CellIncrementN( vQtyBilling, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sQtyBill );
+    endif;
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sQtyCancel ) <> 0);
+        CellIncrementN( vQtyCancelled, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sQtyCancel );
+    endif;
+    nSalesTarget = vQtyBilling - vQtyCancelled;
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sMeasure ) <> 0);
+        CellIncrementN( nSalesTarget, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sMeasure );
+    endif;
+
+# 10-ReportDailySalesTarget
+ElseIf( pCubeDestination @= '10-ReportDailySalesTarget' );
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sQtyBill ) <> 0);
+        CellIncrementN( vQtyBilling, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sQtyBill );
+    endif;
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sQtyCancel ) <> 0);
+        CellIncrementN( vQtyCancelled, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sQtyCancel );
+    endif;
+    nSalesTarget = vQtyBilling - vQtyCancelled;
+    if(CellIsUpdateable( pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sMeasure ) <> 0);
+        CellIncrementN( nSalesTarget, pCubeDestination, sVersion, sYear, sMonth, sDay, sMD, sKab, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, vDealerCode, sMeasure );
+    endif;
+    
+endif;
+
+#endregion
+#region Epilog
+
+# Set Cube Logging On
+CubeSetLogChanges( sCubeDestination, 1 );
+
+# Record Data Logging
+sProcessRecordDataLogging= 'Admin-RecordDataLogging';
+if (nErr = 0); 
+    nStatus = 1;
+    sMessage = 'Data Processed Successfully.';
+else;
+    nStatus = 0;
+    sMessage = 'Error while Processing Data. Check Logs for details.';
+    ItemReject( sMessage );
+endif;
+ExecuteProcess( sProcessRecordDataLogging,
+	'pSyncCode', sSyncCode,
+	'pMainDealer', pMainDealer,
+	'pMessage', sMessage,
+	'pStatus', nStatus,
+	'pCutOffDate', sCutOffDate,
+	'pCutOffTime', sCutOffTime,
+	'pRequestDate', '' ,
+    'pUser', sUser);
+#endregion

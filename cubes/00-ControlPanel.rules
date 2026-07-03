@@ -1,5 +1,12 @@
+# Rule 010 - First Time Period
+['ControlPanelItem':'ControlPanelItem':'FirstTimePeriod','MeasureControlPanel':'MeasureControlPanel':'String'] = S: DB( '00-ControlPanel', 'FirstTimeMonth', !MeasureControlPanel ) | ' ' | DB( '00-ControlPanel', 'FirstTimeYear', !MeasureControlPanel );
+['ControlPanelItem':'ControlPanelItem':'FirstTimePeriod','MeasureControlPanel':'MeasureControlPanel':'Numeric'] = N: NUMBR(DB( '00-ControlPanel', 'FirstTimeYear', 'String' ) | ' ' | DB('}ElementAttributes_Month',DB( '00-ControlPanel', 'FirstTimeMonth', 'String' ),'MonthMM'));
+
+
+
 # Rule 100 - Display Current Date 
 ['ControlPanelItem':'ControlPanelItem':'CurrentDate','MeasureControlPanel':'MeasureControlPanel':'String'] = S: Today( 1 );
+['ControlPanelItem':'ControlPanelItem':'CurrentDate','MeasureControlPanel':'MeasureControlPanel':'Numeric'] = N: DayNo( DB( '00-ControlPanel', !ControlPanelItem, 'String' ) );
 
 # Rule 110 - Display Current Year 
 ['ControlPanelItem':'ControlPanelItem':'CurrentYear','MeasureControlPanel':'MeasureControlPanel':'String'] = S: 

@@ -1,0 +1,46 @@
+{
+	"@type":"MDXView",
+	"Name":"Default",
+	"MDX@Code.link":"Default.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[MeasureMonthlyDistribution].[MeasureMonthlyDistribution]" : "DisplayName"
+		},
+		"ContextSets" : 
+		{
+			"[MainDealer].[MainDealer]" : 
+			{
+				"Expression" : "{[MainDealer].[MainDealer].MEMBERS}"
+			},
+			"[Month].[Month]" : 
+			{
+				"Expression" : "{[Month].[Month].MEMBERS}"
+			},
+			"[Version].[Version]" : 
+			{
+				"Expression" : "{[Version].[Version].MEMBERS}"
+			},
+			"[Year].[Year]" : 
+			{
+				"Expression" : "{[Year].[Year].MEMBERS}"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureMonthlyDistribution].[MeasureMonthlyDistribution]" : false,
+			"[Month].[Month]" : false,
+			"[Series].[Series]" : false,
+			"[Version].[Version]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

@@ -1,0 +1,36 @@
+{
+	"@type":"Process",
+	"Name":"DimensionElementCreate-LineNumber",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"DimensionElementCreate-LineNumber.ti",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"TM1DimensionSubset",
+		"dataSourceNameForClient":"LineNumber:LineNumber",
+		"dataSourceNameForServer":"LineNumber:LineNumber",
+		"subset":"LineNumber-L0"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pLineNumber",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":
+	[
+		{
+			"Name":"vLineNumber",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

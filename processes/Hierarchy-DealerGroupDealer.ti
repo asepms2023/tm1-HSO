@@ -20,6 +20,10 @@ HierarchyElementInsert( sDimDealer, sHierarchyName, '', sMainTotal, 'C' );
 sGroupDealerName = CellGetS( '}ElementAttributes_Dealer', vDealer, 'GroupDealerName' );
 #sGroupDealerCode = CellGetS( '}ElementAttributes_Dealer', vDealer, 'GroupDealerCode' );
 
+if (TRIM(sGroupDealerName) @= ''); 
+    sGroupDealerName = 'Group Dealer Blank'; 
+endif;
+
 if(ElementIsAncestor( sDimDealer, sHierarchyName, sMainTotal, sGroupDealerName ) = 0);
     HierarchyElementComponentAdd( sDimDealer, sHierarchyName, sMainTotal, sGroupDealerName, 1 );
 endif;

@@ -80,6 +80,10 @@ While( TabDim( sCubeName, nDimensionIndex) @<>'');
      nDimensionIndex = nDimensionIndex + 1;
 End;
 
+# DataSource
+DatasourceNameForServer = pPath | '\' | pFileName;
+
+## View zero Out ##
 ViewZeroOut( sCubeName, sDestinationViewName);
 #endregion
 #region Metadata
@@ -101,6 +105,10 @@ endif;
 
 sDistType = CellGetS( '}ElementAttributes_MainDealer', vMainDealerCode, 'DistType' );
 sSeries = CellGetS( '}ElementAttributes_Type', vKode_Tipe_Unit, 'Series' );
+sType = CellGetS( '}ElementAttributes_Type', vKode_Tipe_Unit, 'UnitVariantStandar' );
+if( sType @= '' );
+    sType = vKode_Tipe_Unit;
+endif;
 
 if (vArea_QQ @<> '' ); 
     if(DIMIX( 'MainDealer', vMainDealerCode | '-QQ-' | vArea_QQ) <> 0 );
@@ -115,12 +123,12 @@ else;
     sMD = vMainDealerCode;
 endif;
 
-if (CellIsUpdateable( sCubeDestination, sYear, sMonth, sDay, sMD, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, 'QtyInTransit' ) <> 0); 
-    CellIncrementN( vQtyIntransit, sCubeDestination, sYear, sMonth, sDay, sMD, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, 'QtyInTransit'  ); 
+if (CellIsUpdateable( sCubeDestination, sYear, sMonth, sDay, sMD, sSeries, sType, vKode_Warna_Unit, 'QtyInTransit' ) <> 0); 
+    CellIncrementN( vQtyIntransit, sCubeDestination, sYear, sMonth, sDay, sMD, sSeries, sType, vKode_Warna_Unit, 'QtyInTransit'  ); 
 endif;
 
-if (CellIsUpdateable( sCubeDestination, sYear, sMonth, sDay, sMD, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, 'QtyDistributed' ) <> 0); 
-    CellIncrementN( vQtyDistributed, sCubeDestination, sYear, sMonth, sDay, sMD, sSeries, vKode_Tipe_Unit, vKode_Warna_Unit, 'QtyDistributed'  ); 
+if (CellIsUpdateable( sCubeDestination, sYear, sMonth, sDay, sMD, sSeries, sType, vKode_Warna_Unit, 'QtyDistributed' ) <> 0); 
+    CellIncrementN( vQtyDistributed, sCubeDestination, sYear, sMonth, sDay, sMD, sSeries, sType, vKode_Warna_Unit, 'QtyDistributed'  ); 
 endif;
 #endregion
 #region Epilog

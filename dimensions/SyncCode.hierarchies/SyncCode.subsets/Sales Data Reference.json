@@ -1,0 +1,14 @@
+{
+	"@type":"Subset",
+	"Name":"Sales Data Reference",
+	"Alias":"Code Description",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('SyncCode')/Hierarchies('SyncCode')/Elements('TD01')"
+		},
+		{
+			"@id":"Dimensions('SyncCode')/Hierarchies('SyncCode')/Elements('STDD')"
+		}
+	]
+}

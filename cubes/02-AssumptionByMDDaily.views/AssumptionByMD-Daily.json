@@ -1,0 +1,46 @@
+{
+	"@type":"MDXView",
+	"Name":"AssumptionByMD-Daily",
+	"MDX@Code.link":"AssumptionByMD-Daily.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[Day].[Day]" : "MEMBER_NAME",
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureAssumptionByMD].[MeasureAssumptionByMD]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[MeasureAssumptionByMD].[MeasureAssumptionByMD]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Fulfillment%"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Day].[Day]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureAssumptionByMD].[MeasureAssumptionByMD]" : false,
+			"[Month].[Month]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

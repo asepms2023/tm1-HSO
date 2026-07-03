@@ -1,0 +1,32 @@
+{
+	"@type":"Process",
+	"Name":"LoadData-MoveFileUploaded",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"LoadData-MoveFileUploaded.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pPathFrom",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pPathTo",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pFileName",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

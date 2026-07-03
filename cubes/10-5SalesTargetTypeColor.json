@@ -39,8 +39,10 @@
 	[
 		"10-5SalesTargetTypeColor.views/zTI.json",
 		"10-5SalesTargetTypeColor.views/contrfinal%.json",
+		"10-5SalesTargetTypeColor.views/ContrFinalPerColor%.json",
 		"10-5SalesTargetTypeColor.views/SalesTarget.json",
 		"10-5SalesTargetTypeColor.views/SalesTarget-ColorName.json",
+		"10-5SalesTargetTypeColor.views/SalesTargetByColor.json",
 		"10-5SalesTargetTypeColor.views/ValidationByColor.json"
 	]
 }

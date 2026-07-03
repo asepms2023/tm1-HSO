@@ -1,0 +1,1 @@
+SELECT {EXCEPT({[zDim].[zDim].MEMBERS}, {[zDim].[zDim].[Year]}, ALL)} ON 0, {DRILLDOWNMEMBER({[Year].[Year].[2026]}, {[Year].[Year].[2026]})} ON 1 FROM [zTestCube]

@@ -40,6 +40,8 @@ AttrPutS( sYY,  sDim, pYear, 'YearYY' );
 nDayNoStart = DAYNO(pYear | '-01-01' );
 nDayNoEnd = DAYNO(sYearPlus1 | '-01-01' );
 
+nPriorDayNo = nDayNoStart - 1;
+nNextDayNo = nDayNoStart + 1;
 nDayNo = nDayNoStart;
 sUpdYYYY = '';
 sUpdMM = '';
@@ -53,6 +55,29 @@ while (nDayNo < nDayNoEnd);
 
     # Update Value DayNo of the Day
     CellPutN( nDayNo, '00-CalendarControl', sYYYY, sMM, sDD, 'DayNo' );
+
+    # Update H-1 and H+1 for the day
+    sPriorDayDate = Date( nPriorDayNo, 1 );
+    sPriorDayYYYY = SUBST( sPriorDayDate, 1, 4 );
+    sPriorDayMM = SUBST( sPriorDayDate, 6, 2 );
+    sPriorDayMMM = DimensionElementPrincipalName( 'Month', sPriorDayMM );
+    sPriorDayDD = SUBST( sPriorDayDate, 9, 2 );
+
+    CellPutS( sPriorDayYYYY, '00-CalendarControl', sYYYY, sMM, sDD, 'H-1 YYYY' );
+    CellPutS( sPriorDayMM, '00-CalendarControl', sYYYY, sMM, sDD, 'H-1 MM' );
+    CellPutS( sPriorDayMMM, '00-CalendarControl', sYYYY, sMM, sDD, 'H-1 MMM' );
+    CellPutS( sPriorDayDD, '00-CalendarControl', sYYYY, sMM, sDD, 'H-1 DD' );
+
+    sNextDayDate = Date( nNextDayNo, 1 );
+    sNextDayYYYY = SUBST( sNextDayDate, 1, 4 );
+    sNextDayMM = SUBST( sNextDayDate, 6, 2 );
+    sNextDayMMM = DimensionElementPrincipalName( 'Month', sNextDayMM );
+    sNextDayDD = SUBST( sNextDayDate, 9, 2 );
+    
+    CellPutS( sNextDayYYYY, '00-CalendarControl', sYYYY, sMM, sDD, 'H+1 YYYY' );
+    CellPutS( sNextDayMM, '00-CalendarControl', sYYYY, sMM, sDD, 'H+1 MM' );
+    CellPutS( sNextDayMMM, '00-CalendarControl', sYYYY, sMM, sDD, 'H+1 MMM' );
+    CellPutS( sNextDayDD, '00-CalendarControl', sYYYY, sMM, sDD, 'H+1 DD' );
 
     # Update Day of the Day
     nDay = MOD(nDayNo, 7);
@@ -80,7 +105,9 @@ while (nDayNo < nDayNoEnd);
     sUpdYYYY = sYYYY;
     sUpdMM = sMM;
     sUpdDD = sDD;
-    
+
+    nPriorDayNo = nDayNo;
     nDayNo = nDayNo + 1; 
+    nNextDayNo = nDayNo + 1;
 end;
 #endregion

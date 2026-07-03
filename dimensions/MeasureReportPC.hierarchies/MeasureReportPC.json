@@ -1,0 +1,92 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureReportPC",
+	"Elements":
+	[
+		{
+			"Name":"TARGET DIST MONTHLY",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FULFILL INDENT",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TOTAL DIST + INDENT",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"TARGET SALES MONTHLY",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SALES M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"% Gr SALES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DAILY SALES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DAILY SALES M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"% Gr DAILY SALES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"OL STOCK D+SO",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"D+SO DAYS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"OL STOCK D+SO M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"D+SO DAYS M-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"OL STOCK D",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"D DAYS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"OL STOCK SO",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SO DAYS",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"TOTAL DIST + INDENT",
+			"ComponentName":"TARGET DIST MONTHLY",
+			"Weight":1
+		},
+		{
+			"ParentName":"TOTAL DIST + INDENT",
+			"ComponentName":"FULFILL INDENT",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureReportPC.subsets/MeasureReportPC.json"
+	]
+}

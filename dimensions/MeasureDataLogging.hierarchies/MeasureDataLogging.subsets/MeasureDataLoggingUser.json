@@ -1,0 +1,29 @@
+{
+	"@type":"Subset",
+	"Name":"MeasureDataLoggingUser",
+	"Alias":"MEMBER_NAME",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureDataLogging')/Hierarchies('MeasureDataLogging')/Elements('Status')"
+		},
+		{
+			"@id":"Dimensions('MeasureDataLogging')/Hierarchies('MeasureDataLogging')/Elements('Message')"
+		},
+		{
+			"@id":"Dimensions('MeasureDataLogging')/Hierarchies('MeasureDataLogging')/Elements('CutOffDate')"
+		},
+		{
+			"@id":"Dimensions('MeasureDataLogging')/Hierarchies('MeasureDataLogging')/Elements('CutOffTime')"
+		},
+		{
+			"@id":"Dimensions('MeasureDataLogging')/Hierarchies('MeasureDataLogging')/Elements('RequestDate')"
+		},
+		{
+			"@id":"Dimensions('MeasureDataLogging')/Hierarchies('MeasureDataLogging')/Elements('LastUpdated')"
+		},
+		{
+			"@id":"Dimensions('MeasureDataLogging')/Hierarchies('MeasureDataLogging')/Elements('ProcessedBy')"
+		}
+	]
+}

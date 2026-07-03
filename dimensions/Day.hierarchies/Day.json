@@ -299,6 +299,7 @@
 		"Day.subsets/AllDays.json",
 		"Day.subsets/Day.json",
 		"Day.subsets/Day-L0.json",
+		"Day.subsets/Days.json",
 		"Day.subsets/NoDay.json",
 		"Day.subsets/TotalDayOnly.json"
 	]

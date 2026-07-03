@@ -1,0 +1,17 @@
+SKIPCHECK;
+
+['MeasureReportPC':'MeasureReportPC':'% Gr SALES'] =
+  DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'TARGET SALES MONTHLY' ) \
+  DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'SALES M-1' ) - 1 ;
+
+['MeasureReportPC':'MeasureReportPC':'% Gr DAILY SALES'] =
+  (DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DAILY SALES' ) -
+  DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DAILY SALES M-1' )) \
+    DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DAILY SALES M-1' );
+
+FEEDERS;
+
+  
+['MeasureReportPC':'MeasureReportPC':'TARGET SALES MONTHLY'] => ['MeasureReportPC':'MeasureReportPC':'% Gr SALES'];
+
+['MeasureReportPC':'MeasureReportPC':'DAILY SALES M-1'] => ['MeasureReportPC':'MeasureReportPC':'% Gr DAILY SALES'];

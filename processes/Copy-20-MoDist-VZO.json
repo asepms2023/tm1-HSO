@@ -1,0 +1,38 @@
+{
+	"@type":"Process",
+	"Name":"Copy-20-MoDist-VZO",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Copy-20-MoDist-VZO.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pCubename",
+			"Prompt":"Enter Cube Name",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pYear",
+			"Prompt":"Enter Year",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pMonth",
+			"Prompt":"Enter Month",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pMainDealer",
+			"Prompt":"Enter MainDealer",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

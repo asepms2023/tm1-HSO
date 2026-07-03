@@ -1,0 +1,19 @@
+#region Prolog
+
+sDim = 'LineNumber';
+sParent = 'TotalLineNumber';
+
+nTotalElements = DIMSIZ(sDim);
+nCounter = nTotalElements;
+
+WHILE( nCounter > 0 );
+    
+    sElementName = DIMNM(sDim, nCounter);
+    
+    IF( sElementName @<> '1' & sElementName @<> '2' & sElementName @<> sParent );
+        DimensionElementDelete(sDim, sElementName);
+    ENDIF;
+    nCounter = nCounter - 1;
+END;
+
+#endregion

@@ -1,0 +1,92 @@
+#region Prolog
+
+## Declare Variables
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# if(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# endif;
+
+sCubeSource = '20-7MonthlyDistributionDealer';
+sProcessDetail = 'zzCopy-20-PurchaseContractDealer';
+
+sVersion = 'Target';
+
+sSourceViewName = 'zS_' | sProcessName | '_' | sUser;
+sSourceSubsetName = 'zS_' | sProcessName | '_' | sUser;
+
+
+## Create View As Data Source
+## Set up View Name and Subset as Data Source
+sCubeName = sCubeSource;
+if( ViewExists( sCubeName, sSourceViewName) <> 0);
+     ViewDestroy( sCubeName, sSourceViewName);
+endif;
+ViewCreate( sCubeName, sSourceViewName, 1);
+
+nDimensionIndex =1;
+While( TabDim( sCubeName, nDimensionIndex) @<> '');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     if( SubsetExists( sDimensionName, sSourceSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sSourceSubsetName);
+     else;
+          SubsetCreate( sDimensionName, sSourceSubsetName, 1);
+     endif;
+
+     if( sDimensionName @= '' );
+	 ##no action
+     elseif( sDimensionName @= 'Version' );
+          sElementName = sVersion;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     elseif( sDimensionName @= 'Year' );
+          sElementName = pYear;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     elseif( sDimensionName @= 'Month' );
+          sElementName = pMonth;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     elseif( sDimensionName @= 'MainDealer' );
+         sElementName = pMainDealer;
+         SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     elseif( sDimensionName @= 'Series' );
+         sElementName = 'TotalSeries';
+         SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     elseif( sDimensionName @= 'Color' );
+         sElementName = 'TotalColor';
+         SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     elseif( sDimensionName @= 'Type' );
+         sElementName = 'TotalType';
+         SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     elseif( sDimensionName @= 'MeasureMonthlyDistribution2' );
+          sElementName = 'Dist+Indent';
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     else;
+         sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
+         SubsetMDXSet( sDimensionName, sSourceSubsetName, sMDX );
+     endif;
+     ViewSubsetAssign( sCubeName, sSourceViewName, sDimensionName, sSourceSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+end;
+
+ViewExtractSkipCalcsSet (sCubeName, sSourceViewName, 0);
+ViewExtractSkipZeroesSet (sCubeName, sSourceViewName, 1);
+ViewExtractSkipRuleValuesSet (sCubeName, sSourceViewName, 0);
+
+DataSourceType = 'View';
+DataSourceNameForServer = sCubeName;
+DataSourceCubeview = sSourceViewName;
+
+#endregion
+#region Metadata
+
+#endregion
+#region Data
+
+ExecuteProcess( sProcessDetail,
+	'pYear', pYear,
+	'pMonth', pMonth,
+	'pMainDealer', pMainDealer,
+	'pKabupaten', vKabupaten,
+	'pDealer', vDealer );
+
+#endregion

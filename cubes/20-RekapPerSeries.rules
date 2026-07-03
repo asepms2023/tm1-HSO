@@ -1,70 +1,287 @@
 SKIPCHECK;
 
-# Rule 100 - Sync % Dist MD - No Feeder
+#Region Rule Default
+
+#Rule 010 - Allow Calculation only for mapped Catalouge
+[] = N:IF( 
+  DB( '01-MappingCatalogue', !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Mapping' ) = 0, 0, CONTINUE);
+
+#EndRegion
+
+#Region StockMD M-1
+#Rule 100 - Calc StockMD M-1 - Feeder E001 Cube 01-StockMD
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'StockMD M-1'] = N:
+IF( 
+ DB( '01-StockMD', 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyOnHandMD') > 0,
+  DB( '01-StockMD', 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyOnHandMD'),
+  CONTINUE);
+
+#Rule 101 - Calc StockMD M-1 - Feeder E001 Cube 01-StockMD
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'StockMD M-1'] = N:
+IF(
+ DB( '01-StockMD', 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyOnHandMD') <= 0 &
+  DB( '}ElementAttributes_MainDealer', !MainDealer, 'DistType' ) @<> 'Reguler',
+  DB( '01-StockMD', 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-DataLogging', 'SKMD', SUBST( !MainDealer, 1,3 ), 'LastUpdatedDD' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyOnHandMD'),
+  CONTINUE);
+
+#Rule 102 - Calc StockMD M-1 - Feeder E001 Cube 01-StockMD
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'StockMD M-1'] = N:
+IF(
+ DB( '01-StockMD', 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyOnHandMD') <= 0,
+  DB( '01-StockMD', 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-DataLogging', 'SKMD', !MainDealer, 'LastUpdatedDD' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyOnHandMD'),
+  CONTINUE);
+#EndRegion
+
+#Region StockD M-1
+#Rule 110 - Calc StockD M-1 - Feeder E001 Cube 01-StockDealer
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'StockD M-1'] = N: 
+  IF(
+  DB( '01-StockDealer',
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'QtyOnHand' ) > 0,
+  DB( '01-StockDealer',
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'QtyOnHand' ),
+  CONTINUE);
+
+#Rule 111 - Calc StockD M-1 - Feeder E001 Cube 01-StockDealer
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'StockD M-1'] = N: 
+  IF(
+  DB( '01-StockDealer',
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'QtyOnHand' ) <= 0 &
+  DB( '}ElementAttributes_MainDealer', !MainDealer, 'DistType' ) @<> 'Reguler',
+  DB( '01-StockDealer',
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-DataLogging', 'SD01', SUBST( !MainDealer, 1,3 ), 'LastUpdatedDD' ), !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'QtyOnHand' ),
+  CONTINUE);
+
+#Rule 112 - Calc StockD M-1 - Feeder E001 Cube 01-StockDealer
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'StockD M-1'] = N: 
+  IF(
+  DB( '01-StockDealer',
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'QtyOnHand' ) <= 0,
+  DB( '01-StockDealer',
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+     DB( '00-DataLogging', 'SD01', !MainDealer, 'LastUpdatedDD' ), !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'QtyOnHand' ),
+  CONTINUE);
+
+#EndRegion
+
+#Region Intr M-1
+#Rule 120 - Calc Intr M-1 - Feeder E002 Cube 01-StockAHM
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'Intr M-1'] = N:
+  IF(
+  DB( '01-StockAHM', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit') > 0,
+    DB( '01-StockAHM', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit'), CONTINUE);
+
+#Rule 121 - Calc Intr M-1 - Feeder E002 Cube 01-StockAHM
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'Intr M-1'] = N:
+  IF(
+  DB( '01-StockAHM', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit') <= 0 &
+  DB( '}ElementAttributes_MainDealer', !MainDealer, 'DistType' ) @<> 'Reguler',
+    DB( '01-StockAHM', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+      DB( '00-DataLogging', 'DIDM', SUBST( !MainDealer, 1,3 ), 'LastUpdatedDD' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit'), CONTINUE);
+
+#Rule 122 - Calc Intr M-1 - Feeder E002 Cube 01-StockAHM
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'Intr M-1'] = N:
+  IF(
+  DB( '01-StockAHM', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit') <= 0,
+    DB( '01-StockAHM', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 
+      DB( '00-DataLogging', 'DIDM', !MainDealer, 'LastUpdatedDD' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit'), CONTINUE);
+#EndRegion
+
+#Rule 130 - Calc PC-AHM - Feeder E001 Cube 01-StockAHM
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'PC-AHM'] = N:
+  DB( '01-StockAHM', !Year, !Month, 'Day':'TotalDay', !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyDistributed' );
+
+#Region OLIntr
+#Rule 140 - Calc OLIntr - Feeder E003 Cube 01-StockAHM
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLIntr'] = N:
+  IF(
+  DB( '01-StockAHM', !Year, !Month,
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit') > 0,
+  DB( '01-StockAHM', !Year, !Month,
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit'), CONTINUE);
+
+#Rule 141 - Calc OLIntr - Feeder E003 Cube 01-StockAHM
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLIntr'] = N:
+  IF(
+  DB( '01-StockAHM', !Year, !Month,
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit') <= 0 &
+  DB( '}ElementAttributes_MainDealer', !MainDealer, 'DistType' ) @<> 'Reguler',
+  DB( '01-StockAHM', !Year, !Month,
+      DB( '00-DataLogging', 'DIDM', SUBST( !MainDealer, 1,3 ), 'LastUpdatedDD' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit'), CONTINUE);
+
+#Rule 142 - Calc OLIntr - Feeder E003 Cube 01-StockAHM
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLIntr'] = N:
+  IF(
+  DB( '01-StockAHM', !Year, !Month,
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'EndDate' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit') <= 0,
+  DB( '01-StockAHM', !Year, !Month,
+      DB( '00-DataLogging', 'DIDM', !MainDealer, 'LastUpdatedDD' ), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyInTransit'), CONTINUE);
+
+#EndRegion
+
+#Rule 150 - Calc TargetSales - Feeder E001 Cube 10-ReportDailySalesTarget
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetSales'] = N:
+  DB( '10-ReportDailySalesTarget', 'Target',
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 'Day':'TotalDay', !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'SalesTarget' );
+
+#Rule 160 - Calc ReadyToDist - Feeder 100
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'ReadyToDist'] = N: 
+  IF( DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'MeasureRekapPerSeries':'ReadyToDist (Calc)' ) < 0, 
+  0, 
+  DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'MeasureRekapPerSeries':'ReadyToDist (Calc)' ) );
+
+# Rule 170 - Sync % Dist MD - No Feeder
 ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistMD%'] = N:
-  DB( '02-AssumptionByMD', !Year, !Month, !MainDealer, 'Fulfillment%' );
+  IF( DB( '02-AssumptionByMD', !Year, !Month, !MainDealer, 'Fulfillment%' ) < 0, 
+  0, 
+  DB( '02-AssumptionByMD', !Year, !Month, !MainDealer, 'Fulfillment%' ) );
 
-# Rule 110 - Calc % Dist MD (Final) - No Feeder
-['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistFinalMD%'] = N:
-  IF( ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistOverrideMD%'] > 0, 
-  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistOverrideMD%'], 
-  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistMD%'] );
+#Region Dist Final %
+#Rule 180 - Calc DistFinal% - No Feeder
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistFinalMD%'] = 
+  IF(
+  DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'DistOverrideMD%' ) < 0, 
+  0, 
+  CONTINUE);
 
-# Rule 120 - Calc OL DIST MD - Feeder 100
+#Rule 181 - Calc DistFinal% - Feeder 100 - 110
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistFinalMD%'] = 
+  IF( DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'DistOverrideMD%') > 0, 
+  DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'DistOverrideMD%'),
+  DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'DistMD%'));
+
+# Rule 182 - Dist Override% - No Feeder
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistOverrideMD%'] = C: 0;
+
+#EndRegion
+
+# Rule 190 - Calc OL DIST MD - Feeder 100
 ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLDistMD'] = N:
   ROUNDP( 
     ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistFinalMD%'] * 
     ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'ReadyToDist']
     , 0 );
 
-# Rule 130 - Calc Target Daily Sales - Feeder 110
+# Rule 200 - Calc Target Daily Sales - Feeder 120
 ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales'] = N:
-  ROUNDP( 
     ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetSales'] \ 
-    DB( '01-Workdays', !Year, !Month, 'WorkingDays' )
-    , 0 );
+    DB( '01-Workdays', !Year, !Month, 'WorkingDays' );
 
-# Rule 140 - Calc MD Days - Feeder 120
+#Rule 210 - Calc ReadyToDist - Feeder 130
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLStockMD'] = N: 
+  IF( DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'MeasureRekapPerSeries':'OLStockMD (Calc)' ) < 0, 
+  0, 
+  DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'MeasureRekapPerSeries':'OLStockMD (Calc)' ) );
+
+# Rule 220 - Calc MD Days - Feeder 120
 ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DaysMD'] = N:
-  ROUNDP( 
     ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLStockMD'] \
-    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales']
-    , 0 );
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales'];
 
-# Rule 150 - Calc D Days - Feeder 120
+#Rule 230 - Calc ReadyToDist - Feeder 140
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLStockD'] = N: 
+  IF( DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'MeasureRekapPerSeries':'OLStockD (Calc)' ) < 0, 
+  0, 
+  DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'MeasureRekapPerSeries':'OLStockD (Calc)' ) );
+
+# Rule 240 - Calc D Days - Feeder 120
 ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DaysD'] = N:
-  ROUNDP( 
     ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLStockD'] \ 
-    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales']
-    , 0 );
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales'];
 
-# Rule 160 - Calc Market Days - Feeder 120
+#Rule 250 - Calc ReadyToDist - Feeder 150
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'MarketStock'] = N: 
+  IF( DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'MeasureRekapPerSeries':'MarketStock (Calc)' ) < 0, 
+  0, 
+  DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'MeasureRekapPerSeries':'MarketStock (Calc)' ) );
+
+# Rule 260 - Calc Market Days - Feeder 120
 ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'MarketDays'] = N:
-  ROUNDP( 
     ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'MarketStock'] \ 
-    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales']
-    , 0 );
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales'];
 
-# Rule 170 - Calc Total Days - Feeder 120
+# Rule 270 - Calc Total Days - Feeder 120
 ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TotalDays'] = N:
-  ROUNDP( 
     ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TotalStock'] \
-    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales']
-    , 0 );
+    ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales'];
 
 FEEDERS;
 
-# Feeder 100 - Feeds Rule 120
-['MeasureRekapPerSeries':'MeasureRekapPerSeries':'ReadyToDist'] =>
-  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLDistMD'];
+# Feeder 100 - Feeds Rule 160, 181, 190
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'ReadyToDist (Calc)'] => 
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'ReadyToDist'],
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLDistMD'],
+  DB(IF( DB('20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'DistOverrideMD%') = 0, 
+       '20-RekapPerSeries', 
+       '' ), 
+       !Year, !Month, !MainDealer, !Series, 'DistFinalMD%');
 
-# Feeder 110 - Feeds Rule 130
+# Feeder 110 - Feeds Rule 181
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistOverrideMD%'] => 
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DistFinalMD%'];
+
+# Feeder 120 - Feeds Rule 200, 220, 240, 260, 270
 ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetSales'] =>
-  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales'];
-
-# Feeder 120 - Feeds Rule 140, 150, 160, 170
-['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales'] =>
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TargetDailySales'],
   ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DaysMD'], 
   ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'DaysD'], 
   ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'MarketDays'], 
   ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'TotalDays'];
+
+  # Feeder 130 - Feeds Rule 210
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLStockMD (Calc)'] =>
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLStockMD'];
+
+  # Feeder 140 - Feeds Rule 230
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLStockD (Calc)'] =>
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'OLStockD'];
+
+  # Feeder 150 - Feeds Rule 250
+['MeasureRekapPerSeries':'MeasureRekapPerSeries':'MarketStock (Calc)'] =>
+  ['MeasureRekapPerSeries':'MeasureRekapPerSeries':'MarketStock'];

@@ -1,0 +1,207 @@
+#region Prolog
+
+## Validate Parameters
+nErr = 0;
+if (TRIM(pCubename) @= '' % DIMIX('}Cubes', pCubename) = 0); 
+    nErr = 1;
+    ItemReject( 'Cube not valid' ); 
+endif;
+if (TRIM( pYear ) @= '' % DIMIX('Year', pYear) = 0); 
+    nErr = 1;
+    ItemReject( 'Year not Valid' ); 
+endif;
+if (TRIM( pMonth ) @= '' % DIMIX('Month', pMonth) = 0); 
+    nErr = 1;
+    ItemReject( 'Month not Valid' ); 
+endif;
+if (TRIM(pMainDealer) @= '' % DIMIX('MainDealer', pMainDealer) = 0); 
+    nErr = 1;
+    ItemReject( 'MainDealer not valid' ); 
+endif;
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+## Declare Variables
+
+sCubeSource = '01-StockAHM';
+sCubeDestination = pCubeName;
+
+# sCubeDestination = 'z20-3MonthlyDistributionSeries';
+sCubeCalendar = '00-CalendarControl';
+sCubeLogging = '00-DataLogging';
+sSyncCode = 'DIDM';
+sMoPrev1MM = CellGetS( sCubeCalendar, pYear, pMonth, 'NoDay', 'M-1 MMM' );
+sMoPrev1YYYY = CellGetS( sCubeCalendar, pYear, pMonth, 'NoDay', 'M-1 YYYY' );
+sEndDate = NumberToString( CellGetN( sCubeCalendar, pYear, pMonth, 'NoDay', 'EndDate' ) );
+sLastUpdatedDD = CellGetS( sCubeLogging, sSyncCode, pMainDealer, 'LastUpdatedDD' );
+sLastUpdatedDDQQ = CellGetS( sCubeLogging, sSyncCode, SUBST( pMainDealer, 1, 3 ), 'LastUpdatedDD' );
+
+sVersion = 'Target';
+sMeasureFrom = 'QtyDistributed';
+sMeasureFrom1 = 'QtyInTransit';
+sMeasureTo = 'DistAHM M-1';
+sMeasureTo1 = 'Intr M-1';
+
+sSourceViewName = 'zS_' | sProcessName | '_' | sUser;
+sSourceSubsetName = 'zS_' | sProcessName | '_' | sUser;
+sDestinationViewName = 'zD_' | sProcessName | '_' | sUser;
+sDestinationSubsetName = 'zD_' | sProcessName | '_' | sUser;
+
+## Create View As Data Source
+## Set up View Name and Subset as Data Source
+sCubeName = sCubeSource;
+If( ViewExists( sCubeName, sSourceViewName) <> 0);
+     ViewDestroy( sCubeName, sSourceViewName);
+EndIf;
+ViewCreate( sCubeName, sSourceViewName, 1);
+
+nDimensionIndex =1;
+While( TabDim( sCubeName, nDimensionIndex) @<> '');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If( SubsetExists( sDimensionName, sSourceSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sSourceSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sSourceSubsetName, 1);
+     EndIf;
+
+     If( sDimensionName @= '' );
+	 ##no action
+     ElseIf( sDimensionName @= 'Year' );
+          sElementName = pYear;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Month' );
+          sElementName = pMonth;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MainDealer' );
+         sElementName = pMainDealer;
+         SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MeasureStockAHM' );
+          sElementName = sMeasureFrom;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+          sElementName = sMeasureFrom1;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     Else;
+         sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
+         SubsetMDXSet( sDimensionName, sSourceSubsetName, sMDX );
+     EndIf;
+     ViewSubsetAssign( sCubeName, sSourceViewName, sDimensionName, sSourceSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+
+ViewExtractSkipCalcsSet (sCubeName, sSourceViewName, 0);
+ViewExtractSkipZeroesSet (sCubeName, sSourceViewName, 1);
+ViewExtractSkipRuleValuesSet (sCubeName, sSourceViewName, 0);
+
+DataSourceType = 'View';
+DataSourceNameForServer = sCubeName;
+DataSourceCubeview = sSourceViewName;
+#endregion
+#region Data
+
+sDisType = CellGetS( '}ElementAttributes_MainDealer', pMainDealer, 'DistType' );
+
+if( pCubeName @= 'z20-3MonthlyDistributionSeries' );
+    
+    nValidated = CellGetN( '01-MappingCatalogue', pMainDealer, vSeries, 'Type':'TotalType','Color':'TotalColor', 'Mapping' );
+    if (nValidated <> 0); 
+    
+        # Cube 20-3
+        nDist1 =  CellGetN( sCubeSource, sMoPrev1YYYY, sMoPrev1MM, 'Day':'TotalDay', pMainDealer, vSeries, 'Type':'TotalType', 'Color':'TotalColor', sMeasureFrom );
+
+        nIntr1EndDate = CellGetN( 
+            sCubeSource, sMoPrev1YYYY, sMoPrev1MM, sEndDate, pMainDealer, vSeries, 'Type':'TotalType', 'Color':'TotalColor', sMeasureFrom1 );
+
+        nIntr1LastUpQQ = CellGetN( 
+            sCubeSource, sMoPrev1YYYY, sMoPrev1MM, sLastUpdatedDDQQ, pMainDealer, vSeries, 'Type':'TotalType', 'Color':'TotalColor', sMeasureFrom1 );
+    
+        nIntr1LastUpDD = CellGetN( 
+            sCubeSource, sMoPrev1YYYY, sMoPrev1MM, sLastUpdatedDD, pMainDealer, vSeries, 'Type':'TotalType', 'Color':'TotalColor', sMeasureFrom1 );
+        
+        if( nIntr1EndDate <= 0 & sDisType @<> 'Reguler');
+            nIntr1 = nIntr1LastUpQQ;
+        elseif( nIntr1EndDate <= 0);
+            nIntr1 = nIntr1LastUpDD;
+        else;
+            nIntr1 = nIntr1EndDate;
+        endif;
+        
+        if (CellIsUpdateable( sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, sMeasureTo ) <> 0); 
+            CellIncrementN( nDist1,  sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, sMeasureTo ); 
+        endif;
+        if (CellIsUpdateable( sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, sMeasureTo1 ) <> 0); 
+            CellIncrementN( nIntr1,  sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, sMeasureTo1 ); 
+        endif;
+    endif;
+ 
+elseif( pCubeName @= 'z20-4MonthlyDistributionType');
+
+    nValidated = CellGetN( '01-MappingCatalogue', pMainDealer, vSeries, vType,'Color':'TotalColor', 'Mapping' );
+    if (nValidated <> 0); 
+
+        #Cube 20-4
+        nDist1 =  CellGetN( sCubeSource, sMoPrev1YYYY, sMoPrev1MM, 'Day':'TotalDay', pMainDealer, vSeries, vType, 'Color':'TotalColor', sMeasureFrom );
+
+        nIntr1EndDate = CellGetN( 
+            sCubeSource, sMoPrev1YYYY, sMoPrev1MM, sEndDate, pMainDealer, vSeries, vType, 'Color':'TotalColor', sMeasureFrom1 );
+
+        nIntr1LastUpQQ = CellGetN( 
+            sCubeSource, sMoPrev1YYYY, sMoPrev1MM, sLastUpdatedDDQQ, pMainDealer, vSeries, vType, 'Color':'TotalColor', sMeasureFrom1 );
+    
+        nIntr1LastUpDD = CellGetN( 
+            sCubeSource, sMoPrev1YYYY, sMoPrev1MM, sLastUpdatedDD, pMainDealer, vSeries, vType, 'Color':'TotalColor', sMeasureFrom1 );
+        
+        if( nIntr1EndDate <= 0 & sDisType @<> 'Reguler');
+            nIntr1 = nIntr1LastUpQQ;
+        elseif( nIntr1EndDate <= 0);
+            nIntr1 = nIntr1LastUpDD;
+        else;
+            nIntr1 = nIntr1EndDate;
+        endif;
+    
+        if (CellIsUpdateable( sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, vType, sMeasureTo) <> 0);
+            CellIncrementN( nDist1,  sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, vType, sMeasureTo ); 
+        endif;
+        if (CellIsUpdateable( sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, vType, sMeasureTo1 ) <> 0); 
+            CellIncrementN( nIntr1,  sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, vType, sMeasureTo1 ); 
+        endif;
+    endif;
+
+elseif( pCubeName @= 'z20-5MonthlyDistributionTypeColor');
+    
+    nValidated = CellGetN( '01-MappingCatalogue', pMainDealer, vSeries, vType, vColor, 'Mapping' );
+    if (nValidated <> 0); 
+        
+        #Cube 20-5
+        nDist1 =  CellGetN( sCubeSource, sMoPrev1YYYY, sMoPrev1MM, 'Day':'TotalDay', pMainDealer, vSeries, vType, vColor, sMeasureFrom );
+
+        nIntr1EndDate = CellGetN( 
+            sCubeSource, sMoPrev1YYYY, sMoPrev1MM, sEndDate, pMainDealer, vSeries, vType, vColor, sMeasureFrom1 );
+
+        nIntr1LastUpQQ = CellGetN( 
+            sCubeSource, sMoPrev1YYYY, sMoPrev1MM, sLastUpdatedDDQQ, pMainDealer, vSeries, vType, vColor, sMeasureFrom1 );
+    
+        nIntr1LastUpDD = CellGetN( 
+            sCubeSource, sMoPrev1YYYY, sMoPrev1MM, sLastUpdatedDD, pMainDealer, vSeries, vType, vColor, sMeasureFrom1 );
+        
+        if( nIntr1EndDate <= 0 & sDisType @<> 'Reguler');
+            nIntr1 = nIntr1LastUpQQ;
+        elseif( nIntr1EndDate <= 0);
+            nIntr1 = nIntr1LastUpDD;
+        else;
+            nIntr1 = nIntr1EndDate;
+        endif;
+        
+        if (CellIsUpdateable( sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, vColor, vType, sMeasureTo ) <> 0); 
+            CellIncrementN( nDist1,  sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, vColor, vType, sMeasureTo ); 
+        endif;
+        if (CellIsUpdateable( sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, vColor, vType, sMeasureTo1 ) <> 0); 
+            CellIncrementN( nIntr1,  sCubeDestination, sVersion, pYear, pMonth, pMainDealer, vSeries, vColor, vType, sMeasureTo1 ); 
+        endif;
+    endif;
+    
+endif;
+#endregion

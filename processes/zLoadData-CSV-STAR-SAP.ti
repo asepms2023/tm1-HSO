@@ -1,0 +1,36 @@
+#region Prolog
+
+# Generate File Upload
+sProcessName = 'zLoadData-GenerateListFileUpload';
+ExecuteProcess( sProcessName );
+
+# Declare Variables
+sDimSyncCode = 'SyncCode';
+nSyncCode = DIMSIZ( sDimSyncCode );
+
+sProcessMove = 'LoadData-MoveFileUploaded';
+sPathFrom = CellGetS('00-ControlPanel', 'DataUploadFolderLocation', 'String' );
+sPathTo = CellGetS('00-ControlPanel', 'DataUploadedFolderLocation', 'String' );
+
+
+#endregion
+#region Data
+
+
+vFileName = TRIM( vFileName );
+sPath = CellGetS('00-ControlPanel', 'DataUploadFolderLocation', 'String' );
+sMovePath = CellGetS('00-ControlPanel', 'DataUploadedFolderLocation', 'String' );
+
+if( SCAN( 'Sales_Target_Dealer', vFileName ) > 0 );
+
+    ExecuteProcess( 'LoadData-SalesTargetDealer-10-1', 'pFileName', vFileName );
+elseif( SCAN( 'Sales_Dealer', vFileName ) > 0 );
+    ExecuteProcess( 'zLoadData-SalesDealer-10','pFileName', vFileName );
+
+    ExecuteProcess( 'LoadData-MoveFileUploaded',
+	'pPathFrom', sPath,
+	'pFileName', vFileName,
+	'pPathTo', sMovePath );
+endif;
+
+#endregion

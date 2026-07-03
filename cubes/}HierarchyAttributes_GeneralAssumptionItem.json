@@ -1,0 +1,14 @@
+{
+	"@type":"Cube",
+	"Name":"}HierarchyAttributes_GeneralAssumptionItem",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('}Hierarchies_GeneralAssumptionItem')"
+		},
+		{
+			"@id":"Dimensions('}HierarchyAttributes_GeneralAssumptionItem')"
+		}
+	],
+	"Views@Code.links":[]
+}

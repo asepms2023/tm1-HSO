@@ -19,23 +19,18 @@
 			"@id":"Dimensions('Kabupaten')"
 		},
 		{
-			"@id":"Dimensions('Series')"
-		},
-		{
-			"@id":"Dimensions('Color')"
-		},
-		{
-			"@id":"Dimensions('Type')"
-		},
-		{
 			"@id":"Dimensions('Dealer')"
+		},
+		{
+			"@id":"Dimensions('LineNumber')"
 		},
 		{
 			"@id":"Dimensions('MeasurePurchaseContract')"
 		}
 	],
+	"Rules@Code.link":"20-PurchaseContractDealer.rules",
 	"Views@Code.links":
 	[
-		"20-PurchaseContractDealer.views/Default.json"
+		"20-PurchaseContractDealer.views/PurchaseContractDealer.json"
 	]
 }

@@ -4,16 +4,18 @@
 
 sProcessName = GetProcessName();
 # sUser = TM1User();
-# IF(SUBST(sUser,1,2) @= 'R*');
+# if(SUBST(sUser,1,2) @= 'R*');
      sUser = 'Admin';
-# EndIf;
+# endif;
 
 sCubeSource = '20-7MonthlyDistributionDealer';
 sCubeDestination = '20-PurchaseContractDealer';
-sDistFrom = 'Dist';
+sDistFrom = 'DistFinal';
 sDistTo = 'Distribusi';
 sIndentFrom ='FulfillIndent';
 sIndentTo = 'Indent';
+nRow = 0;
+
 
 sSourceViewName = 'zS_' | sProcessName | '_' | sUser;
 sSourceSubsetName = 'zS_' | sProcessName | '_' | sUser;
@@ -23,43 +25,47 @@ sDestinationSubsetName = 'zD_' | sProcessName | '_' | sUser;
 ## Delete Previous Data
 ## Set up View Name and Subset for Zero Out
 sCubeName = sCubeDestination;
-If( ViewExists( sCubeName, sDestinationViewName) <> 0);
+if( ViewExists( sCubeName, sDestinationViewName) <> 0);
      ViewDestroy( sCubeName, sDestinationViewName);
-EndIf;
+endif;
 ViewCreate( sCubeName, sDestinationViewName, 1);
 
 nDimensionIndex = 1;
 While( TabDim( sCubeName, nDimensionIndex) @<>'');
      sDimensionName = TabDim( sCubeName, nDimensionIndex);
-     If(SubsetExists( sDimensionName, sDestinationSubsetName) <> 0);
+     if(SubsetExists( sDimensionName, sDestinationSubsetName) <> 0);
           SubsetDeleteAllElements( sDimensionName, sDestinationSubsetName);
-     Else;
+     else;
           SubsetCreate( sDimensionName, sDestinationSubsetName, 1);
-     EndIf;
+     endif;
 
-     If( sDimensionName @= '' );
+     if( sDimensionName @= '' );
 	 ##No Action
-     ElseIf( sDimensionName @= 'Year' );
+     elseif( sDimensionName @= 'Version' );
+          sElementName = pVersion;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     elseif( sDimensionName @= 'Year' );
           sElementName = pYear;
           SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
-     ElseIf( sDimensionName @= 'Month' );
+     elseif( sDimensionName @= 'Month' );
           sElementName = pMonth;
           SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
-     ElseIf( sDimensionName @= 'MainDealer' );
+     elseif( sDimensionName @= 'MainDealer' );
          sElementName = pMainDealer;
          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
-     ElseIf( sDimensionName @= 'MeasurePurchaseContract' );
-          sElementName = sDistTo;
-          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
-          sElementName = sIndentTo;
-          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
-     Else;
+     elseif( sDimensionName @= 'Kabupaten' );
+         sElementName = pKabupaten;
+         SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     elseif( sDimensionName @= 'Dealer' );
+         sElementName = pDealer;
+         SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     else;
          sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
          SubsetMDXSet( sDimensionName, sDestinationSubsetName, sMDX );
-     EndIf;
+     endif;
      ViewSubsetAssign( sCubeName, sDestinationViewName, sDimensionName, sDestinationSubsetName);
      nDimensionIndex = nDimensionIndex + 1;
-End;
+end;
 
 ## View zero Out ##
 ViewZeroOut( sCubeName, sDestinationViewName);
@@ -68,44 +74,50 @@ ViewZeroOut( sCubeName, sDestinationViewName);
 ## Create View As Data Source
 ## Set up View Name and Subset as Data Source
 sCubeName = sCubeSource;
-If( ViewExists( sCubeName, sSourceViewName) <> 0);
+if( ViewExists( sCubeName, sSourceViewName) <> 0);
      ViewDestroy( sCubeName, sSourceViewName);
-EndIf;
+endif;
 ViewCreate( sCubeName, sSourceViewName, 1);
 
 nDimensionIndex =1;
 While( TabDim( sCubeName, nDimensionIndex) @<> '');
      sDimensionName = TabDim( sCubeName, nDimensionIndex);
-     If( SubsetExists( sDimensionName, sSourceSubsetName) <> 0);
+     if( SubsetExists( sDimensionName, sSourceSubsetName) <> 0);
           SubsetDeleteAllElements( sDimensionName, sSourceSubsetName);
-     Else;
+     else;
           SubsetCreate( sDimensionName, sSourceSubsetName, 1);
-     EndIf;
+     endif;
 
-     If( sDimensionName @= '' );
+     if( sDimensionName @= '' );
 	 ##no action
-
-     ElseIf( sDimensionName @= 'Year' );
+     elseif( sDimensionName @= 'Version' );
+          sElementName = pVersion;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     elseif( sDimensionName @= 'Year' );
           sElementName = pYear;
           SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
-     ElseIf( sDimensionName @= 'Month' );
+     elseif( sDimensionName @= 'Month' );
           sElementName = pMonth;
           SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
-     ElseIf( sDimensionName @= 'MainDealer' );
+     elseif( sDimensionName @= 'MainDealer' );
          sElementName = pMainDealer;
          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
-     ElseIf( sDimensionName @= 'MeasureMonthlyDistribution2' );
-          sElementName = sDistFrom;
+     elseif( sDimensionName @= 'Kabupaten' );
+         sElementName = pKabupaten;
+         SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     elseif( sDimensionName @= 'Dealer' );
+         sElementName = pDealer;
+         SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     elseif( sDimensionName @= 'MeasureMonthlyDistribution2' );
+          sElementName = 'Dist+Indent';
           SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
-          sElementName = sIndentFrom;
-          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
-     Else;
+     else;
          sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
          SubsetMDXSet( sDimensionName, sSourceSubsetName, sMDX );
-     EndIf;
+     endif;
      ViewSubsetAssign( sCubeName, sSourceViewName, sDimensionName, sSourceSubsetName);
      nDimensionIndex = nDimensionIndex + 1;
-End;
+end;
 
 ViewExtractSkipCalcsSet (sCubeName, sSourceViewName, 0);
 ViewExtractSkipZeroesSet (sCubeName, sSourceViewName, 1);
@@ -116,30 +128,35 @@ DataSourceNameForServer = sCubeName;
 DataSourceCubeview = sSourceViewName;
 
 #endregion
+#region Metadata
+
+#endregion
 #region Data
 
-nValidated = CellGetN( '01-MappingDealerPolreg', vMainDealer, vKabupaten, vDealer, 'Mapping' );
 
-if (nValidated = 0); 
-    ItemSkip; 
+nRow = nRow + 1;
+sRow = NumberToString( nRow );
+
+if( DIMIX( 'LineNumber', sRow ) = 0 );
+    ExecuteProcess( 'DimensionElementCreate-LineNumber', 'pLineNumber', sRow );
 endif;
 
-if(vMeasureMonthlyDistribution2 @= sDistFrom);
-    sMeasure = sDistTo;
-elseif( vMeasureMonthlyDistribution2 @= sIndentFrom );
-    sMeasure = sIndentTo;
+nDist = CellGetN( sCubeSource, pVersion, vYear, vMonth, vMainDealer, vKabupaten, vSeries, vColor, vType, vDealer, sDistFrom);
+nIndent = CellGetN( sCubeSource, pVersion, vYear, vMonth, vMainDealer, vKabupaten, vSeries, vColor, vType, vDealer, sIndentFrom);
+
+if(CellIsUpdateable( sCubeDestination, vVersion, pYear, pMonth, pMainDealer, pKabupaten, pDealer, sRow, sDistTo ) <>0);
+    CellIncrementN( nDist, sCubeDestination, vVersion, pYear, pMonth, pMainDealer, pKabupaten, pDealer, sRow, sDistTo );
 endif;
 
-# Convert to Standard Unit, Target only Standard Unit
-sType = CellGetS( '}ElementAttributes_Type', vType, 'UnitVariantStandar' );
-
-IF( sType @= '' );
-    sType = vType;
-ENDIF;
-
-if (CellIsUpdateable( sCubeDestination, vVersion, pYear, pMonth, pMainDealer, vKabupaten, vSeries, vColor, sType, vDealer, sMeasure ) <> 0);
-    CellPutN( vValue, sCubeDestination, vVersion, pYear, pMonth, pMainDealer, vKabupaten, vSeries, vColor, sType, vDealer, sMeasure );
+if(CellIsUpdateable( sCubeDestination, vVersion, pYear, pMonth, pMainDealer, pKabupaten, pDealer, sRow, sIndentTo ) <>0);
+    CellIncrementN( nIndent, sCubeDestination, vVersion, pYear, pMonth, pMainDealer, pKabupaten, pDealer, sRow, sIndentTo );
 endif;
 
+if(CellIsUpdateable( sCubeDestination, vVersion, pYear, pMonth, pMainDealer, pKabupaten, pDealer, sRow, 'Type' ) <>0);
+    CellPutS( vType, sCubeDestination, vVersion, pYear, pMonth, pMainDealer, pKabupaten, pDealer, sRow, 'Type' );
+endif;
 
+if(CellIsUpdateable( sCubeDestination, vVersion, pYear, pMonth, pMainDealer, pKabupaten, pDealer, sRow, 'Color' ) <>0);
+    CellPutS( vColor, sCubeDestination, vVersion, pYear, pMonth, pMainDealer, pKabupaten, pDealer, sRow, 'Color' );
+endif;
 #endregion

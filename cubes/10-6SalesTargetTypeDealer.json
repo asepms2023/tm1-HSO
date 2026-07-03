@@ -48,6 +48,7 @@
 		"10-6SalesTargetTypeDealer.views/Report-Series.json",
 		"10-6SalesTargetTypeDealer.views/Report-Type.json",
 		"10-6SalesTargetTypeDealer.views/SalesTarget.json",
+		"10-6SalesTargetTypeDealer.views/SalesTargetByDealer.json",
 		"10-6SalesTargetTypeDealer.views/ValidationByDealer.json"
 	]
 }

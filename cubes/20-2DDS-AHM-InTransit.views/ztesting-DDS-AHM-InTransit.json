@@ -1,0 +1,53 @@
+{
+	"@type":"MDXView",
+	"Name":"ztesting-DDS-AHM-InTransit",
+	"MDX@Code.link":"ztesting-DDS-AHM-InTransit.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[Day].[Day]" : "MEMBER_NAME",
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureDDS-AHM-InTransit].[MeasureDDS-AHM-InTransit]" : "MEMBER_NAME",
+			"[Revision].[Revision]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealerCodeName-L0"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Revision].[Revision]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Revision"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Day].[Day]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureDDS-AHM-InTransit].[MeasureDDS-AHM-InTransit]" : false,
+			"[Month].[Month]" : false,
+			"[Revision].[Revision]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

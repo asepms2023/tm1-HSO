@@ -112,6 +112,8 @@
 	],
 	"Subsets@Code.links":
 	[
+		"SyncCode.subsets/Distribution Data Reference.json",
+		"SyncCode.subsets/Sales Data Reference.json",
 		"SyncCode.subsets/SyncCode-L0.json",
 		"SyncCode.subsets/SyncCodeDesc-L0.json"
 	]

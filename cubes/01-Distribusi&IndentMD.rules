@@ -63,3 +63,13 @@ FEEDERS;
   DB( '20-7MonthlyDistributionDealer', 'Target', !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'Indent' );
 
 #EndRegion
+
+#Region External Cube 30-RekapPerSeriesDaily
+
+#Feed E001 Cube 01-Distribusi&IndentMD
+['Kabupaten':'Kabupaten':'TotalKabupaten','Type':'Type':'TotalType','Color':'Color':'TotalColor','Dealer':'Dealer':'TotalDealer','MeasureDistIndentMD':'MeasureDistIndentMD':'QtyIndentDealer'] =>
+  DB( '30-RekapPerSeriesDaily', 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 MMM' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 DD' ), !MainDealer, !Series, 'Indent' );
+

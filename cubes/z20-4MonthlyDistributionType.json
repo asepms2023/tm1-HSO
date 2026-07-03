@@ -1,0 +1,32 @@
+{
+	"@type":"Cube",
+	"Name":"z20-4MonthlyDistributionType",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Version')"
+		},
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Series')"
+		},
+		{
+			"@id":"Dimensions('Type')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"z20-4MonthlyDistributionType.views/Default.json"
+	]
+}

@@ -10,8 +10,8 @@
 		"Aliases" : 
 		{
 			"[Kabupaten].[Kabupaten]" : "KabupatenName",
-			"[MeasureMonthlyDistribution2].[MeasureMonthlyDistribution2]" : "DisplayName",
-			"[Version].[Version]" : "MEMBER_NAME"
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureMonthlyDistribution2].[MeasureMonthlyDistribution2]" : "DisplayName"
 		},
 		"ContextSets" : 
 		{
@@ -27,7 +27,7 @@
 			"[MainDealer].[MainDealer]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "MainDealer-L0"
+				"SubsetName" : "MainDealerCodeName-L0"
 			},
 			"[Month].[Month]" : 
 			{
@@ -46,8 +46,7 @@
 			},
 			"[Version].[Version]" : 
 			{
-				"IsPublic" : true,
-				"SubsetName" : "Version-L0"
+				"Expression" : "{[Version].[Version].MEMBERS}"
 			},
 			"[Year].[Year]" : 
 			{

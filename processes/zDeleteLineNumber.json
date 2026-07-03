@@ -1,0 +1,12 @@
+{
+	"@type":"Process",
+	"Name":"zDeleteLineNumber",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"zDeleteLineNumber.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[]
+}

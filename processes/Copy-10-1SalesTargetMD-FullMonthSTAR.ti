@@ -68,9 +68,16 @@ While( TabDim( sCubeName, nDimensionIndex) @<>'');
      ElseIf( sDimensionName @= 'Day' );
           sElementName = sNoday;
           SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
-     ElseIf( sDimensionName @= 'MainDealer' );
-         sElementName = pMainDealer;
-         SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+    # ElseIf( sDimensionName @= 'MainDealer' );
+    #       If(DIMIX('MainDealer', pMainDealer | ' Total') <> 0);
+    #            sMDX = '{ DRILLDOWNMEMBER({[MainDealer].[MainDealer].[' | pMainDealer | ' Total]} , {[MainDealer].[MainDealer].[' | pMainDealer | ' Total]} , RECURSIVE) }';
+    #            SubsetMDXSet('MainDealer', sDestinationSubsetName, sMDX);
+    #       Else;
+    #            SubsetElementInsert('MainDealer', sDestinationSubsetName, pMainDealer, 1);
+          # EndIf;
+    ElseIf( sDimensionName @= 'MainDealer' );
+          sElementName = pMainDealer;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
      ElseIf( sDimensionName @= 'MeasureSalesTarget' );
           sElementName = sMeasure;
           SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
@@ -117,9 +124,16 @@ While( TabDim( sCubeName, nDimensionIndex) @<> '');
      ElseIf( sDimensionName @= 'Day' );
           sElementName = sNoday;
           SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+    # ElseIf( sDimensionName @= 'MainDealer' );
+    #       If(DIMIX('MainDealer', pMainDealer | ' Total') <> 0);
+    #            sMDX = '{ DRILLDOWNMEMBER({[MainDealer].[MainDealer].[' | pMainDealer | ' Total]} , {[MainDealer].[MainDealer].[' | pMainDealer | ' Total]} , RECURSIVE) }';
+    #            SubsetMDXSet('MainDealer', sSourceSubsetName, sMDX);
+    #       Else;
+    #            SubsetElementInsert('MainDealer', sSourceSubsetName, pMainDealer, 1);
+    #       EndIf;
      ElseIf( sDimensionName @= 'MainDealer' );
-         sElementName = pMainDealer;
-         SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+          sElementName = pMainDealer;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
      ElseIf( sDimensionName @= 'MeasureSalesTarget' );
           sElementName = sMeasure;
           SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
@@ -146,9 +160,31 @@ if (nErr <> 0);
     ItemSkip;
 endif;
 
+# sAreaQQ = CellGetS( '}ElementAttributes_Dealer', vDealerCode, 'AreaQQ' );
+# sDistType = CellGetS( '}ElementAttributes_Dealer', vDealerCode, 'FlagQQ' );
+# sMDCode = CellGetS( '}ElementAttributes_Dealer', vDealerCode, 'MainDealerCode' );
+
+# sAreaQQ = CellGetS( '}ElementAttributes_MainDealer', vMainDealer, 'AreaQQ' );
+# sDistType = CellGetS( '}ElementAttributes_MainDealer', vMainDealer, 'DistType' );
+
+
+
+# if (sAreaQQ @<> '' % sDistType @<> 'Reguler'); 
+#     if(DIMIX( 'MainDealer', vMainDealer | '-QQ-' | sAreaQQ) <> 0 );
+#          sMD = vMainDealer | '-QQ-' | sAreaQQ;
+#     elseif(DIMIX( 'MainDealer', vMainDealer | '-SemiQQ-' | sAreaQQ) <> 0 );
+#          sMD = vMainDealer | '-SemiQQ-' | sAreaQQ;
+#     else;
+#         ItemReject( 'Main Dealer tidak dikenali' );
+#     endif;
+    
+# else;
+#     sMD = vMainDealer;
+# endif;
+
 # Copy value from version from to version to
-if (CellIsUpdateable( sCubeDestination, sVersionTo, pYear, pMonth, sNoday, pMainDealer, sMeasure ) <> 0); 
-    CellPutN(nValue, sCubeDestination, sVersionTo, pYear, pMonth, sNoday, pMainDealer, sMeasure ); 
+if (CellIsUpdateable( sCubeDestination, sVersionTo, vYear, vMonth, sNoday, vMainDealer, sMeasure ) <> 0); 
+    CellPutN(nValue, sCubeDestination, sVersionTo, vYear, vMonth, sNoday, vMainDealer, sMeasure ); 
 endif;
 
 #endregion

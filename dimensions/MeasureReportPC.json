@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureReportPC",
+	"Hierarchies@Code.links":
+	[
+		"MeasureReportPC.hierarchies/MeasureReportPC.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureReportPC')/Hierarchies('MeasureReportPC')"
+	}
+}

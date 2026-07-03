@@ -1,0 +1,33 @@
+{
+	"@type":"Process",
+	"Name":"zLoadData-CSV-STAR-SAP",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"zLoadData-CSV-STAR-SAP.ti",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"ASCII",
+		"asciiDecimalSeparator":".",
+		"asciiDelimiterChar":",",
+		"asciiDelimiterType":"Character",
+		"asciiHeaderRecords":0,
+		"asciiQuoteCharacter":"\"",
+		"asciiThousandSeparator":",",
+		"dataSourceNameForClient":"model_upload/ListFile.txt",
+		"dataSourceNameForServer":"model_upload/ListFile.txt"
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"vFileName",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

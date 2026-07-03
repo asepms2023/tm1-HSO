@@ -32,6 +32,7 @@
 	"Views@Code.links":
 	[
 		"20-5MonthlyDistributionTypeColor.views/Dummy-MonthlyDistributionByTypeColor.json",
-		"20-5MonthlyDistributionTypeColor.views/MonthlyDistributionByTypeColor.json"
+		"20-5MonthlyDistributionTypeColor.views/MonthlyDistributionByTypeColor.json",
+		"20-5MonthlyDistributionTypeColor.views/Testing - MonthlyDistributionByTypeColor.json"
 	]
 }

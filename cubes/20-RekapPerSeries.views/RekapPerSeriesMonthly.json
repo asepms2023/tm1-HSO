@@ -9,6 +9,7 @@
 	{
 		"Aliases" : 
 		{
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
 			"[MeasureRekapPerSeries].[MeasureRekapPerSeries]" : "DisplayName"
 		},
 		"ContextSets" : 
@@ -16,7 +17,7 @@
 			"[MainDealer].[MainDealer]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "MainDealer-L0"
+				"SubsetName" : "MainDealerCodeName-L0"
 			},
 			"[Month].[Month]" : 
 			{

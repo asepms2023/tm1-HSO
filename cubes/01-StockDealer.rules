@@ -55,3 +55,25 @@ FEEDERS;
       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Kabupaten, !Series, !Color, !Type,!Dealer, 'Stock M-1' );
 
 #EndRegion
+
+#Region External Cube 20-RekapPerSeries
+
+# Feeder E001 - Rule 110,111,112 Cube 20-RekapPerSeries
+['Day':'Day':'TotalDay','Kabupaten':'Kabupaten':'TotalKabupaten','Type':'Type':'TotalType','Color':'Color':'TotalColor','Dealer':'Dealer':'TotalDealer','MeasureStockDealer':'MeasureStockDealer':'QtyOnHand'] =>
+  DB( '20-RekapPerSeries', 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series, 'StockD M-1' );
+
+#EndRegion
+
+#Region External Cube 30-RekapPerSeriesDaily
+
+# Feeder E001 - Rule 110 Cube 20-RekapPerSeries
+['Kabupaten':'Kabupaten':'TotalKabupaten','Type':'Type':'TotalType','Color':'Color':'TotalColor','Dealer':'Dealer':'TotalDealer','MeasureStockDealer':'MeasureStockDealer':'QtyOnHand'] =>
+  DB( '30-RekapPerSeriesDaily', 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 YYYY' ), 
+     DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 MMM' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 DD' ), !MainDealer, !Series, 'StockD H-1' );
+
+
+

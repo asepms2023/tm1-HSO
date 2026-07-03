@@ -16,8 +16,10 @@
 			"@id":"Dimensions('MeasureAssumptionByMD')"
 		}
 	],
+	"Rules@Code.link":"02-AssumptionByMD.rules",
 	"Views@Code.links":
 	[
-		"02-AssumptionByMD.views/AssumptionByMD.json"
+		"02-AssumptionByMD.views/AssumptionByMD.json",
+		"02-AssumptionByMD.views/Dummy-AssumptionByMD.json"
 	]
 }

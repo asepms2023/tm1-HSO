@@ -1,11 +1,13 @@
 SKIPCHECK;
 
-# Rule 010 Default for Revision 0 - Feeder 100 - 101
+[] = IF( DB( '01-MappingCatalogue', !MainDealer, !Series, !Type, !Color, 'Mapping' ) =0, 0,CONTINUE );
+
+
+# Rule 010 Default for Revision 0 if Flag = 1 - Feeder 001
 ['Revision':'Revision':'0'] = N:
   IF( DB( '00-TransactionLogging', !Year, !Month, 'NoDay', !MainDealer, 'PC-AHM-Confirmation', 'Flag' ) = 1,
   DB( '20-1PC-AHM', !Year, !Month, !MainDealer, DB( '00-TransactionLogging', !Year, !Month, 'NoDay', !MainDealer, 'PC-AHM-Confirmation', 'Revision' ),
-      !Series, !Color, !Type, !MeasurePC-AHM ), CONTINUE );
-
+      !Series, !Color, !Type, !MeasurePC-AHM), CONTINUE );
 
 # Rule 100 - Calc DistPlan(Final) - No Feeder
 ['MeasurePC-AHM':'MeasurePC-AHM':'DistPlan(Final)'] = N: 
@@ -18,10 +20,32 @@ SKIPCHECK;
   DB( '20-1PC-AHM', !Year, !Month, !MainDealer, !Revision, !Series, !Color, !Type, 'DistPlan'));
 
 FEEDERS;
+
+# Feeder 001 - Rule 010
+['Revision':'Revision':'TotalRevision'] => ['Revision':'Revision':'0'];
+  
 #Feeder 100 - Feeder Rule 101, 010
-['MeasurePC-AHM':'MeasurePC-AHM':'DistPlan(Override)'] => ['MeasurePC-AHM':'MeasurePC-AHM':'DistPlan(Final)'],['Revision':'Revision':'0'];
+['MeasurePC-AHM':'MeasurePC-AHM':'DistPlan(Override)'] => ['MeasurePC-AHM':'MeasurePC-AHM':'DistPlan(Final)'];
 
 #Feeder 101 - Feeder 101, 010
 ['MeasurePC-AHM':'MeasurePC-AHM':'DistPlan'] => 
   DB( IF( DB( '20-1PC-AHM', !Year, !Month, !MainDealer, !Revision, !Series, !Color, !Type, 'DistPlan(Override)' ) = 0, '20-1PC-AHM', ''),
-      !Year, !Month, !MainDealer, !Revision, !Series, !Color, !Type, 'Dist(Final)'), ['Revision':'Revision':'0'];
+      !Year, !Month, !MainDealer, !Revision, !Series, !Color, !Type, 'Dist(Final)');
+
+
+
+# ====EXTERNAL====#
+  
+# Feed E001 - Rule 210 Cube 20-3MonthlyDistributionSeries
+['Revision':'Revision':'0','Color':'Color':'TotalColor','Type':'Type':'TotalType','MeasurePC-AHM':'MeasurePC-AHM':'DistPlan(Final)'] =>
+  DB( '20-3MonthlyDistributionSeries', 'Target', !Year, !Month, !MainDealer, !Series, 'DistAHM' );
+
+
+# Feed E002 - Rule 210 Cube 20-4MonthlyDistributionType
+['Revision':'Revision':'0','Color':'Color':'TotalColor','MeasurePC-AHM':'MeasurePC-AHM':'DistPlan(Final)'] =>
+  DB( '20-4MonthlyDistributionType', 'Target', !Year, !Month, !MainDealer, !Series, !Type, 'DistAHM' );
+
+
+# Feed E003 - Rule 210 Cube 20-5MonthlyDistributionTypeColor
+['Revision':'Revision':'0','MeasurePC-AHM':'MeasurePC-AHM':'DistPlan(Final)'] =>
+  DB( '20-5MonthlyDistributionTypeColor', 'Target', !Year, !Month, !MainDealer, !Series, !Color, !Type, 'DistAHM' );

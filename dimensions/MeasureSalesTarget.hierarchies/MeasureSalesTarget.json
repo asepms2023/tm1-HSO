@@ -38,6 +38,14 @@
 		{
 			"Name":"Control",
 			"Type":"Numeric"
+		},
+		{
+			"Name":"FlagDay",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Mapping",
+			"Type":"Numeric"
 		}
 	],
 	"Subsets@Code.links":

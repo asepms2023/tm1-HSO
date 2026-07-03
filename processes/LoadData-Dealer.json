@@ -32,8 +32,8 @@
 		"asciiHeaderRecords":1,
 		"asciiQuoteCharacter":"\"",
 		"asciiThousandSeparator":",",
-		"dataSourceNameForClient":"model_upload/MasterData_Dealer.csv",
-		"dataSourceNameForServer":"model_upload/MasterData_Dealer.csv"
+		"dataSourceNameForClient":"model_upload/MasterData_Dealer_.csv",
+		"dataSourceNameForServer":"model_upload/MasterData_Dealer_.csv"
 	},
 	"Parameters":[],
 	"Variables":

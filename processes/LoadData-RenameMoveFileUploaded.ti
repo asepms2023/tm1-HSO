@@ -1,0 +1,30 @@
+#region Prolog
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+
+sFileBase  = SUBST( pFileName, 1, LONG(pFileName) - 4 );
+sTimeStamp = TIMST( NOW(), '\Y\m\d_\h\i\s', 1 );
+sFileMoved = sFileBase | '_' | sTimeStamp | '.csv';
+
+sSourceFile = pPathFrom | '\' | pFileName;
+sTargetFile = pPathTo   | '\' | sFileMoved;
+
+
+# ItemReject( sCmdMove );
+sQuote = Char(34);
+sCmdMove = 'cmd /c move ' | sQuote | sSourceFile | sQuote | ' ' | sQuote | sTargetFile | sQuote;
+
+ExecuteCommand( sCmdMove, 1 );
+
+#endregion
+#region Metadata
+
+#endregion
+#region Data
+
+#endregion

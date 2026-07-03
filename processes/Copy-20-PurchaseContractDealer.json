@@ -27,6 +27,12 @@
 	"Parameters":
 	[
 		{
+			"Name":"pVersion",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
 			"Name":"pYear",
 			"Prompt":"",
 			"Value":"",
@@ -40,6 +46,18 @@
 		},
 		{
 			"Name":"pMainDealer",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pKabupaten",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pDealer",
 			"Prompt":"",
 			"Value":"",
 			"Type":"String"

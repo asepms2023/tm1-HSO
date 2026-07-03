@@ -77,14 +77,26 @@ nDayIdx = 1;
 nDayDimSize = DimSiz( sDimDay );
 nDayInsertPos = 2;
 
-WHILE ( nDayIdx <= nDayDimSize );
-    sDayElName = DimNm( sDimDay, nDayIdx );
-    IF ( Ellev( sDimDay, sDayElName ) = 0 & sDayElName @<> 'NoDay' & sDayElName @<> sCurrentDay );
-        SubsetElementInsert( sDimDay, sSubDay, sDayElName, nDayInsertPos );
-        nDayInsertPos = nDayInsertPos + 1;
-    ENDIF;
-    nDayIdx = nDayIdx + 1;
-END;
+# WHILE ( nDayIdx <= nDayDimSize );
+#     sDayElName = DimNm( sDimDay, nDayIdx );
+#     IF ( Ellev( sDimDay, sDayElName ) = 0 & sDayElName @<> 'NoDay' & sDayElName @<> sCurrentDay );
+#         SubsetElementInsert( sDimDay, sSubDay, sDayElName, nDayInsertPos );
+#         nDayInsertPos = nDayInsertPos + 1;
+#     ENDIF;
+#     nDayIdx = nDayIdx + 1;
+# END;
+
+nDay = NUMBR( sCurrentDay ) + 1;
+while (nDayIdx <= 30); 
+    if (nDay > 31); 
+        nDay = 1; 
+    endif;
+    sDayElName = NumberToString( nDay );
+    SubsetElementInsert( sDimDay, sSubDay, sDayElName, nDayIdx + 1 );
+
+    nDay = nDay + 1;
+    nDayIdx = nDayIdx + 1; 
+end;
 
 #endregion
 #region Epilog

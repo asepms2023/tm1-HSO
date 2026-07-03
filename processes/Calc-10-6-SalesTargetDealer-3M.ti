@@ -73,7 +73,7 @@ While( TabDim( sCubeName, nDimensionIndex) @<>'');
           sElementName = pMonth;
           SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
      ElseIf( sDimensionName @= 'Day' );
-          sElementName = 'TotalDay';
+          sElementName = 'NoDay';
           SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
      ElseIf( sDimensionName @= 'MainDealer' );
          sElementName = pMainDealer;
@@ -166,9 +166,11 @@ IF( sType @= '' );
     sType = vType;
 ENDIF;
 
+
 if (CellIsUpdateable( sCubeDestination, sVersionTo, pYear, pMonth, 'NoDay', vMainDealer, vKabupaten,vSeries, sType, vColor, vDealer, sMeasureTo) <> 0); 
     CellPutN(nSalesPrev, sCubeDestination, sVersionTo, pYear, pMonth, 'NoDay', vMainDealer, vKabupaten,vSeries, sType, vColor, vDealer, sMeasureTo); 
 endif;
+
 
 #endregion
 #region Epilog

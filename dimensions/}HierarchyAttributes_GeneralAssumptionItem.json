@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"}HierarchyAttributes_GeneralAssumptionItem",
+	"Hierarchies@Code.links":
+	[
+		"}HierarchyAttributes_GeneralAssumptionItem.hierarchies/}HierarchyAttributes_GeneralAssumptionItem.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('}HierarchyAttributes_GeneralAssumptionItem')/Hierarchies('}HierarchyAttributes_GeneralAssumptionItem')"
+	}
+}

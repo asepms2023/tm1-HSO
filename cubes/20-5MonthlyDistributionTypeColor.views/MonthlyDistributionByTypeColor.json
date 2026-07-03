@@ -9,15 +9,15 @@
 	{
 		"Aliases" : 
 		{
-			"[MeasureMonthlyDistribution].[MeasureMonthlyDistribution]" : "DisplayName",
-			"[Version].[Version]" : "MEMBER_NAME"
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureMonthlyDistribution].[MeasureMonthlyDistribution]" : "DisplayName"
 		},
 		"ContextSets" : 
 		{
 			"[MainDealer].[MainDealer]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "MainDealer-L0"
+				"SubsetName" : "MainDealerCodeName-L0"
 			},
 			"[Month].[Month]" : 
 			{
@@ -36,8 +36,7 @@
 			},
 			"[Version].[Version]" : 
 			{
-				"IsPublic" : true,
-				"SubsetName" : "Version-L0"
+				"Expression" : "{[Version].[Version].MEMBERS}"
 			},
 			"[Year].[Year]" : 
 			{

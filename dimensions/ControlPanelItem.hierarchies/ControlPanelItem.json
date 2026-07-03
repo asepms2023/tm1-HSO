@@ -4,11 +4,35 @@
 	"Elements":
 	[
 		{
-			"Name":"SourceFileLocation",
+			"Name":"FirstTimePeriod",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FirstTimeYear",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FirstTimeMonth",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DataFolderLocation",
 			"Type":"Numeric"
 		},
 		{
 			"Name":"BackupDataFolderLocation",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SourceFileLocation",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DataUploadFolderLocation",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DataUploadedFolderLocation",
 			"Type":"Numeric"
 		},
 		{

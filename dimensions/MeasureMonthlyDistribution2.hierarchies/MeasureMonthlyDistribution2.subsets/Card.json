@@ -1,0 +1,47 @@
+{
+	"@type":"Subset",
+	"Name":"Card",
+	"Alias":"DisplayName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('Stock M-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('Indent2')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('FulfillIndent')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('Dist2')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('Dist')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('Sales')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('Stock')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('Days2')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('RoundedDays2')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('DistFinal')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('DaysFinal')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('StockFinal')"
+		},
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('DaysFinal2')"
+		}
+	]
+}

@@ -27,6 +27,7 @@
 	[
 		"20-3MonthlyDistributionSeries.views/Dummy-MonthlyDistributionBySeries.json",
 		"20-3MonthlyDistributionSeries.views/MonthlyDistributionBySeries.json",
+		"20-3MonthlyDistributionSeries.views/Testing-MonthlyDistributionBySeries.json",
 		"20-3MonthlyDistributionSeries.views/zMonthlyDistributionBySeries.json"
 	]
 }

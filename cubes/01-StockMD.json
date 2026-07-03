@@ -31,6 +31,9 @@
 	"Rules@Code.link":"01-StockMD.rules",
 	"Views@Code.links":
 	[
-		"01-StockMD.views/StockMD.json"
+		"01-StockMD.views/zTI.json",
+		"01-StockMD.views/StockMD.json",
+		"01-StockMD.views/zAS-StockMD.json",
+		"01-StockMD.views/zEH-StockMD.json"
 	]
 }

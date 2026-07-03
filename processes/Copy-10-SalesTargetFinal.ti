@@ -1,5 +1,7 @@
 #region Prolog
 
+nErr = 0;
+
 sCubeLogging = '00-TransactionLogging';
 sFlag = CellGetN( sCubeLogging, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'Flag' );
 
@@ -22,11 +24,13 @@ sCubeDealer = '10-6SalesTargetTypeDealer';
 nDealer = CellGetN( sCubeDealer, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Series':'TotalSeries', 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'Control' );
 
 if( nMD + nKab + nSeries + nType + nColor + nDealer > 0);
+    nErr = 1;
     ItemReject( 'Contribution not completed');
     ProcessQuit;
 endif;
 
-if (pReplace @= 'No' & sFlag = 1); 
+if (pReplace @= 'No' & sFlag = 1);
+    nErr = 1;
     ItemReject( 'Data already posted before, Please Change Replace = Yes to Overwrite.' );
     ProcessQuit;
 endif;
@@ -46,4 +50,16 @@ ExecuteProcess( sProcessName,
 	'pVersionFrom', pVersionFrom,
 	'pVersionTo', pVersionTo );
 
+#endregion
+#region Epilog
+
+#Generate Report 
+if (nErr = 0); 
+    sProcessCopyReport = 'Copy-10-ReportDailySalesTarget';
+    ExecuteProcess( sProcessCopyReport,
+	'pYear', pYear,
+	'pMonth', pMonth,
+	'pMainDealer', pMainDealer,
+	'pVersion', pVersionFrom ); 
+endif;
 #endregion
