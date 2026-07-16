@@ -1,0 +1,23 @@
+{
+	"@type":"Hierarchy",
+	"Name":"BagiBarang",
+	"Elements":
+	[
+		{
+			"Name":"10",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"20",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"30",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"BagiBarang.subsets/BagiBarang.json"
+	]
+}

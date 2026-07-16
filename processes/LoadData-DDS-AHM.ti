@@ -4,21 +4,20 @@
 
 sProcessName = GetProcessName();
 # sUser = TM1User();
-# IF(SUBST(sUser,1,2) @= 'R*');
+# if(SUBST(sUser,1,2) @= 'R*');
      sUser = 'Admin';
-# EndIf;
+# endif;
 
 sPath = CellGetS('00-ControlPanel', 'SourceFileLocation', 'String' );
-
-
 sCubeSource = '20-2DDS-AHM';
 sCubeDestination = '20-2DDS-AHM';
+sCubeLog = '00-ValidationLogging';
+sCubeCPanel = '00-ControlPanel';
 sFileName = pFileName;
+sDDS = 'DDS';
+sCurrentYear = CellGetS( sCubeCPanel, 'CurrentYear', 'String');
+sCurrentMonth = CellGetS( sCubeCPanel, 'CurrentMonth', 'String' );
 
-
-DatasourceNameForServer = sPath | '\' | sFileName | '.csv';
-
-# sRevision = '1';
 
 nCheckDay = 1;
 nMaxDays = 0;
@@ -26,14 +25,12 @@ nMaxDays = 0;
 WHILE( nCheckDay <= 31 );
     sCheckDay = NumberToString( nCheckDay );
     
-    # nNoDay = CellGetN( '00-CalendarControl', sYear, sMonth, sCheckDay, 'DayNo' );
-    
-    IF( nCheckDay > 0 );
+    if( nCheckDay > 0 );
         nMaxDays = nCheckDay;
         nCheckDay = nCheckDay + 1;  
     ELSE;
         nCheckDay = 32;             
-    ENDIF;
+    endif;
     
 END;
 
@@ -48,68 +45,204 @@ sDestinationSubsetName = 'zD_' | sProcessName | '_' | sUser;
 ## Delete Previous Data
 ## Set up View Name and Subset for Zero Out
 sCubeName = sCubeDestination;
-If( ViewExists( sCubeName, sDestinationViewName) <> 0);
+if( ViewExists( sCubeName, sDestinationViewName) <> 0);
      ViewDestroy( sCubeName, sDestinationViewName);
-EndIf;
+endif;
 ViewCreate( sCubeName, sDestinationViewName, 1);
 
 nDimensionIndex = 1;
 While( TabDim( sCubeName, nDimensionIndex) @<>'');
      sDimensionName = TabDim( sCubeName, nDimensionIndex);
-     If(SubsetExists( sDimensionName, sDestinationSubsetName) <> 0);
+     if(SubsetExists( sDimensionName, sDestinationSubsetName) <> 0);
           SubsetDeleteAllElements( sDimensionName, sDestinationSubsetName);
      Else;
           SubsetCreate( sDimensionName, sDestinationSubsetName, 1);
-     EndIf;
+     endif;
 
-     If( sDimensionName @= '' );
+     if( sDimensionName @= '' );
 	 ##No Action
-     ElseIf( sDimensionName @= 'Year' );
-     ElseIf( sDimensionName @= 'Month' );
-     ElseIf( sDimensionName @= 'MainDealer' );
+     elseif( sDimensionName @= 'Year' );
+     elseif( sDimensionName @= 'Month' );
+     elseif( sDimensionName @= 'MainDealer' );
+     elseif( sDimensionName @= 'Revision' );
      Else;
          sMDX = '{TM1FILTERBYLEVEL(TM1SUBSETALL([' | sDimensionName | '].[' | sDimensionName | ']) , 0)}';
          SubsetMDXSet( sDimensionName, sDestinationSubsetName, sMDX );
-     EndIf;
+     endif;
      ViewSubsetAssign( sCubeName, sDestinationViewName, sDimensionName, sDestinationSubsetName);
      nDimensionIndex = nDimensionIndex + 1;
 End;
+
+# error FileFormat
+sExt = SUBST( pFileName, LONG( pFileName ) - 3, 4 );
+IF( sExt @<> '.csv' );
+      # ItemReject( pFileName );
+    ExecuteProcess( 'Admin-ResetValidationLogging',
+	'pValidationTransaction', sDDS,
+	'pYear', sCurrentYear,
+	'pMonth', sCurrentMonth);
+
+            CellPutS( pFileName, sCubeLog, sCurrentYear, sCurrentMonth, pMainDealer, '0',sDDS, 'FileFormat' );
+    ProcessQuit;
+endif;
+
+DatasourceNameForServer = sPath | '\' | pFileName;
 #endregion
 #region Metadata
 
-# if (SubsetElementExists( 'Year', sDestinationSubsetName, vYear ) = 0);
-#     sElementName = vYear;
-#     SubsetElementInsert( 'Year', sDestinationSubsetName, sElementName, 1);
-# endif;
 
-# if (SubsetElementExists( 'Month', sDestinationSubsetName, vMonth ) = 0);
-#     sElementName = vMonth;
-#     SubsetElementInsert( 'Month', sDestinationSubsetName, sElementName, 1);
-# endif;
+sYear = NumberToString( vYear );
+nMonth = StringToNumber( vMonth );
+nSkipRow = 0;
 
-# if (SubsetElementExists( 'MainDealer', sDestinationSubsetName, vMainDealer ) = 0);
-#     sElementName = vMainDealer;
-#     SubsetElementInsert( 'MainDealer', sDestinationSubsetName, sElementName, 1);
-# endif;
+if( nRow = 1);
+    if( vYear <> 0 % sYear @<> '' % vYear >= 1990 % vYear <= 2999 % LONG(sYear) <= 4 % DIMIX( 'Year', sYear ) <> 0 &
+    vMonth @<> '' % vMonth @<> '0' % DIMIX('Month', vMonth) <> 0 % nMonth <> 0
+);
 
-nYearIndex = SubsetElementGetIndex('Year', sDestinationSubsetName, vYear, 1);
-IF( nYearIndex = 0 );
-    SubsetElementInsert( 'Year', sDestinationSubsetName, vYear, 1);
-ENDIF;
+  ExecuteProcess( 'Admin-ResetValidationLogging',
+	'pValidationTransaction', sDDS,
+	'pYear', sYear,
+	'pMonth', vMonth );
 
+endif;
+nRow = nRow + 1;
+endif;
+
+    
+sLogYearTarget = sYear;
+sLogMonthTarget = vMonth;
+
+if (vMainDealer @= '' % vMainDealer @= '0' % DIMIX('MainDealer', vMainDealer) = 0); 
+    sMD = pMainDealer;
+else;
+    sMD = vMainDealer;
+endif;
+
+# error Year
+if( vYear = 0 % sYear @= '' );
+    sCurrLogYear = CellGetS( sCubeLog, sCurrentYear, sCurrentMonth, sMD, vRevision, sDDS, 'YearFormat' );
+    if( sCurrLogYear @= '' );
+        CellPutS( 'null', sCubeLog, sCurrentYear, sCurrentMonth, sMD,vRevision, sDDS, 'YearFormat' );
+    elseif( SCAN( 'null',sCurrLogYear) = 0);
+        CellPutS( sCurrLogYear | ',' | 'null', sCubeLog, sCurrentYear, sCurrentMonth, sMD, vRevision, sDDS, 'YearFormat');
+    endif;
+    nSkipRow = 1;
+    sLogYearTarget = sCurrentYear;
+elseif( vYear < 1990 % vYear > 2999 % LONG( sYear ) > 4);
+    sCurrLogYear = CellGetS( sCubeLog, sCurrentYear, sCurrentMonth, sMD,vRevision, sDDS, 'YearFormat' );
+    if( sCurrLogYear @= '' );
+        CellPutS( sYear, sCubeLog, sCurrentYear, sCurrentMonth, sMD, vRevision, sDDS, 'YearFormat' );
+    elseif( SCAN( sYear, sCurrLogYear ) = 0 );
+        CellPutS( sCurrLogYear | ', ' | sYear, sCubeLog, sCurrentYear, sCurrentMonth, sMD, vRevision, sDDS, 'YearFormat' );
+    endif;
+    nSkipRow = 1;
+    sLogYearTarget = sCurrentYear;
+endif;
+
+# error Month
+if( vMonth @= '' % vMonth @= '0' );
+    sCurrLogMonth = CellGetS( sCubeLog, sCurrentYear, sCurrentMonth, sMD, vRevision, sDDS, 'MonthFormat' );
+    if( sCurrLogMonth @= '' );
+        CellPutS( 'null', sCubeLog, sCurrentYear, sCurrentMonth, sMD, vRevision, sDDS, 'MonthFormat' );
+    elseif( SCAN( 'null',sCurrLogMonth) =0 );
+        CellPutS( sCurrLogMonth | ',' | 'null', sCubeLog, sCurrentYear, sCurrentMonth, sMD, vRevision, sDDS, 'MonthFormat' );
+    endif;
+    nSkipRow = 1;
+    sLogMonthTarget = sCurrentMonth;
+elseif( DIMIX( 'Month', vMonth ) = 0 );
+    sCurrLogMonth = CellGetS( sCubeLog, sCurrentYear, sCurrentMonth, sMD, vRevision, sDDS, 'MonthFormat' );
+    if( sCurrLogMonth @= '' );
+        CellPutS( vMonth, sCubeLog, sCurrentYear, sCurrentMonth, sMD, vRevision, sDDS, 'MonthFormat' );
+    elseif( SCAN( vMonth, sCurrLogMonth ) = 0 );
+        CellPutS( sCurrLogMonth | ', ' | vMonth, sCubeLog, sCurrentYear, sCurrentMonth, sMD, vRevision, sDDS, 'MonthFormat' );
+    endif;
+    nSkipRow = 1;
+    sLogMonthTarget = sCurrentMonth;
+endif;
+
+# error MainDealer
+if( vMainDealer @= '' % vMainDealer @= '0' );
+    sCurrLogMD = CellGetS( sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'MainDealer' );
+    if( sCurrLogMD @= '');
+        CellPutS( 'null', sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'MainDealer' );
+        elseif( SCAN( 'null',sCurrLogMD) = 0 );
+        CellPutS( sCurrLogMD | ',' | 'null', sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'MainDealer');
+        endif;
+    nSkipRow = 1;
+elseif( DIMIX( 'MainDealer', vMainDealer ) = 0 );
+     sCurrLogMD = CellGetS( sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'MainDealer' );
+    if( sCurrLogMD @= '');
+        CellPutS( vMainDealer, sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'MainDealer' );
+        elseif( SCAN( vMainDealer, sCurrLogMD) = 0 );
+        CellPutS( sCurrLogMD | ',' | vMainDealer, sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'MainDealer');
+        endif;
+    nSkipRow = 1;
+endif;
+
+# error Type
+if( vType @= '' % vType @= '0' );
+    sCurrLogType = CellGetS( sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'Type' );
+    if( sCurrLogType @= '');
+        CellPutS( 'null', sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'Type' );
+        elseif( SCAN( 'null', sCurrLogType ) = 0 );
+        CellPutS( sCurrLogType | ',' | 'null', sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'Type' );
+        endif;
+    nSkipRow = 1;
+elseif( DIMIX( 'Type', vType ) = 0 );
+     sCurrLogType = CellGetS( sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'Type' );
+    if( sCurrLogType @= '');
+        CellPutS( vType, sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'Type' );
+        elseif( SCAN( vType, sCurrLogType) = 0 );
+        CellPutS( sCurrLogType | ',' | vType, sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'Type' );
+        endif;
+    nSkipRow = 1;
+endif;
+
+# error Color
+if( vColor @= '' % vColor @= '0' );
+    sCurrLogColor = CellGetS( sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'Color' );
+    if( sCurrLogColor @= '');
+        CellPutS( 'null', sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'Color' );
+        elseif( SCAN( 'null', sCurrLogColor) = 0 );
+        CellPutS( sCurrLogColor | ',' | 'null', sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'Color' );
+        endif;
+    nSkipRow = 1;
+elseif( DIMIX( 'Color', vColor ) = 0 );
+     sCurrLogColor = CellGetS( sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'Color' );
+    if( sCurrLogColor @= '');
+        CellPutS( vColor, sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'Color' );
+        elseif( SCAN( vColor, sCurrLogColor) = 0 );
+        CellPutS( sCurrLogColor | ',' | vColor, sCubeLog, sLogYearTarget, sLogMonthTarget, sMD, vRevision, sDDS, 'Color' );
+        endif;
+    nSkipRow = 1;
+endif;
+
+if( nSkipRow = 1 );
+ItemSkip;
+endif;
+
+nYearIndex = SubsetElementGetIndex('Year', sDestinationSubsetName, sYear, 1);
+if( nYearIndex = 0 );
+    SubsetElementInsert( 'Year', sDestinationSubsetName, sYear, 1);
+endif;
 
 nMonthIndex = SubsetElementGetIndex('Month', sDestinationSubsetName, vMonth, 1);
-IF( nMonthIndex = 0 );
+if( nMonthIndex = 0 );
     SubsetElementInsert( 'Month', sDestinationSubsetName, vMonth, 1);
-ENDIF;
+endif;
 
 nMDIndex = SubsetElementGetIndex('MainDealer', sDestinationSubsetName, vMainDealer, 1);
-IF( nMDIndex = 0 );
+if( nMDIndex = 0 );
     SubsetElementInsert( 'MainDealer', sDestinationSubsetName, vMainDealer, 1);
-ENDIF;
+endif;
+
+nRevisionIndex = SubsetElementGetIndex('Revision', sDestinationSubsetName, vRevision, 1);
+if( nRevisionIndex = 0 );
+    SubsetElementInsert( 'Revision', sDestinationSubsetName, vRevision, 1);
+endif;
 #endregion
 #region Data
-
 
 # View Zero Out
 if (nRow = 1); 
@@ -134,23 +267,38 @@ if( sType @= '' );
     sType = vType;
 endif;
 
-WHILE( nDayCount <= nMaxDays );
+sYear = NumberToString( vYear );
+# sMonth = NumberToString( vMonth );
+
+while( nDayCount <= nMaxDays );
     sDay = NumberToString( nDayCount );
     sVar = 'v' | sDay;
 
     nValue = StringToNumber( Expand( '%' | sVar | '%' ) );
-    nDayNo = CellGetN( '00-CalendarControl', vYear, vMonth, sDay, 'DayNo' );
+    nDayNo = CellGetN( '00-CalendarControl', sYear, vMonth, sDay, 'DayNo' );
 
-    IF (nDayNo = 0); 
+    if (nDayNo = 0); 
         ItemSkip;
-    ENDIF;
-    
-    IF( nValue <> 0 );
+    endif;
+
+# if(nRow = 1);
+    if( nValue < 0 );
+        sCurrLogDay = CellGetS( sCubeLog, sYear, vMonth, vMainDealer, vRevision, sDDS, 'ValueMinus' );
+        if( sCurrLogDay @= '' );
+            CellPutS( sDay, sCubeLog, sYear, vMonth, vMainDealer, vRevision, sDDS, 'ValueMinus' );
+        elseif( SCAN( sDay, sCurrLogDay ) = 0 );
+            CellPutS( sCurrLogDay | ', ' | sDay, sCubeLog, sYear, vMonth, vMainDealer, vRevision, sDDS, 'ValueMinus' );
+        # endif;
+    endif;
+# nRow = nRow +1;
+endif;
+
+    if( nValue > 0 );
         # Day
-            IF(CellIsUpdateable( sCubeDestination, vYear, vMonth, sDay, vMainDealer, vRevision, sSeries, vColor, sType, vMeasure ) <> 0);
-                CellPutN( nValue, sCubeDestination, vYear, vMonth, sDay, vMainDealer, vRevision, sSeries, vColor, sType, vMeasure );
-            ENDIF;
-    ENDIF;
+            if(CellIsUpdateable( sCubeDestination, sYear, vMonth, sDay, vMainDealer, vRevision, sSeries, vColor, sType,sDDS) <> 0);
+                CellIncrementN( nValue, sCubeDestination, sYear, vMonth, sDay, vMainDealer, vRevision, sSeries, vColor, sType,sDDS);
+            endif;
+    endif;
     nDayCount = nDayCount + 1;
 
 END;

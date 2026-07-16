@@ -1,0 +1,95 @@
+{
+	"@type":"Subset",
+	"Name":"MeasureDailyDistribution",
+	"Alias":"DisplayName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('Intr H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('StockMD H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('MDDays H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('StockD H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('DDays H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('Sales H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('DailySales H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('MarketStock H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('MarketDays H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('TotalStock H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('TotalDays H-1')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('Intr')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('Indent')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('ReadyToDist')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('% Dist(Override)')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('% Dist(Final)')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('DistMD')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('OLStockMD')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('ContrStockMD %')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('MDDays')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('OLStockD')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('ContrStockD%')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('DDays')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('TargetSales')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('DailySales')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('MarketStock')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('MarketDays')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('TotalStock')"
+		},
+		{
+			"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')/Elements('TotalDays')"
+		}
+	]
+}

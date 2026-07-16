@@ -12,8 +12,7 @@
 			"[Day].[Day]" : "Alias Name",
 			"[Kabupaten].[Kabupaten]" : "KabupatenCodeName",
 			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
-			"[MeasureSalesTarget].[MeasureSalesTarget]" : "MEMBER_NAME",
-			"[Version].[Version]" : "MEMBER_NAME"
+			"[MeasureSalesTarget].[MeasureSalesTarget]" : "MEMBER_NAME"
 		},
 		"ContextSets" : 
 		{

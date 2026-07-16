@@ -159,6 +159,10 @@ nSalesPrevMo2 = CellGetN( sCubeSource, vVersion, sMoPrev2YYYY, sMoPrev2MM, vDay,
 nSalesPrevMo3 = CellGetN( sCubeSource, vVersion, sMoPrev3YYYY, sMoPrev3MM, vDay, vMainDealer, vKabupaten, vSeries, vType, vColor, vDealer, sMeasureFrom);
 nSalesPrev = nSalesPrevMo1 + nSalesPrevMo2 + nSalesPrevMo3;
 
+
+
+
+
 # Convert to Standard Unit, Target only Standard Unit
 sType = CellGetS( '}ElementAttributes_Type', vType, 'UnitVariantStandar' );
 
@@ -166,6 +170,7 @@ IF( sType @= '' );
     sType = vType;
 ENDIF;
 
+TextOutput( 'Calc3M.txt', sVersionTo, pYear, pMonth, 'NoDay', vMainDealer, vKabupaten,vSeries, sType, vColor, vDealer, sMeasureTo, NumberToString( nSalesPrev ) );
 
 if (CellIsUpdateable( sCubeDestination, sVersionTo, pYear, pMonth, 'NoDay', vMainDealer, vKabupaten,vSeries, sType, vColor, vDealer, sMeasureTo) <> 0); 
     CellPutN(nSalesPrev, sCubeDestination, sVersionTo, pYear, pMonth, 'NoDay', vMainDealer, vKabupaten,vSeries, sType, vColor, vDealer, sMeasureTo); 

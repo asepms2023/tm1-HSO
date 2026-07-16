@@ -266,7 +266,9 @@ IF(
 ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DistFinal%'] = 
   IF( DB( '20-3MonthlyDistributionSeries', !Version, !Year, !Month, !MainDealer, !Series, 'DistOverride%') > 0, 
   DB( '20-3MonthlyDistributionSeries', !Version, !Year, !Month, !MainDealer, !Series, 'DistOverride%'),
-  DB( '02-AssumptionByMD', !Year, !Month, !MainDealer, 'Fulfillment%'));
+  # DB( '02-AssumptionByMD', !Year, !Month, !MainDealer, 'Fulfillment%'));
+  DB( '20-RekapPerSeries',  !Version, !Year, !Month, !MainDealer, !Series, 'DistFinalMD%'));
+
 
 # Rule 252 - Dist Override% - No Feeder
 ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DistOverride%'] = C: 0;

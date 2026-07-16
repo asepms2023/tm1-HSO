@@ -1,0 +1,12 @@
+{
+	"@type":"Process",
+	"Name":"Admin-Run.py",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Admin-Run.py.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[]
+}

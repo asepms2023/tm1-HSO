@@ -1,0 +1,30 @@
+#region Prolog
+
+nCurrentYear = CellGetN( '00-ControlPanel', 'YearsToKeepData', 'Numeric' );
+
+if ( nCurrentYear <> 0 );
+    nCutOffYear = nCurrentYear - 2;
+else;
+    nCutOffYear = 0;
+endif;
+#endregion
+#region Metadata
+
+# if ( nCurrentYear <> 0 );
+#     nElementYear = StringToNumber( vYear );
+#     if ( nElementYear < nCutOffYear );
+#         DimensionElementDelete( 'zYear', vYear );
+#     endif;
+# endif;
+
+if ( nCurrentYear <> 0 );
+    nElementYear = StringToNumber( vYear );
+    if ( nElementYear < nCutOffYear );
+        if ( DimensionElementExists( 'Year', vYear ) = 1 );
+            DimensionElementDelete( 'Year', vYear );
+        endif;
+    endif;
+endif;
+
+
+#endregion

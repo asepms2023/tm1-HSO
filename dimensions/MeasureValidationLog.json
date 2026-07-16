@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureValidationLog",
+	"Hierarchies@Code.links":
+	[
+		"MeasureValidationLog.hierarchies/MeasureValidationLog.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureValidationLog')/Hierarchies('MeasureValidationLog')"
+	}
+}

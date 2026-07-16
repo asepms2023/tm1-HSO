@@ -1,16 +1,18 @@
 #region Prolog
 
-
 sPathFrom = CellGetS('00-ControlPanel', 'SourceFileLocation', 'String');
 sPathTo = CellGetS('00-ControlPanel', 'DataUploadedFolderLocation', 'String');
 
-nResult = ExecuteProcess('LoadData-DDS-AHM', 'pFileName', pFileName);
+nResult = ExecuteProcess( 'LoadData-DDS-AHM',
+	'pMainDealer', pMainDealer,
+	'pFileName', pFileName );
+
 
 IF(nResult = ProcessExitNormal());
     ExecuteProcess('LoadData-RenameMoveFileUploaded', 
         'pPathFrom', sPathFrom, 
         'pPathTo', sPathTo, 
-        'pFileName', pFileName | '.csv'
+        'pFileName', pFileName
     );
 ENDIF;
 #endregion

@@ -267,7 +267,9 @@ IF(
 ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DistFinal%'] = 
   IF( DB( '20-5MonthlyDistributionTypeColor', !Version, !Year, !Month, !MainDealer, !Series,!Color,!Type, 'DistOverride%') > 0, 
   DB( '20-5MonthlyDistributionTypeColor', !Version, !Year, !Month, !MainDealer, !Series,!Color,!Type,'DistOverride%'),
-  DB( '02-AssumptionByMD', !Year, !Month, !MainDealer, 'Fulfillment%'));
+  # DB( '02-AssumptionByMD', !Year, !Month, !MainDealer, 'Fulfillment%'));
+  DB( '20-4MonthlyDistributionType', !Version, !Year, !Month, !MainDealer, !Series, !Type, 'DistFinal%' ));
+
 
 # Rule 252 - Dist Override% - No Feeder
 ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DistOverride%'] = C: 0;

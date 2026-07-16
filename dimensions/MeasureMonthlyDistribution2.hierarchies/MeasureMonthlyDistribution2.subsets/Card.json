@@ -39,9 +39,6 @@
 		},
 		{
 			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('StockFinal')"
-		},
-		{
-			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('DaysFinal2')"
 		}
 	]
 }

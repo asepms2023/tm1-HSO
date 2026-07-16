@@ -44,7 +44,10 @@ ExecuteProcess( sProcessName,
 
 # Mark period and maindealer has processed
 sTimeStamp = TIMST( NOW(), '\Y-\m-\d \h:\i', 1 );
-CellPutN( 1, sCubeLogging, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Start', 'Flag' );
-CellPutS( sTimestamp, sCubeLogging, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Start', 'DateTime' );
-CellPutS( sUser, sCubeLogging, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Start', 'User' );
+CellPutN( 1, sCubeLogging, pVersionFrom,pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Start', 'Flag' );
+CellPutS( sTimestamp, sCubeLogging, pVersionFrom,pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Start', 'DateTime' );
+CellPutS( sUser, sCubeLogging, pVersionFrom,pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Start', 'User' );
+CellPutN( 1, sCubeLogging, pVersionTo,pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Start', 'Flag' );
+CellPutS( sTimestamp, sCubeLogging, pVersionTo,pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Start', 'DateTime' );
+CellPutS( sUser, sCubeLogging, pVersionTo,pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Start', 'User' );
 #endregion

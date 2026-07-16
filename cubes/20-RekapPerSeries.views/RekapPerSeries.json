@@ -7,10 +7,7 @@
 	"IsSuppressComputeOnOpen" : false,
 	"Meta" : 
 	{
-		"Aliases" : 
-		{
-			"[MeasureRekapPerSeries].[MeasureRekapPerSeries]" : "MEMBER_NAME"
-		},
+		"Aliases" : {},
 		"ContextSets" : 
 		{
 			"[MainDealer].[MainDealer]" : 
@@ -22,6 +19,11 @@
 			{
 				"IsPublic" : true,
 				"SubsetName" : "Month-L0"
+			},
+			"[Version].[Version]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Version-L0"
 			},
 			"[Year].[Year]" : 
 			{
@@ -35,6 +37,7 @@
 			"[MeasureRekapPerSeries].[MeasureRekapPerSeries]" : false,
 			"[Month].[Month]" : false,
 			"[Series].[Series]" : false,
+			"[Version].[Version]" : false,
 			"[Year].[Year]" : false
 		}
 	},

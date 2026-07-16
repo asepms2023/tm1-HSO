@@ -1,0 +1,30 @@
+#region Prolog
+
+nErr = 0;
+
+sCubeLogging = '00-TransactionLogging';
+sFlag = CellGetN( sCubeLogging, pVersionTo, pYear, pMonth, 'NoDay', pMainDealer, 'MonthlyDistributionTarget', 'Flag' );
+
+
+if ((pReplace @= 'No' % pReplace @= '') & sFlag = 1);
+    nErr = 1;
+    ItemReject( 'Data already posted before, Please Change Replace = Yes to Overwrite.' );
+    ProcessQuit;
+endif;
+
+#endregion
+#region Data
+
+# Run Process Copy Data
+sProcessName = 'Copy-20-MonthlyDistributionFinalVersion';
+sCube = vCubes;
+
+ExecuteProcess( sProcessName,
+	'pMainDealer', pMainDealer,
+	'pYear', pYear,
+	'pMonth', pMonth,
+	'pCubeName', vCubes,
+	'pVersionFrom', pVersionFrom,
+	'pVersionTo', pVersionTo );
+
+#endregion

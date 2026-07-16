@@ -9,7 +9,6 @@
 	{
 		"Aliases" : 
 		{
-			"[GeneralAssumptionItem].[GeneralAssumptionItem]" : "MEMBER_NAME",
 			"[MeasureControlPanel].[MeasureControlPanel]" : "MEMBER_NAME"
 		},
 		"ContextSets" : {},

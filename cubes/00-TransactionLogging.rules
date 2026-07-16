@@ -4,14 +4,24 @@ SKIPCHECK;
   IF( DB( '00-ControlPanel', 'FirstTimePeriod', 'Numeric' ) < NUMBR( !Year | DB( '}ElementAttributes_Month', !Month, 'MonthMM' ))
   , CONTINUE, STET );
 
-['Day':'Day':'NoDay','TransactionRecord':'TransactionRecord':'DailySalesTarget-Start','MeasureTransactionLogging':'MeasureTransactionLogging':'DisplayMessage'] = S:
-  IF( DB( '00-TransactionLogging', !Year, !Month, !Day, !MainDealer, !TransactionRecord, 'Flag' ) = 1
-  , 'Contribution has calculated on ' | DB( '00-TransactionLogging', !Year, !Month, !Day, !MainDealer, !TransactionRecord, 'DateTime' )
+['Version':'Target','Day':'Day':'NoDay','TransactionRecord':'TransactionRecord':'DailySalesTarget-Start','MeasureTransactionLogging':'MeasureTransactionLogging':'DisplayMessage'] = S:
+  IF( DB( '00-TransactionLogging', !Version, !Year, !Month, !Day, !MainDealer, !TransactionRecord, 'Flag' ) = 1
+  , 'Contribution has calculated on ' | DB( '00-TransactionLogging', !Version, !Year, !Month, !Day, !MainDealer, !TransactionRecord, 'DateTime' )
   , 'Contribution not calculated yet' );
 
-['Day':'Day':'NoDay','TransactionRecord':'TransactionRecord':'DailySalesTarget-Final','MeasureTransactionLogging':'MeasureTransactionLogging':'DisplayMessage'] = S:
-  IF( DB( '00-TransactionLogging', !Year, !Month, !Day, !MainDealer, !TransactionRecord, 'Flag' ) = 1
-  , 'Daily Sales Target has submitted on ' | DB( '00-TransactionLogging', !Year, !Month, !Day, !MainDealer, !TransactionRecord, 'DateTime' )
+['Version':'Target','Day':'Day':'NoDay','TransactionRecord':'TransactionRecord':'DailySalesTarget-Final','MeasureTransactionLogging':'MeasureTransactionLogging':'DisplayMessage'] = S:
+  IF( DB( '00-TransactionLogging', !Version, !Year, !Month, !Day, !MainDealer, !TransactionRecord, 'Flag' ) = 1
+  , 'Daily Sales Target has submitted on ' | DB( '00-TransactionLogging', !Version, !Year, !Month, !Day, !MainDealer, !TransactionRecord, 'DateTime' )
+  , 'Daily Sales Target has not submitted yet' );
+
+['Version':'Target','Day':'Day':'NoDay','TransactionRecord':'TransactionRecord':'MonthlyDistributionTarget','MeasureTransactionLogging':'MeasureTransactionLogging':'DisplayMessage'] = S:
+  IF( DB( '00-TransactionLogging', !Version, !Year, !Month, !Day, !MainDealer, !TransactionRecord, 'Flag' ) = 1
+  , 'Contribution has calculated on ' | DB( '00-TransactionLogging', !Version, !Year, !Month, !Day, !MainDealer, !TransactionRecord, 'DateTime' )
+  , 'Contribution not calculated yet' );
+
+['Version':'Target','Day':'Day':'NoDay','TransactionRecord':'TransactionRecord':'MonthlyDistributionTarget','MeasureTransactionLogging':'MeasureTransactionLogging':'DisplayMessage'] = S:
+  IF( DB( '00-TransactionLogging', !Version, !Year, !Month, !Day, !MainDealer, !TransactionRecord, 'Flag' ) = 1
+  , 'Daily Sales Target has submitted on ' | DB( '00-TransactionLogging', !Version, !Year, !Month, !Day, !MainDealer, !TransactionRecord, 'DateTime' )
   , 'Daily Sales Target has not submitted yet' );
 
 

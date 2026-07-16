@@ -8,8 +8,19 @@ sProcessName = GetProcessName();
      sUser = 'Admin';
 # EndIf;
 
-
+sPath = CellGetS( '00-ControlPanelAPI', 'SourceFileLocation', 'String' );
 sSyncCode = 'PR01';
+sName = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'FileNamePrefix' );
+sFileName = sName | '.csv';
+
+# sFileName = 'MasterData_Polreg.csv';
+
+if (sName @= ''); 
+    sFileName = 'MasterData_Polreg.csv';
+else;
+    sFileName = sName | '.csv';
+endif;
+
 sDimPolreg = 'Kabupaten';
 sDimDealer     = 'Dealer';
 sDimMainDealer = 'MainDealer';
@@ -28,6 +39,9 @@ ExecuteProcess( sProcessResetDataLogging,
 
 # Set Cube Logging Off
 CubeSetLogChanges( sCubeMapping, 0 );
+
+# DataSource
+DatasourceNameForServer = sPath | '\' | sFileName;
 #endregion
 #region Metadata
 

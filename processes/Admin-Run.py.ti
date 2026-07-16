@@ -1,0 +1,10 @@
+#region Prolog
+
+sPath = CellGetS('00-ControlPanelAPI', 'SourceTM1pyLocation', 'String');
+sPython       = 'C:\Users\365\AppData\Local\Programs\Python\Python314\python.exe';
+sScript    = sPath | '\run.py';
+
+sCommand   = '"' | sPython | '" "' | sScript | '"';
+
+ExecuteCommand(sCommand, 0);
+#endregion

@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"DDS",
+	"Alias":"MEMBER_NAME",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('ValidationTransaction')/Hierarchies('ValidationTransaction')/Elements('DDS')"
+		}
+	]
+}

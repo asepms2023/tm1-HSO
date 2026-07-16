@@ -6,7 +6,8 @@
 
 # Rule 100 - Display Current Date 
 ['ControlPanelItem':'ControlPanelItem':'CurrentDate','MeasureControlPanel':'MeasureControlPanel':'String'] = S: Today( 1 );
-['ControlPanelItem':'ControlPanelItem':'CurrentDate','MeasureControlPanel':'MeasureControlPanel':'Numeric'] = N: DayNo( DB( '00-ControlPanel', !ControlPanelItem, 'String' ) );
+['ControlPanelItem':'ControlPanelItem':'CurrentDate','MeasureControlPanel':'MeasureControlPanel':'Numeric'] = N: 
+  DayNo( DB( '00-ControlPanel', 'CurrentYear', 'String' ) | '-' | DB('}ElementAttributes_Month',DB( '00-ControlPanel', 'CurrentMonth', 'String' ),'MonthMM') | '-' | DB( '00-ControlPanel', 'CurrentDay', 'String' ));
 
 # Rule 110 - Display Current Year 
 ['ControlPanelItem':'ControlPanelItem':'CurrentYear','MeasureControlPanel':'MeasureControlPanel':'String'] = S: 

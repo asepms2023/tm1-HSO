@@ -59,9 +59,7 @@ FEEDERS;
 
 # Feeder E001 - Rule 150 Cube 20-RekapPerSeries
 ['Day':'Day':'TotalDay','Kabupaten':'Kabupaten':'TotalKabupaten','Type':'Type':'TotalType','Color':'Color':'TotalColor','Dealer':'Dealer':'TotalDealer','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] =>
-  DB( '20-RekapPerSeries',
-      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
-      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series, 'TargetSales' );
+  DB( '20-RekapPerSeries','Target',!Year, !Month, !MainDealer, !Series, 'TargetSales' );
 
 #EndRegion 
 
@@ -69,7 +67,22 @@ FEEDERS;
 
 # Feeder E001 - Rule 170 Cube 30-RekapPerSeriesDaily
 ['Kabupaten':'Kabupaten':'TotalKabupaten','Type':'Type':'TotalType','Color':'Color':'TotalColor','Dealer':'Dealer':'TotalDealer','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] => 
-  DB( '30-RekapPerSeriesDaily', !Year, !Month, !Day, !MainDealer, !Series, 'TargetSalesToday');
+  DB( '30-RekapPerSeriesDaily', !Version,!Year, !Month, !Day, !MainDealer, !Series, 'TargetSalesToday');
 
 #EndRegion
+
+#Region External Cube 30-3DailyDistributionSeries
+
+#Feeder E001 - Rule 150 30-3DailyDistributionSeries
+['Kabupaten':'Kabupaten':'TotalKabupaten','Type':'Type':'TotalType','Color':'Color':'TotalColor','Dealer':'Dealer':'TotalDealer','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] =>
+  DB( '30-3DailyDistributionSeries', 'Target', 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 MMM' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 DD' ), !MainDealer, !Series, '10', 'Sales H-1' );
+
+#Feeder E002 - Rule 300 30-3DailyDistributionSeries
+['Kabupaten':'Kabupaten':'TotalKabupaten','Type':'Type':'TotalType','Color':'Color':'TotalColor','Dealer':'Dealer':'TotalDealer','MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] =>
+  DB( '30-3DailyDistributionSeries', 'Target', !Year, !Month, !Day, !MainDealer, !Series, '10', 'TargetSales');
+
+#endregion
 

@@ -10,7 +10,8 @@ SKIPCHECK;
 ['MeasureSalesTarget':'MeasureSalesTarget':'SalesTarget'] = N: IF( DB( '00-CalendarControl', !Year, !Month, !Day, 'DayNo' ) = 0, 0, CONTINUE );
 ['MeasureSalesTarget':'MeasureSalesTarget':'Contribution%'] = N: IF( ELISANC( 'Day', 'TotalDay', !Day) <> 0, 0, CONTINUE );
 ['MeasureSalesTarget':'MeasureSalesTarget':'ContrOverride%'] = N: IF( ELISANC( 'Day', 'TotalDay', !Day) <> 0, 0, CONTINUE );
-['MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%'] = N: IF( ELISANC( 'Day', 'TotalDay', !Day) <> 0, 0, CONTINUE );
+# ['MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%'] = N: IF( ELISANC( 'Day', 'TotalDay', !Day) <> 0, 0, CONTINUE );
+# ['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%'] = IF( !Kabupaten @= 'TotalKabupaten' & !Series @= 'TotalSeries', 0, CONTINUE );
 ['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'FlagDay'] = N: STET;
 #EndRegion
 
@@ -40,10 +41,9 @@ SKIPCHECK;
 ['MeasureSalesTarget':'MeasureSalesTarget':'ContrOverride%'] = N:
   IF( DB( '01-MappingCatalogue', !MainDealer, !Series, !Type, 'Color':'TotalColor', 'Mapping' ) = 0, 0, CONTINUE );
 
-# Rule 903 - Mapping - No Feeder
-['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Mapping'] =
-  IF( DB( '10-3SalesTargetSeries', !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten, !Series, 'ContrFinal%' ) > 0 &
-  DB( '01-MappingCatalogue', !MainDealer, !Series, !Type, 'Color':'TotalColor', 'Mapping' ) <> 0, 1, CONTINUE );
+# Rule 122 - ContrFinal% For Submit Final - No Feeder
+['Day':'Day':'TotalDay','MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%'] =
+  DB( '10-4SalesTargetType', !Version, !Year, !Month, 'NoDay', !MainDealer, !Kabupaten, !Series, !Type, 'ContrFinal%' );
 
 #EndRegion Contr
 
@@ -56,13 +56,25 @@ SKIPCHECK;
   & DB( '00-CalendarControl', !Year, !Month, !Day, 'Day' ) = 2
   , 2, CONTINUE );
 
-# Rule 901 - Flag Contribution % less than 100% - No Feeder
+# Rule 901 - Flag Contribution <> 100% - No Feeder
 ['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Control'] = 
   IF( DB( '10-4SalesTargetType', !Version, !Year, !Month, 'NoDay', !MainDealer, !Kabupaten, !Series, !Type, 'ContrFinal%'  ) = 0, STET, CONTINUE );
 
-# Rule 902 - Flag Contribution % less than 100% - No Feeder
+# Rule 902 - Flag Contribution <> 100% - No Feeder
 ['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Control'] = 
   IF(ROUNDP( DB( '10-4SalesTargetType', !Version, !Year, !Month, 'NoDay', !MainDealer, !Kabupaten, !Series, 'Type':'TotalType', 'ContrFinal%') , 4 ) <> 1, 1, CONTINUE );
+
+# Rule 903 - Control for Submit Final - No Feeder
+['Day':'Day':'TotalDay','MeasureSalesTarget':'MeasureSalesTarget':'Control'] =
+  IF( DB( '10-4SalesTargetType', !Version, !Year, !Month, 'NoDay', !MainDealer, !Kabupaten, !Series, !Type, 'Control' ) = 1, 3,CONTINUE );
+
+
+# Rule 904 - Mapping - No Feeder
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Mapping'] =
+  IF( DB( '10-3SalesTargetSeries', !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten, !Series, 'ContrFinal%' ) > 0 &
+  DB( '01-MappingCatalogue', !MainDealer, !Series, !Type, 'Color':'TotalColor', 'Mapping' ) <> 0, 1, CONTINUE );
+
+
 
 #EndRegion
 
@@ -90,7 +102,7 @@ FEEDERS;
 ['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'ContrOverride%'] => ['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'ContrFinal%'];
 
 # Feeder 101 - Feeds Rule 101
-['MeasureSalesTarget':'MeasureSalesTarget':'Contribution%'] =>
+['Day':'Day':'NoDay','MeasureSalesTarget':'MeasureSalesTarget':'Contribution%'] =>
   DB( IF( DB('10-4SalesTargetType', !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten, !Series, !Type, 'ContrOverride%') = 0, '10-4SalesTargetType',''),
       !Version, !Year, !Month, !Day, !MainDealer, !Kabupaten,!Series, !Type, 'ContrFinal%' );
 

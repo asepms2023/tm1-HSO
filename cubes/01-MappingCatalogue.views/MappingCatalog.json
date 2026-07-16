@@ -9,8 +9,7 @@
 	{
 		"Aliases" : 
 		{
-			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
-			"[MeasureMappingCatalogue].[MeasureMappingCatalogue]" : "MEMBER_NAME"
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName"
 		},
 		"ContextSets" : 
 		{

@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"ValidationTransaction",
+	"Hierarchies@Code.links":
+	[
+		"ValidationTransaction.hierarchies/ValidationTransaction.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('ValidationTransaction')/Hierarchies('ValidationTransaction')"
+	}
+}

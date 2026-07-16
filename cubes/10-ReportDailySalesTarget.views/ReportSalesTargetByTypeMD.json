@@ -32,7 +32,7 @@
 			"[MainDealer].[MainDealer]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "MainDealerCodeName-L0"
+				"SubsetName" : "MainDealerCodeNameReguler-L0"
 			},
 			"[MeasureSalesTarget].[MeasureSalesTarget]" : 
 			{

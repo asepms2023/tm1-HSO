@@ -86,18 +86,18 @@ FEEDERS;
 #       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
 #       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series, 'PC-AHM' );
 
-['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
-  DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'PC-AHM' );
+# ['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyDistributed'] =>
+#   DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'PC-AHM' );
 
 # Feed E002 - Rule 120,121,122 Cube 20-RekapPerSeries
 ['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
-  DB( '20-RekapPerSeries', 
+  DB( '20-RekapPerSeries', 'Target',
       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series, 'Intr M-1' );
 
-# Feed E003 - Rule 140, 141, 142 Cube 20-RekapPerSeries
-['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
-  DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'OLIntr' );
+# # Feed E003 - Rule 140, 141, 142 Cube 20-RekapPerSeries
+# ['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
+#   DB( '20-RekapPerSeries', !Year, !Month, !MainDealer, !Series, 'OLIntr' );
 
 #EndRegion
 
@@ -105,9 +105,10 @@ FEEDERS;
 
 # Feed E001 - Rule 120 Cube 30-RekapPerSeriesDaily
 ['Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockAHM':'MeasureStockAHM':'QtyInTransit'] =>
-  DB( '30-RekapPerSeriesDaily', 
+  DB( '30-RekapPerSeriesDaily', 'Target',
       DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 YYYY' ), 
       DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 MMM' ), 
       DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 DD' ), !MainDealer, !Series, 'Intr H-1' );
 
+#endregion
 

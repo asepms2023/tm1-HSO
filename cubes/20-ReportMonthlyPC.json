@@ -37,10 +37,14 @@
 	"Rules@Code.link":"20-ReportMonthlyPC.rules",
 	"Views@Code.links":
 	[
-		"20-ReportMonthlyPC.views/ReportMonthlyPC-ByDealer.json",
-		"20-ReportMonthlyPC.views/ReportMonthlyPC-ByGroupDealer.json",
-		"20-ReportMonthlyPC.views/ReportMonthlyPC-ByKabupaten.json",
-		"20-ReportMonthlyPC.views/ReportMonthlyPC-ByMainDealer.json",
+		"20-ReportMonthlyPC.views/Dealer-ReportMonthlyPC-ByDealer.json",
+		"20-ReportMonthlyPC.views/Dealer-ReportMonthlyPC-ByGroupDealer.json",
+		"20-ReportMonthlyPC.views/District-ReportMonthlyPC-ByDealer.json",
+		"20-ReportMonthlyPC.views/District-ReportMonthlyPC-ByGroupDealer.json",
+		"20-ReportMonthlyPC.views/District-ReportMonthlyPC-ByKabupaten.json",
+		"20-ReportMonthlyPC.views/Series-ReportMonthlyPC-ByColor.json",
+		"20-ReportMonthlyPC.views/Series-ReportMonthlyPC-BySeries.json",
+		"20-ReportMonthlyPC.views/Series-ReportMonthlyPC-ByType.json",
 		"20-ReportMonthlyPC.views/zAS-ReportMonthlyPC-ByKabupaten.json",
 		"20-ReportMonthlyPC.views/zEH-ReportMonthlyPC-ByKabupaten.json"
 	]

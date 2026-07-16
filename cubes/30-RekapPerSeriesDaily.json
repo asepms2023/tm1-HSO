@@ -4,6 +4,9 @@
 	"Dimensions":
 	[
 		{
+			"@id":"Dimensions('Version')"
+		},
+		{
 			"@id":"Dimensions('Year')"
 		},
 		{

@@ -28,7 +28,7 @@
 			"[MainDealer].[MainDealer]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "MainDealerCodeName-L0"
+				"SubsetName" : "MainDealerCodeNameReguler-L0"
 			},
 			"[MeasureSalesTarget].[MeasureSalesTarget]" : 
 			{
@@ -48,7 +48,7 @@
 			"[Type].[Type]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "TypeByMD"
+				"SubsetName" : "TypeStandardByMD"
 			},
 			"[Version].[Version]" : 
 			{

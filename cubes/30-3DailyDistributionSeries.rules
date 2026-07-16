@@ -1,0 +1,262 @@
+SKIPCHECK;
+
+#Region Rule Default
+
+#Rule 010 - Allow Calculation only for mapped Catalouge
+[] = IF( 
+  DB( '01-MappingCatalogue', !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Mapping' ) = 0, 0, CONTINUE);
+
+#Rule 020 - Limit Day
+[] = IF (DB( '00-CalendarControl', !Year, !Month, !Day, 'DayNo' ) = 0,0,CONTINUE);
+
+# #EndRegion
+
+# #Rule 100 - Calc Intr H-1 - Feeder E001 Cube 20-2DDS-AHM
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'Intr H-1'] = N: IF(
+#   DB( '20-2DDS-AHM', 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 YYYY' ), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 MMM'), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 DD'), !MainDealer, '0', !Series, 'Color':'TotalColor', 'Type':'TotalType', 'InTransit') <> 0 &
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @= 'Malam',
+#    DB( '20-2DDS-AHM', 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 YYYY' ), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 MMM'), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 DD'), !MainDealer, '0', !Series, 'Color':'TotalColor', 'Type':'TotalType', 'InTransit'), 
+#   CONTINUE);
+
+# #Region Stock MD
+# #Rule 110 - Calc Stock MD H-1- Feeder E001 Cube 01-StockMD
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'StockMD H-1'] = N: IF(
+#   DB( '01-StockMD', 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 YYYY' ), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 MMM'), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 DD'), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyOnHandMD') <> 0 &
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @= 'Malam',
+#  DB( '01-StockMD', 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 YYYY' ), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 MMM' ), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 DD'), !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyOnHandMD'),
+#   CONTINUE);
+
+# #Rule 111 - Calc Stock MD - Feeder E001 Cube 01-StockMD
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'StockMD'] = N: IF(
+#   DB( '01-StockMD', !Year, !Month, !Day, !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyOnHandMD' ) <> 0 &
+#  DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @='Pagi',
+#   DB( '01-StockMD', !Year, !Month, !Day, !MainDealer, !Series, 'Type':'TotalType', 'Color':'TotalColor', 'QtyOnHandMD'),
+#   CONTINUE);
+
+# #EndRegion
+
+# #Rule 120 - Calc MDDays H-1 - Feeder 100
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'MDDays H-1'] = N: IF( 
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @= 'Malam',
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'StockMD H-1'] \ ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales H-1'],
+#   CONTINUE );
+
+# #Region StockD
+# #Rule 130 - Calc StockD H-1 - Feeder E001 Cube 01-StockDealer
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'StockD H-1'] = N: IF( 
+#   DB( '01-StockDealer', 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 YYYY'), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 MMM'), 
+#      DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 DD'), !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'QtyOnHand' ) <> 0 &
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @= 'Malam',
+#  DB( '01-StockDealer', 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 YYYY'), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 MMM'), 
+#      DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 DD'), !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'QtyOnHand'),
+#   CONTINUE);
+
+# #Rule 131 - Calc StockD - Feeder E001 Cube 01-StockDealer
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'StockD'] = N: IF( 
+#   DB( '01-StockDealer', !Year, !Month, !Day, !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'QtyOnHand' ) <> 0 &
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @='Pagi',
+#  DB( '01-StockDealer', !Year, !Month, !Day, !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'QtyOnHand'),
+#   CONTINUE);
+
+# #EndRegion
+
+# #Rule 140 - Calc DDays H-1 - Feeder 100
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'DDays H-1'] = N: IF( 
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @= 'Malam',
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'StockD H-1'] \ ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales H-1'],
+#   CONTINUE);
+
+# #Region Sales
+# #Rule 150 - Calc Sales H-1 - Feeder E001 Cube 10-ReportSalesTarget
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'Sales H-1'] = N: IF( 
+#   DB( '10-ReportDailySalesTarget', 'Target', 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 YYYY'), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 MMM'), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 DD'), !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'SalesTarget') <>0 &
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @= 'Malam',
+#   DB( '10-ReportDailySalesTarget', 'Target', 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 YYYY'), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 MMM'), 
+#       DB( '00-CalendarControl', !Year, !Month, !Day, 'H-1 DD'), !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'SalesTarget'),
+#   CONTINUE);
+
+# #Rule 151 - Calc Sales - Feeder E002 Cube 10-ReportSalesTarget
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'Sales'] = N: IF( 
+#   DB( '10-ReportDailySalesTarget', 'Target', !Year, !Month, !Day, !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'SalesTarget') <>0 &
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @= 'Pagi',
+#   DB( '10-ReportDailySalesTarget', 'Target', !Year, !Month, !Day, !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'SalesTarget'),
+#   CONTINUE);
+
+# #EndRegion
+
+# #Rule 160 - Calc Daily Sales H-1 - Feeder 101
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales H-1'] = N:IF( 
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @= 'Malam',
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'Sales H-1'] \ 
+#   19, CONTINUE);
+#   #DB( '01-Workdays', !Year, !Month, 'WorkingDays');
+
+
+# #Rule 170 - Calc MarketDays H-1 - Feeder 102
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'MarketDays H-1'] = N: IF( 
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @= 'Malam',
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'MarketStock H-1'] \ ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales H-1'],
+#   CONTINUE);
+
+# #Rule 180 - Calc TotalDays H-1 - Feeder 103
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'TotalDays H-1'] = N:
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'TotalStock H-1'] \ ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales H-1'];
+
+# #Rule 190 - Calc Intr - Feeder E002 Cube 20-2DDS-AHM
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'Intr'] = N: DB( '20-2DDS-AHM', !Year, !Month, !Day, !MainDealer, '0', !Series, 'Color':'TotalColor', 'Type':'TotalType', 'InTransit');
+
+# #Rule 200 - Calc Indent - Feeder E001 Cube 01-Distribusi&IndentMD
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'Indent'] = N:
+#  DB( '01-Distribusi&IndentMD', !Year, !Month, 'NoDay', !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'QtyIndentDealer');
+
+# #Rule 210 - Calc ReadyToDist - Feeder 103
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'ReadyToDist'] = N: IF( 
+#   DB( '30-3DailyDistributionSeries', 'Target', !Year, !Month, !Day, !MainDealer, !Series, !BagiBarang, 'MeasureDailyDistribution':'ReadyToDist (Calc)' ) < 0,0,
+#    DB( '30-3DailyDistributionSeries', 'Target', !Year, !Month, !Day, !MainDealer, !Series, !BagiBarang, 'MeasureDailyDistribution':'ReadyToDist (Calc)' ));
+
+# #Rule 220 - Calc %Dist(Final) - No Feeder
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'% Dist(Final)'] = N: IF( 
+#   DB( '30-3DailyDistributionSeries', !Version, !Year, !Month, !Day, !MainDealer, !Series, !BagiBarang, '% Dist(Override)' ) <0,0,CONTINUE );
+
+# #Rule 230 - Calc %Dist(Final) - Feeder 104-105
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'% Dist(Final)'] = N: IF( 
+#   DB( '30-3DailyDistributionSeries', !Version, !Year, !Month, !Day, !MainDealer, !Series, !BagiBarang, '% Dist(Override)' ) > 0,
+#   DB( '30-3DailyDistributionSeries', !Version, !Year, !Month, !Day, !MainDealer, !Series, !BagiBarang, '% Dist(Override)' ), 
+#   DB('30-RekapPerSeriesDaily', !Year, !Month, !Day, !MainDealer, !Series, 'DistFinalMD%') );
+
+# #Rule 240 - Calc DistMD - Feeder 103
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'DistMD'] = N:
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'ReadyToDist'] * ['MeasureDailyDistribution':'MeasureDailyDistribution':'% Dist(Final)'];
+
+# #Rule 250 - Calc OLStockMD - Feeder 106
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'OLStockMD'] = N: IF( 
+#   DB( '30-3DailyDistributionSeries', !Version, !Year, !Month, !Day, !MainDealer, !Series, !BagiBarang, 'MeasureDailyDistribution':'OLStockMD(Calc)' )<0,0,
+#   DB( '30-3DailyDistributionSeries', !Version, !Year, !Month, !Day, !MainDealer, !Series, !BagiBarang, 'MeasureDailyDistribution':'OLStockMD(Calc)' ));
+
+# #Rule 260 - Calc ContrStockMD% - Feeder 106
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'ContrStockMD %'] = N:
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'OLStockMD'] \ ['MeasureDailyDistribution':'MeasureDailyDistribution':'MarketStock'];
+
+# #Region MDDays
+# #Rule 270 - Calc MDDays - Feeder 106
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'MDDays'] = N: IF( 
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @='Malam',
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'OLStockMD'] \ ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales'],CONTINUE);
+
+# #Rule 271 - Calc MDDays Pagi - No Feeder
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'MDDays'] = IF( 
+#  DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @='Pagi', 
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'StockMD'] \ ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales'], 
+#   CONTINUE);
+
+# #EndRegion
+
+# #Rule 280 - Calc OlStockD - Feeder 107
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'OLStockD'] = N: IF(
+#   DB( '30-3DailyDistributionSeries', !Version, !Year, !Month, !Day, !MainDealer, !Series, !BagiBarang, 'MeasureDailyDistribution':'OLStockD(Calc)' ) <0,0,
+#  DB( '30-3DailyDistributionSeries', !Version, !Year, !Month, !Day, !MainDealer, !Series, !BagiBarang, 'MeasureDailyDistribution':'OLStockD(Calc)' ));
+
+# #Rule 290 - Calc ContrStockD%  - Feeder 110
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'ContrStockD%'] = N:
+#  1-['MeasureDailyDistribution':'MeasureDailyDistribution':'ContrStockMD %'];
+
+# #Region DDays
+# #Rule 300 - Calc DDays - Feeder 107
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'DDays'] = N: IF(
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Display Name' ) @='Malam',
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'OLStockD'] \ ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales'],
+#   CONTINUE);
+
+# #Rule 301 - Calc DDays Pagi - Feeder 107
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'DDays'] = N: IF( 
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @='Pagi',
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'StockD'] \ ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales'], CONTINUE );
+
+# #EndRegion
+
+# #Rule 310 - Calc TargetSales - Feeder E002 Cube 10-ReportDailySales
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'TargetSales'] = N:
+#   DB( '10-ReportDailySalesTarget', 'Target', !Year, !Month, !Day, !MainDealer, 'Kabupaten':'TotalKabupaten', !Series, 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'SalesTarget' );
+
+# #Region Daily Sales
+# #Rule 320 - Calc Daily Sales - Feeder 310
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales'] = N: IF(
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @='Malam',
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales H-1'], CONTINUE);
+
+# #Rule 321 - Calc Daily Sales Pagi
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales'] = IF( 
+#   DB( '}ElementAttributes_BagiBarang', !BagiBarang, 'Session' ) @='Pagi',
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'Sales'] \ 19,
+#   # DB( '01-Workdays', !Year, !Month, 'WorkingDays' ) 
+#   CONTINUE);
+
+# #EndRegion
+
+# #Rule 330 - Calc MarketDays - Feeder 108
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'MarketDays'] = N: 
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'MarketStock'] \ ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales'];
+
+# #Rule 340 - Calc Total Days - Feeder 109
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'TotalDays'] = N:
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'TotalStock'] \ ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales'];
+
+FEEDERS;
+
+# #Feeder 100 - Feeder Rule 120, 140, 180
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales H-1'] => 
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'MDDays H-1'], ['MeasureDailyDistribution':'MeasureDailyDistribution':'DDays H-1'],
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'TotalDays H-1'], ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales'];
+
+# #Feeder 101 - Feeder Rule 160
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'Sales H-1'] => ['MeasureDailyDistribution':'MeasureDailyDistribution':'DailySales H-1'];
+
+# #Feeder 102 - Feeder Rule 170 
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'MarketStock H-1'] => ['MeasureDailyDistribution':'MeasureDailyDistribution':'MarketDays H-1'];
+
+# #Feeder 103 - Feeder Rule 210, 240
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'ReadyToDist (Calc)'] => ['MeasureDailyDistribution':'MeasureDailyDistribution':'ReadyToDist'],['MeasureDailyDistribution':'MeasureDailyDistribution':'DistMD'];
+
+# #Feeder 104 - Feeder Rule 230 
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'% Dist(Override)'] => ['MeasureDailyDistribution':'MeasureDailyDistribution':'% Dist(Final)'];
+  
+# #Feeder 105 - Feeder Rule 230
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'ReadyToDist (Calc)'] => DB( IF( DB( '30-3DailyDistributionSeries', !Version, !Year, !Month, !Day, !MainDealer, !Series, !BagiBarang, '% Dist(Override)' ) =0, '30-3DailyDistributionSeries',''), 
+#                                                                                       !Version, !Year, !Month, !Day, !MainDealer, !Series, !BagiBarang, '%Dist(Final)');
+
+# #Feeder 106 - Feeder Rule 250, 260
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'OLStockMD(Calc)'] => 
+#   ['MeasureDailyDistribution':'MeasureDailyDistribution':'OLStockMD'],['MeasureDailyDistribution':'MeasureDailyDistribution':'ContrStockMD %'], ['MeasureDailyDistribution':'MeasureDailyDistribution':'MDDays'];
+
+# #Feeder 107 - Feeder Rule 280
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'OLStockD(Calc)'] => ['MeasureDailyDistribution':'MeasureDailyDistribution':'OLStockD'], ['MeasureDailyDistribution':'MeasureDailyDistribution':'DDays'];
+
+# #Feeder 108 - Feeder Rule 330 
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'MarketStock'] => ['MeasureDailyDistribution':'MeasureDailyDistribution':'MarketDays'];
+
+# #Feeder 109 - Feedeer Rule 340
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'TotalStock'] => ['MeasureDailyDistribution':'MeasureDailyDistribution':'TotalDays'];
+
+# #Feeder 110 - Feeder Rule 290
+# ['MeasureDailyDistribution':'MeasureDailyDistribution':'ContrStockMD %'] => ['MeasureDailyDistribution':'MeasureDailyDistribution':'ContrStockD%'];

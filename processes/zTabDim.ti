@@ -1,0 +1,7 @@
+#region Prolog
+
+nDim = CubeDimensionCountGet( '10-6SalesTargetTypeDealer' );
+ItemReject( NumberToString( nDim ) );
+
+
+#endregion

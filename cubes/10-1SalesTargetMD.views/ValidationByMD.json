@@ -9,10 +9,8 @@
 	{
 		"Aliases" : 
 		{
-			"[Day].[Day]" : "MEMBER_NAME",
 			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
-			"[MeasureSalesTarget].[MeasureSalesTarget]" : "DisplayName",
-			"[Version].[Version]" : "MEMBER_NAME"
+			"[MeasureSalesTarget].[MeasureSalesTarget]" : "DisplayName"
 		},
 		"ContextSets" : 
 		{

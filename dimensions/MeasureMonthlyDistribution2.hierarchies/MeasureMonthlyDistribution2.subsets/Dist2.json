@@ -1,0 +1,11 @@
+{
+	"@type":"Subset",
+	"Name":"Dist2",
+	"Alias":"DisplayName",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('MeasureMonthlyDistribution2')/Hierarchies('MeasureMonthlyDistribution2')/Elements('Dist2')"
+		}
+	]
+}

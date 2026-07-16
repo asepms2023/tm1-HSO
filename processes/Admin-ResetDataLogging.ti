@@ -2,7 +2,7 @@
 
 # Validate Parameters
 if (TRIM(pSyncCode) @= '' % DIMIX( 'SyncCode', pSyncCode ) = 0); 
-    ItemReject( 'SynCode not valid' ); 
+    ItemReject( 'SyncCode not valid' ); 
 endif;
 
 sByMD = CellGetS( '}ElementAttributes_SyncCode', pSyncCode, 'ByMD' );

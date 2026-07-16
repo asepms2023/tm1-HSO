@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"Year",
+	"Alias":"MEMBER_NAME",
+	"Expression":"{{TM1FILTERBYLEVEL(TM1SUBSETALL([Year].[Year]) , 0)}}"
+}

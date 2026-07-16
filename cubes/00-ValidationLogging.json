@@ -1,0 +1,30 @@
+{
+	"@type":"Cube",
+	"Name":"00-ValidationLogging",
+	"Dimensions":
+	[
+		{
+			"@id":"Dimensions('Year')"
+		},
+		{
+			"@id":"Dimensions('Month')"
+		},
+		{
+			"@id":"Dimensions('MainDealer')"
+		},
+		{
+			"@id":"Dimensions('Revision')"
+		},
+		{
+			"@id":"Dimensions('ValidationTransaction')"
+		},
+		{
+			"@id":"Dimensions('MeasureValidationLog')"
+		}
+	],
+	"Views@Code.links":
+	[
+		"00-ValidationLogging.views/ValidationLoggingDDS.json",
+		"00-ValidationLogging.views/ValidationLoggingPC.json"
+	]
+}

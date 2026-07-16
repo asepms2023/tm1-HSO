@@ -52,6 +52,7 @@ while (nDayNo < nDayNoEnd);
     sYYYY = SUBST( sDate, 1, 4 );
     sMM = SUBST( sDate, 6, 2 );
     sDD = SUBST( sDate, 9, 2 );
+ItemReject( sDate | ' ' | NumberToString( nDayNo ) );
 
     # Update Value DayNo of the Day
     CellPutN( nDayNo, '00-CalendarControl', sYYYY, sMM, sDD, 'DayNo' );

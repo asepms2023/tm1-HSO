@@ -4,12 +4,29 @@
 	"Elements":
 	[
 		{
+			"Name":"SourceTM1pyLocation",
+			"Type":"Numeric"
+		},
+		{
 			"Name":"SourceFileLocation",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SourceFileBackupLocation",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SourceFileLogsLocation",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CacheDuration(Seconds)",
 			"Type":"Numeric"
 		}
 	],
 	"Subsets@Code.links":
 	[
-		"ControlPanelAPIItem.subsets/ControlPanelItem.json"
+		"ControlPanelAPIItem.subsets/ControlPanelItem.json",
+		"ControlPanelAPIItem.subsets/PathAPIItem.json"
 	]
 }

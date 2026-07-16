@@ -1,0 +1,14 @@
+SKIPCHECK;
+
+# Rule 100 - Convert from seconds to hours
+['ControlPanelAPIItem':'ControlPanelAPIItem':'CacheDuration(Seconds)','MeasureControlPanel':'MeasureControlPanel':'String'] = S:
+ TRIM(STR( DB( '00-ControlPanelAPI', 'CacheDuration(Seconds)', 'Numeric' ) \ 3600, 6, 2 )) | ' hours';
+
+# Rule 200 - Limit Input Area 
+['MeasureControlPanel':'MeasureControlPanel':'Numeric'] = N:
+  IF( DB( '}ElementAttributes_ControlPanelAPIItem', !ControlPanelAPIItem, 'Numeric' ) = 1, STET,0 );
+
+['MeasureControlPanel':'MeasureControlPanel':'String'] = S:
+  IF( DB( '}ElementAttributes_ControlPanelAPIItem', !ControlPanelAPIItem, 'String' ) = 1, STET,'' );
+
+FEEDERS;

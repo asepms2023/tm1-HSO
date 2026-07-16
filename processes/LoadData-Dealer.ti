@@ -8,7 +8,18 @@ sProcessName = GetProcessName();
      sUser = 'Admin';
 # EndIf;
 
+sPath = CellGetS( '00-ControlPanelAPI', 'SourceFileLocation', 'String' );
+# sFileName = 'MasterData_Dealer.csv';
 sSyncCode = 'MD01';
+sName = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'FileNamePrefix' );
+# sFileName = sName | '.csv';
+
+if (sName @= ''); 
+    sFileName = 'MasterData_Dealer.csv';
+else;
+    sFileName = sName | '.csv';
+endif;
+
 sDimDealer = 'Dealer';
 sTotalDealer = 'TotalDealer';
 sDimMainDealer = 'MainDealer';
@@ -24,6 +35,9 @@ sProcessResetDataLogging= 'Admin-ResetDataLogging';
 ExecuteProcess( sProcessResetDataLogging,
 	'pSyncCode', sSyncCode,
 	'pMainDealer', '' );
+
+# DataSource
+DatasourceNameForServer = sPath | '\' | sFileName;
 #endregion
 #region Metadata
 
@@ -65,6 +79,7 @@ IF( vMainDealerCode @<> '' & vStatus = 1 );
         ENDIF;
     ENDIF;
 ENDIF;
+
 
 
 #endregion

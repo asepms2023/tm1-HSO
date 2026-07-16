@@ -10,7 +10,7 @@
 		"Aliases" : 
 		{
 			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
-			"[MeasureRekapPerSeriesDaily].[MeasureRekapPerSeriesDaily]" : "MEMBER_NAME"
+			"[MeasureRekapPerSeriesDaily].[MeasureRekapPerSeriesDaily]" : "DisplayName"
 		},
 		"ContextSets" : 
 		{
@@ -29,6 +29,10 @@
 				"IsPublic" : true,
 				"SubsetName" : "Month-L0"
 			},
+			"[Version].[Version]" : 
+			{
+				"Expression" : "{[Version].[Version].MEMBERS}"
+			},
 			"[Year].[Year]" : 
 			{
 				"IsPublic" : true,
@@ -42,6 +46,7 @@
 			"[MeasureRekapPerSeriesDaily].[MeasureRekapPerSeriesDaily]" : false,
 			"[Month].[Month]" : false,
 			"[Series].[Series]" : false,
+			"[Version].[Version]" : false,
 			"[Year].[Year]" : false
 		}
 	},

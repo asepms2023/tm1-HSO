@@ -66,6 +66,10 @@
 		{
 			"Name":"DefaultMD-StoreDataWithoutMD",
 			"Type":"Numeric"
+		},
+		{
+			"Name":"DefaultDelimiter",
+			"Type":"Numeric"
 		}
 	],
 	"Subsets@Code.links":

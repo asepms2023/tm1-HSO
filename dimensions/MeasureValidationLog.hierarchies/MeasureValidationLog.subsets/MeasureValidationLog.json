@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"MeasureValidationLog",
+	"Alias":"Display Name",
+	"Expression":"{[MeasureValidationLog].[MeasureValidationLog].MEMBERS}"
+}

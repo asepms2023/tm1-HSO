@@ -122,16 +122,11 @@ DataSourceCubeview = sSourceViewName;
 #endregion
 #region Data
 
-nValidated = CellGetN( '01-MappingDealerPolreg', pMainDealer, vKabupaten, vDealer, 'Mapping' );
+# nValidated = CellGetN( '01-MappingDealerPolreg', pMainDealer, vKabupaten, vDealer, 'Mapping' );
 
-if (nValidated = 0); 
-    ItemSkip; 
-endif;
-
-if (vDay @= 'NoDay'); 
-    ItemSkip; 
-endif;
-
+# if (nValidated = 0); 
+#     ItemSkip; 
+# endif;
 
 # Convert to Standard Unit, Target only Standard Unit
 sType = CellGetS( '}ElementAttributes_Type', vType, 'UnitVariantStandar' );
@@ -140,11 +135,14 @@ IF( sType @= '' );
     sType = vType;
 ENDIF;
 
+nSales = CellGetN( sCubeSource, pVersion, pYear, pMonth, vDay, pMainDealer, vKabupaten, vSeries, sType, vColor, vDealer, sMeasure );
+# TextOutput( 'report-10.txt', pVersion, pYear, pMonth, vDay, pMainDealer, vKabupaten, vSeries, sType, vColor, vDealer, sMeasure, NumberToString(nSales) );
 
 
-if (CellIsUpdateable( sCubeDestination, pVersion, pYear, pMonth, vDay, pMainDealer, vKabupaten, vSeries, vType, vColor, vDealer, sMeasure ) <> 0);
-    CellPutN( vValue, sCubeDestination, pVersion, pYear, pMonth, vDay, pMainDealer, vKabupaten, vSeries, vType, vColor, vDealer, sMeasure );
+if (CellIsUpdateable( sCubeDestination, pVersion, pYear, pMonth, vDay, pMainDealer, vKabupaten, vSeries, sType, vColor, vDealer, sMeasure ) <> 0);
+    CellIncrementN( nSales, sCubeDestination, pVersion, pYear, pMonth, vDay, pMainDealer, vKabupaten, vSeries, sType, vColor, vDealer, sMeasure );
 endif;
+
 
 
 #endregion

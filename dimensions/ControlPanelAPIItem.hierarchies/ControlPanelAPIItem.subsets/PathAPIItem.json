@@ -1,0 +1,20 @@
+{
+	"@type":"Subset",
+	"Name":"PathAPIItem",
+	"Alias":"MEMBER_NAME",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('ControlPanelAPIItem')/Hierarchies('ControlPanelAPIItem')/Elements('SourceFileLocation')"
+		},
+		{
+			"@id":"Dimensions('ControlPanelAPIItem')/Hierarchies('ControlPanelAPIItem')/Elements('SourceFileBackupLocation')"
+		},
+		{
+			"@id":"Dimensions('ControlPanelAPIItem')/Hierarchies('ControlPanelAPIItem')/Elements('SourceFileLogsLocation')"
+		},
+		{
+			"@id":"Dimensions('ControlPanelAPIItem')/Hierarchies('ControlPanelAPIItem')/Elements('CacheDuration(Seconds)')"
+		}
+	]
+}

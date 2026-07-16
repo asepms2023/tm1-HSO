@@ -5,13 +5,13 @@
 	"Code@Code.link":"LoadData-DDS-AHM.ti",
 	"VariablesUIData":
 	[
+		"VarType=33\fColType=827\f",
 		"VarType=32\fColType=827\f",
 		"VarType=32\fColType=827\f",
 		"VarType=32\fColType=827\f",
 		"VarType=32\fColType=827\f",
 		"VarType=32\fColType=827\f",
-		"VarType=32\fColType=827\f",
-		"VarType=32\fColType=827\f",
+		"IgnoredInputVarName=vBase_UOM\fVarType=32\fColType=1165\f",
 		"VarType=33\fColType=827\f",
 		"VarType=33\fColType=827\f",
 		"VarType=33\fColType=827\f",
@@ -42,7 +42,8 @@
 		"VarType=33\fColType=827\f",
 		"VarType=33\fColType=827\f",
 		"VarType=33\fColType=827\f",
-		"VarType=33\fColType=827\f"
+		"VarType=33\fColType=827\f",
+		"IgnoredInputVarName=vTotal\fVarType=33\fColType=1165\f"
 	],
 	"DataSource":
 	{
@@ -53,11 +54,17 @@
 		"asciiHeaderRecords":1,
 		"asciiQuoteCharacter":"\"",
 		"asciiThousandSeparator":",",
-		"dataSourceNameForClient":"model_upload/DDS-AHM-Testing.csv",
-		"dataSourceNameForServer":"model_upload/DDS-AHM-Testing.csv"
+		"dataSourceNameForClient":"model_upload/DDS-AHMErrorAllDimension.csv",
+		"dataSourceNameForServer":"model_upload/DDS-AHMErrorAllDimension.csv"
 	},
 	"Parameters":
 	[
+		{
+			"Name":"pMainDealer",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
 		{
 			"Name":"pFileName",
 			"Prompt":"Enter File Name",
@@ -69,7 +76,7 @@
 	[
 		{
 			"Name":"vYear",
-			"Type":"String",
+			"Type":"Numeric",
 			"Position":1,
 			"StartByte":0,
 			"EndByte":0
@@ -106,13 +113,6 @@
 			"Name":"vColor",
 			"Type":"String",
 			"Position":6,
-			"StartByte":0,
-			"EndByte":0
-		},
-		{
-			"Name":"vMeasure",
-			"Type":"String",
-			"Position":7,
 			"StartByte":0,
 			"EndByte":0
 		},

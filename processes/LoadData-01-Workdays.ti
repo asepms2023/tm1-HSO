@@ -8,9 +8,18 @@ sProcessName = GetProcessName();
      sUser = 'Admin';
 # EndIf;
 
+sPath = CellGetS( '00-ControlPanelAPI', 'SourceFileLocation', 'String' );
+# sFileName = 'Workdays.csv';
 sProcessAddElYear = 'DimensionElementCreate-Year';
-
 sSyncCode = 'WD01';
+sName = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'FileNamePrefix' );
+# sFileName = sName | '.csv';
+
+if (sName @= ''); 
+    sFileName = 'Workdays.csv';
+else;
+    sFileName = sName | '.csv';
+endif;
 
 sCubeDestination = '01-Workdays';
 
@@ -26,6 +35,9 @@ sProcessResetDataLogging= 'Admin-ResetDataLogging';
 ExecuteProcess( sProcessResetDataLogging,
 	'pSyncCode', sSyncCode,
 	'pMainDealer', '' );
+
+# DataSource
+DatasourceNameForServer = sPath | '\' | sFileName;
 #endregion
 #region Metadata
 

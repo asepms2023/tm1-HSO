@@ -1,0 +1,20 @@
+{
+	"@type":"Hierarchy",
+	"Name":"ValidationTransaction",
+	"Elements":
+	[
+		{
+			"Name":"PC",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DDS",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"ValidationTransaction.subsets/DDS.json",
+		"ValidationTransaction.subsets/PC.json"
+	]
+}

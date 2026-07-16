@@ -24,6 +24,10 @@
 				"IsPublic" : true,
 				"SubsetName" : "Month-L0"
 			},
+			"[Version].[Version]" : 
+			{
+				"Expression" : "{[Version].[Version].MEMBERS}"
+			},
 			"[Year].[Year]" : 
 			{
 				"IsPublic" : true,
@@ -36,6 +40,7 @@
 			"[MeasureRekapPerSeries].[MeasureRekapPerSeries]" : false,
 			"[Month].[Month]" : false,
 			"[Series].[Series]" : false,
+			"[Version].[Version]" : false,
 			"[Year].[Year]" : false
 		}
 	},

@@ -1,0 +1,101 @@
+{
+	"@type":"MDXView",
+	"Name":"District-ReportMonthlyPC-ByKabupaten",
+	"MDX@Code.link":"District-ReportMonthlyPC-ByKabupaten.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[Kabupaten].[Kabupaten]" : "KabupatenName",
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureReportPC].[MeasureReportPC]" : "DisplayName"
+		},
+		"CalculatedMembers" : 
+		{
+			"[MeasureReportPC].[MeasureReportPC]" : 
+			[
+				
+				{
+					"Anchor" : "[MeasureReportPC].[MeasureReportPC].[TOTAL DIST + INDENT]",
+					"Caption" : "% TARGET DIST MONTHLY",
+					"InsertionPosition" : "AFTER",
+					"MemberID" : "[MeasureReportPC].[MeasureReportPC].[% TARGET DIST MONTHLY]",
+					"Parent" : "[MeasureReportPC].[MeasureReportPC].[TOTAL DIST + INDENT]"
+				},
+				
+				{
+					"Caption" : "% TARGET SALES MONTHLY",
+					"InsertionPosition" : "AFTER",
+					"MemberID" : "[MeasureReportPC].[MeasureReportPC].[% TARGET SALES MONTHLY]"
+				},
+				
+				{
+					"Caption" : "% OL STOCK D+SO",
+					"InsertionPosition" : "AFTER",
+					"MemberID" : "[MeasureReportPC].[MeasureReportPC].[% OL STOCK D+SO]"
+				}
+			]
+		},
+		"ContextSets" : 
+		{
+			"[Color].[Color]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "ColorByMD"
+			},
+			"[Dealer].[GroupDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "GroupDealer"
+			},
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealerCodeName"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Series].[Series]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "SeriesByMD"
+			},
+			"[Type].[Type]" : 
+			{
+				"Expression" : "{[Type].[Type].[TotalType],[Type].[Type].[MM1],[Type].[Type].[MJ1]}"
+			},
+			"[Version].[Version]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Version-L0"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[Color].[Color]" : false,
+			"[Dealer].[GroupDealer]" : false,
+			"[Kabupaten].[Kabupaten]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureReportPC].[MeasureReportPC]" : false,
+			"[Month].[Month]" : false,
+			"[Series].[Series]" : false,
+			"[Type].[Type]" : false,
+			"[Version].[Version]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

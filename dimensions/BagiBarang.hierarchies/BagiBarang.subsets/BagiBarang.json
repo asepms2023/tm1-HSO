@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"BagiBarang",
+	"Alias":"Display Name",
+	"Expression":"{{TM1FILTERBYLEVEL(TM1SUBSETALL([BagiBarang].[BagiBarang]) , 0)}}"
+}

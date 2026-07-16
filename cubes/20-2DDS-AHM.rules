@@ -46,4 +46,31 @@ FEEDERS;
 ['Day':'Day':'TotalDay','Revision':'Revision':'0','MeasureDDS-AHM':'MeasureDDS-AHM':'InTransit'] =>
   DB( '20-5MonthlyDistributionTypeColor', 'Target', !Year, !Month, !MainDealer, !Series, !Color, !Type, 'Intr' );
 
+#  Feed E004 - Rule 140, 141, 142 Cube 20-RekapPerSeries
+['Day':'Day':'TotalDay','Revision':'Revision':'0','Color':'Color':'TotalColor','Type':'Type':'TotalType','MeasureDDS-AHM':'MeasureDDS-AHM':'InTransit'] =>
+  DB( '20-RekapPerSeries', 'Target',!Year, !Month, !MainDealer, !Series, 'OLIntr' );
+
+#Region Feeder Cube 30-3 DailyDistributionSeries
+  
+#Feeder E001 - Rule 100 Cube 30-3 DailyDistributionSeries
+['Revision':'Revision':'0','Color':'Color':'TotalColor','Type':'Type':'TotalType','MeasureDDS-AHM':'MeasureDDS-AHM':'InTransit'] =>
+  DB( '30-3DailyDistributionSeries', 'Target', 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 MMM' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 DD' ), !MainDealer, !Series, '10', 'Intr H-1');
+
+#Feeder E002 - Rule 100 Cube 30-3 DailyDistributionSeries
+['Revision':'Revision':'0','Color':'Color':'TotalColor','Type':'Type':'TotalType','MeasureDDS-AHM':'MeasureDDS-AHM':'InTransit'] =>
+DB( '30-3DailyDistributionSeries', 'Target', !Year, !Month, !Day, !MainDealer, !Series, '10', 'Intr');
+
+#EndRegion
+
+#Region Feeder Cube 30-4 DailyDistributionType
+
+#Feeder E001 - Rule 100 Cube 30-4 DailyDistributionType
+['Revision':'Revision':'0','Color':'Color':'TotalColor','MeasureDDS-AHM':'MeasureDDS-AHM':'InTransit'] =>
+  DB( '30-4DailyDistributionType', 'Target', 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 MMM' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 DD' ), !MainDealer, !Series, !Type, '10','Intr H-1' );
 

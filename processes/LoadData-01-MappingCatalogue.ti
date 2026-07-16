@@ -8,11 +8,26 @@ sProcessName = GetProcessName();
      sUser = 'Admin';
 # EndIf;
 
+sPath = CellGetS( '00-ControlPanelAPI', 'SourceFileLocation', 'String' );
 sSyncCode = 'UMCM';
+sName = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'FileNamePrefix' );
+sFileName = sName | '.csv';
+# sFileName = 'MasterData_Catalogue.csv';
+
+if (sName @= ''); 
+    sFileName = 'MasterData_Catalogue.csv';
+else;
+    sFileName = sName | '.csv';
+endif;
+
 sDimColor = 'Color';
 sDimSeries = 'Series';
 sDimTypeColor = 'TypeColor';
 sDimType = 'Type';
+
+
+
+
 
 sCubeMapping = '01-MappingCatalogue';
 
@@ -28,6 +43,10 @@ ExecuteProcess( sProcessResetDataLogging,
 
 # Set Cube Logging Off
 CubeSetLogChanges( sCubeMapping, 0 );
+
+
+# DataSource
+DatasourceNameForServer = sPath | '\' | sFileName;
 #endregion
 #region Metadata
 sTypeColor = vMaterial |' '| vColorCode;

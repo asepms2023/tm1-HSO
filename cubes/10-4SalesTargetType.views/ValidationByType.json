@@ -9,12 +9,9 @@
 	{
 		"Aliases" : 
 		{
-			"[Day].[Day]" : "MEMBER_NAME",
 			"[Kabupaten].[Kabupaten]" : "KabupatenCodeName",
 			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
-			"[MeasureSalesTarget].[MeasureSalesTarget]" : "DisplayName",
-			"[Series].[Series]" : "MEMBER_NAME",
-			"[Version].[Version]" : "MEMBER_NAME"
+			"[MeasureSalesTarget].[MeasureSalesTarget]" : "DisplayName"
 		},
 		"ContextSets" : 
 		{
@@ -26,7 +23,7 @@
 			"[Kabupaten].[Kabupaten]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "TotalKabupatenOnly"
+				"SubsetName" : "KabupatenCodeName-L0"
 			},
 			"[MainDealer].[MainDealer]" : 
 			{
@@ -41,7 +38,7 @@
 			"[Series].[Series]" : 
 			{
 				"IsPublic" : true,
-				"SubsetName" : "TotalSeriesOnly"
+				"SubsetName" : "Series-L0"
 			},
 			"[Version].[Version]" : 
 			{

@@ -35,9 +35,9 @@ FEEDERS;
 
 #Region External Cube 20-RekapPerSeries
   
-# Feed 001 - Rule 100,101,102 Cube 20-3MonthlyDistributionSeries
+# Feed 001 - Rule 100,101,102 Cube 20-RekapPerSeries
 ['Day':'Day':'TotalDay','Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockMD':'MeasureStockMD':'QtyOnHandMD'] =>
-  DB( '20-RekapPerSeries',  
+  DB( '20-RekapPerSeries', 'Target',
       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 YYYY' ), 
       DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M+1 MMM' ), !MainDealer, !Series, 'StockMD M-1' );
 
@@ -45,9 +45,37 @@ FEEDERS;
 
 #Region External Cube 30-RekapPerSeriesDaily
 
-# Feed 001 - Rule 100 Cube 30-RekapPerSeriesDaily
+# Feed E001 - Rule 100 Cube 30-RekapPerSeriesDaily
 ['Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockMD':'MeasureStockMD':'QtyOnHandMD'] => 
-  DB( '30-RekapPerSeriesDaily', 
+  DB( '30-RekapPerSeriesDaily', 'Target',
       DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 YYYY' ), 
       DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 MMM' ), 
       DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 DD' ), !MainDealer, !Series, 'StockMD H-1');
+#EndRegion
+
+#Region External Cube 30-3DailyDistributionSeries
+
+#Feeder E001 - Rule 110 30-3DailyDistributionSeries
+['Type':'Type':'TotalType','Color':'Color':'TotalColor','MeasureStockMD':'MeasureStockMD':'QtyOnHandMD'] =>
+  DB( '30-3DailyDistributionSeries', 'Target', 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 MMM' ), 
+      DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 DD' ), !MainDealer, !Series, '10', 'StockMD H-1' );
+
+#EndRegion
+
+#Region External Cube 30-3DailyDistributionSeries
+
+#Feeder E001 - Rule 110 30-3DailyDistributionSeries
+['Color':'Color':'TotalColor','MeasureStockMD':'MeasureStockMD':'QtyOnHandMD'] =>
+DB( '30-4DailyDistributionType', 'Target', 
+     DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 YYYY' ), 
+    DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 MMM' ), 
+    DB( '00-CalendarControl', !Year, !Month, !Day, 'H+1 DD' ), !MainDealer, !Series, !Type, '10', 'StockMD H-1');
+
+#Feeder E002 - Rule 111 30-3DailyDistributionSeries
+['Color':'Color':'TotalColor','MeasureStockMD':'MeasureStockMD':'QtyOnHandMD'] =>
+DB( '30-4DailyDistributionType', 'Target', !Year, !Month, !Day, !MainDealer, !Series, !Type, '20', 'StockMD' );
+
+  
+#endregion

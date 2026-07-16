@@ -47,6 +47,7 @@
 		"10-ReportDailySalesTarget.views/ReportSalesTargetByKabupatenMD.json",
 		"10-ReportDailySalesTarget.views/ReportSalesTargetBySeriesMD.json",
 		"10-ReportDailySalesTarget.views/ReportSalesTargetByTypeMD.json",
-		"10-ReportDailySalesTarget.views/zDummy-ReportDailySalesTarget.json"
+		"10-ReportDailySalesTarget.views/zDummy-ReportDailySalesTarget.json",
+		"10-ReportDailySalesTarget.views/zEH-ReportDailySalesTarget.json"
 	]
 }

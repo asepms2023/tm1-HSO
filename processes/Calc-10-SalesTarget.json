@@ -10,6 +10,18 @@
 	"Parameters":
 	[
 		{
+			"Name":"pVersionFrom",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pVersionTo",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
 			"Name":"pMainDealer",
 			"Prompt":"",
 			"Value":"K0Z",

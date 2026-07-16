@@ -208,12 +208,11 @@ FEEDERS;
 ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Stock (Calc)'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Stock'];
 
 # Feeder 106 - Feeds Rule 210
-['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'StockFinal'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DaysFinal'];
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'StockFinal'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DaysFinal'],
+['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'RoundedDays2'];
 
 # Feeder107 - Feeds Rule 270
- ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DaysFinal2'] =>
-  ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'RoundedDaysFinal2'];
+ # ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DaysFinal2'] =>
 
 # Feeder 108 - Feeds Rule 250, 260
-['Dealer':'Dealer':'TotalDealer','MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Sales'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Days2'],
-['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'RoundedDays2'], ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'DaysFinal2'];
+['Dealer':'Dealer':'TotalDealer','MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Sales'] => ['MeasureMonthlyDistribution2':'MeasureMonthlyDistribution2':'Days2'];

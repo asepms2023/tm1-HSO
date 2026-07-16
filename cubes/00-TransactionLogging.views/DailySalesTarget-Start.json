@@ -10,8 +10,7 @@
 		"Aliases" : 
 		{
 			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
-			"[MeasureTransactionLogging].[MeasureTransactionLogging]" : "DisplayName",
-			"[TransactionRecord].[TransactionRecord]" : "MEMBER_NAME"
+			"[MeasureTransactionLogging].[MeasureTransactionLogging]" : "DisplayName"
 		},
 		"ContextSets" : 
 		{
@@ -30,6 +29,10 @@
 				"IsPublic" : true,
 				"SubsetName" : "Month-L0"
 			},
+			"[Version].[Version]" : 
+			{
+				"Expression" : "{[Version].[Version].MEMBERS}"
+			},
 			"[Year].[Year]" : 
 			{
 				"IsPublic" : true,
@@ -43,6 +46,7 @@
 			"[MeasureTransactionLogging].[MeasureTransactionLogging]" : false,
 			"[Month].[Month]" : false,
 			"[TransactionRecord].[TransactionRecord]" : false,
+			"[Version].[Version]" : false,
 			"[Year].[Year]" : false
 		}
 	},

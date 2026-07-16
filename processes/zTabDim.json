@@ -1,0 +1,12 @@
+{
+	"@type":"Process",
+	"Name":"zTabDim",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"zTabDim.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[]
+}

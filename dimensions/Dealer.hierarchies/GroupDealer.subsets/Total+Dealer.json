@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"Total+Dealer",
+	"Alias":"DealerCodeName",
+	"Expression":"{[Dealer].[GroupDealer].[TotalDealer-byGroupDealer],TM1FILTERBYLEVEL(TM1SUBSETALL([Dealer].[GroupDealer]) , 0)}"
+}

@@ -5,7 +5,7 @@
 	"Code@Code.link":"LoadData-PC-AHM.ti",
 	"VariablesUIData":
 	[
-		"VarType=32\fColType=827\f",
+		"VarType=33\fColType=827\f",
 		"VarType=32\fColType=827\f",
 		"VarType=32\fColType=827\f",
 		"VarType=32\fColType=827\f",
@@ -28,6 +28,12 @@
 	"Parameters":
 	[
 		{
+			"Name":"pMainDealer",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
 			"Name":"pFileName",
 			"Prompt":"Enter The File Name",
 			"Value":"",
@@ -38,7 +44,7 @@
 	[
 		{
 			"Name":"vYear",
-			"Type":"String",
+			"Type":"Numeric",
 			"Position":1,
 			"StartByte":0,
 			"EndByte":0

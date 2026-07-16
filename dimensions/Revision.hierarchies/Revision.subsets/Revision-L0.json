@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"Revision-L0",
+	"Alias":"MEMBER_NAME",
+	"Expression":"{TM1FILTERBYLEVEL(TM1SUBSETALL([Revision].[Revision]) , 0)}"
+}

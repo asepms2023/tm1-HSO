@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"BagiBarang",
+	"Hierarchies@Code.links":
+	[
+		"BagiBarang.hierarchies/BagiBarang.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('BagiBarang')/Hierarchies('BagiBarang')"
+	}
+}

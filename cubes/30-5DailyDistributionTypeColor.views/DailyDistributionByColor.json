@@ -1,0 +1,76 @@
+{
+	"@type":"MDXView",
+	"Name":"DailyDistributionByColor",
+	"MDX@Code.link":"DailyDistributionByColor.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[BagiBarang].[BagiBarang]" : "Display Name",
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureDailyDistribution].[MeasureDailyDistribution]" : "DisplayName"
+		},
+		"ContextSets" : 
+		{
+			"[BagiBarang].[BagiBarang]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "BagiBarang"
+			},
+			"[Day].[Day]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Day-L0"
+			},
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealerCodeName-L0"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Series].[Series]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Series-L0"
+			},
+			"[Type].[Type]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "TypeStandard-L0"
+			},
+			"[Version].[Version]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Version-L0"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[BagiBarang].[BagiBarang]" : false,
+			"[Color].[Color]" : false,
+			"[Day].[Day]" : false,
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureDailyDistribution].[MeasureDailyDistribution]" : false,
+			"[Month].[Month]" : false,
+			"[Series].[Series]" : false,
+			"[Type].[Type]" : false,
+			"[Version].[Version]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

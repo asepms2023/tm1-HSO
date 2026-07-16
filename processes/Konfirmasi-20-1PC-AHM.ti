@@ -12,8 +12,9 @@ sCubeSource = '00-TransactionLogging';
 sCubeDestination = '00-TransactionLogging';
 sConfirmation = 'PC-AHM-Confirmation';
 sDay = 'NoDay';
+sVersion = 'Target';
 
-sFlag = CellGetN( sCubeDestination, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'Flag' );
+sFlag = CellGetN( sCubeDestination,sVersion, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'Flag' );
 
 
 if ((sFlag = 1 & pReplace @= 'No') % pRevision @= '0');
@@ -22,20 +23,20 @@ endif;
 
 sDate = TIMST(NOW(), '\Y:\m:\d \h:\i:\s', 1);
 
-if (CellIsUpdateable( sCubeDestination, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'Flag' ) <> 0); 
-    CellPutN( 1,sCubeDestination, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'Flag'  ); 
+if (CellIsUpdateable( sCubeDestination, sVersion,pYear, pMonth, sDay, pMainDealer, sConfirmation, 'Flag' ) <> 0); 
+    CellPutN( 1,sCubeDestination, sVersion,pYear, pMonth, sDay, pMainDealer, sConfirmation, 'Flag' ); 
 endif;
 
-if (CellIsUpdateable( sCubeDestination, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'DateTime' ) <> 0); 
-    CellPutS( sDate,sCubeDestination, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'DateTime' );
+if (CellIsUpdateable( sCubeDestination, sVersion, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'DateTime' ) <> 0); 
+    CellPutS( sDate,sCubeDestination, sVersion, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'DateTime'  );
 endif;
 
-if (CellIsUpdateable( sCubeDestination, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'User' ) <> 0); 
-    CellPutS( sUser, sCubeDestination, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'User' );
+if (CellIsUpdateable( sCubeDestination, sVersion, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'User' ) <> 0); 
+    CellPutS( sUser, sCubeDestination, sVersion, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'User');
 endif;
 
-if (CellIsUpdateable( sCubeDestination, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'Revision' ) <> 0); 
-    CellPutS( pRevision, sCubeDestination, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'Revision' );
+if (CellIsUpdateable( sCubeDestination, sVersion, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'Revision' ) <> 0); 
+    CellPutS( pRevision, sCubeDestination, sVersion, pYear, pMonth, sDay, pMainDealer, sConfirmation, 'Revision' );
 endif;
 
 #endregion

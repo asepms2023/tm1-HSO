@@ -1,0 +1,255 @@
+{
+	"@type":"Hierarchy",
+	"Name":"MeasureDailyDistribution",
+	"Elements":
+	[
+		{
+			"Name":"Intr H-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"StockMD H-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MDDays H-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"StockD H-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DDays H-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Sales H-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DailySales H-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MarketStock H-1",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"MarketDays H-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TotalStock H-1",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"TotalDays H-1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Intr",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Indent",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ReadyToDist",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ReadyToDist (Calc)",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"% Dist(Override)",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"% Dist(Final)",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DistMD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"OLStockMD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ContrStockMD %",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MDDays",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"OLStockD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ContrStockD%",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DDays",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TargetSales",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DailySales",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MarketStock",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"MarketDays",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TotalStock",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"TotalDays",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"StockMD",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"StockD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Sales",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"OLStockD(Calc)",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"OLStockMD(Calc)",
+			"Type":"Consolidated"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"MarketStock H-1",
+			"ComponentName":"StockMD H-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"MarketStock H-1",
+			"ComponentName":"StockD H-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalStock H-1",
+			"ComponentName":"Intr H-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalStock H-1",
+			"ComponentName":"StockMD H-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalStock H-1",
+			"ComponentName":"StockD H-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"ReadyToDist (Calc)",
+			"ComponentName":"StockMD H-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"ReadyToDist (Calc)",
+			"ComponentName":"Indent",
+			"Weight":-1
+		},
+		{
+			"ParentName":"MarketStock",
+			"ComponentName":"OLStockMD",
+			"Weight":1
+		},
+		{
+			"ParentName":"MarketStock",
+			"ComponentName":"OLStockD",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalStock",
+			"ComponentName":"Intr",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalStock",
+			"ComponentName":"MarketStock",
+			"Weight":1
+		},
+		{
+			"ParentName":"StockMD",
+			"ComponentName":"ReadyToDist",
+			"Weight":1
+		},
+		{
+			"ParentName":"StockMD",
+			"ComponentName":"DistMD",
+			"Weight":1
+		},
+		{
+			"ParentName":"StockMD",
+			"ComponentName":"OLStockMD",
+			"Weight":1
+		},
+		{
+			"ParentName":"OLStockD(Calc)",
+			"ComponentName":"StockD H-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"OLStockD(Calc)",
+			"ComponentName":"DistMD",
+			"Weight":1
+		},
+		{
+			"ParentName":"OLStockD(Calc)",
+			"ComponentName":"TargetSales",
+			"Weight":-1
+		},
+		{
+			"ParentName":"OLStockMD(Calc)",
+			"ComponentName":"StockMD H-1",
+			"Weight":1
+		},
+		{
+			"ParentName":"OLStockMD(Calc)",
+			"ComponentName":"DistMD",
+			"Weight":-1
+		},
+		{
+			"ParentName":"OLStockMD(Calc)",
+			"ComponentName":"Indent",
+			"Weight":-1
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"MeasureDailyDistribution.subsets/MeasureDailyDistribution.json",
+		"MeasureDailyDistribution.subsets/MeasureDailyDistribution-Pagi.json"
+	]
+}

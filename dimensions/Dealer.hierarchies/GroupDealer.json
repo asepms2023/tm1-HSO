@@ -6954,6 +6954,8 @@
 	[
 		"GroupDealer.subsets/AllGroupDealers(NoTotal).json",
 		"GroupDealer.subsets/GroupDealer.json",
-		"GroupDealer.subsets/GroupDealerCodeName-L0.json"
+		"GroupDealer.subsets/GroupDealerCodeName-L0.json",
+		"GroupDealer.subsets/Total+Dealer.json",
+		"GroupDealer.subsets/Total+GroupDealer.json"
 	]
 }

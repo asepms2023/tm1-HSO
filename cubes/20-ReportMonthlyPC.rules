@@ -1,13 +1,13 @@
 SKIPCHECK;
 
-['MeasureReportPC':'MeasureReportPC':'% Gr SALES'] =
-  DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'TARGET SALES MONTHLY' ) \
-  DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'SALES M-1' ) - 1 ;
+['MeasureReportPC':'MeasureReportPC':'% Gr SALES'] = IF( ['MeasureReportPC':'MeasureReportPC':'SALES M-1'] <>0,
+DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'TARGET SALES MONTHLY' ) \
+  DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'SALES M-1' ) - 1,CONTINUE) ;
 
-['MeasureReportPC':'MeasureReportPC':'% Gr DAILY SALES'] =
-  (DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DAILY SALES' ) -
+['MeasureReportPC':'MeasureReportPC':'% Gr DAILY SALES'] = IF( ['MeasureReportPC':'MeasureReportPC':'DAILY SALES M-1'] <> 0,
+(DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DAILY SALES' ) -
   DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DAILY SALES M-1' )) \
-    DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DAILY SALES M-1' );
+    DB( '20-ReportMonthlyPC', !Version, !Year, !Month, !MainDealer, !Kabupaten, !Series, !Color, !Type, !Dealer, 'DAILY SALES M-1' ), CONTINUE);
 
 FEEDERS;
 

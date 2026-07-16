@@ -49,3 +49,7 @@ FEEDERS;
 # Feed E003 - Rule 210 Cube 20-5MonthlyDistributionTypeColor
 ['Revision':'Revision':'0','MeasurePC-AHM':'MeasurePC-AHM':'DistPlan(Final)'] =>
   DB( '20-5MonthlyDistributionTypeColor', 'Target', !Year, !Month, !MainDealer, !Series, !Color, !Type, 'DistAHM' );
+
+# Feed E004 - Rule 130 Cube 20-RekapPerSeries
+['Revision':'Revision':'0','Color':'Color':'TotalColor','Type':'Type':'TotalType','MeasurePC-AHM':'MeasurePC-AHM':'DistPlan(Final)'] =>
+DB( '20-RekapPerSeries', 'Target',!Year, !Month, !MainDealer, !Series, 'PC-AHM' );

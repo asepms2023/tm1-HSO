@@ -1,0 +1,48 @@
+{
+	"@type":"MDXView",
+	"Name":"ValidationLoggingPC",
+	"MDX@Code.link":"ValidationLoggingPC.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[MainDealer].[MainDealer]" : "MainDealerCodeName",
+			"[MeasureValidationLog].[MeasureValidationLog]" : "Display Name",
+			"[Revision].[Revision]" : "MEMBER_NAME",
+			"[ValidationTransaction].[ValidationTransaction]" : "MEMBER_NAME"
+		},
+		"ContextSets" : 
+		{
+			"[MainDealer].[MainDealer]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "MainDealerCodeName-L0"
+			},
+			"[Month].[Month]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Month-L0"
+			},
+			"[Year].[Year]" : 
+			{
+				"IsPublic" : true,
+				"SubsetName" : "Year-L0"
+			}
+		},
+		"ExpandAboves" : 
+		{
+			"[MainDealer].[MainDealer]" : false,
+			"[MeasureValidationLog].[MeasureValidationLog]" : false,
+			"[Month].[Month]" : false,
+			"[Revision].[Revision]" : false,
+			"[ValidationTransaction].[ValidationTransaction]" : false,
+			"[Year].[Year]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

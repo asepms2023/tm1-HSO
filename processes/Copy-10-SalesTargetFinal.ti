@@ -1,35 +1,57 @@
 #region Prolog
 
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+sUser = 'Admin';
+# EndIf;
+
 nErr = 0;
 
 sCubeLogging = '00-TransactionLogging';
-sFlag = CellGetN( sCubeLogging, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'Flag' );
+sFlag = CellGetN( sCubeLogging, pVersionTo, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'Flag' );
 
 sCubeMD = '10-1SalesTargetMD';
-nMD = CellGetN( sCubeMD, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'Control' );
+nMD = CellGetN( sCubeMD, pVersionFrom, pYear, pMonth, 'Day':'TotalDay', pMainDealer, 'SalesTarget' );
+nMDRound =  ROUND(nMD);
 
 sCubeKab = '10-2SalesTargetKabupaten';
-nKab = CellGetN( sCubeKab, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Control' );
+nKab = CellGetN( sCubeKab, pVersionFrom, pYear, pMonth, 'Day':'TotalDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'SalesTarget' );
+nKabRound =  ROUND(nKab);
 
 sCubeSeries = '10-3SalesTargetSeries';
-nSeries = CellGetN( sCubeSeries, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Series':'TotalSeries', 'Control' );
+nSeries = CellGetN(sCubeSeries, pVersionFrom, pYear, pMonth, 'Day':'TotalDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Series':'TotalSeries', 'SalesTarget' );
+nSeriesRound =  ROUND(nSeries);
 
 sCubeType = '10-4SalesTargetType';
-nType = CellGetN( sCubeType, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Series':'TotalSeries', 'Type':'TotalType', 'Control' );
+nType = CellGetN(sCubeType, pVersionFrom, pYear, pMonth, 'Day':'TotalDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Series':'TotalSeries', 'Type':'TotalType', 'SalesTarget' );
+nTypeRound =  ROUND(nType);
 
 sCubeColor = '10-5SalesTargetTypeColor';
-nColor = CellGetN( sCubeColor, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Series':'TotalSeries', 'Type':'TotalType', 'Color':'TotalColor', 'Control' );
+nColor = CellGetN( sCubeColor, pVersionFrom, pYear, pMonth, 'Day':'TotalDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Series':'TotalSeries', 'Type':'TotalType', 'Color':'TotalColor', 'SalesTarget' );
+nColorRound =  ROUND(nColor );
 
 sCubeDealer = '10-6SalesTargetTypeDealer';
-nDealer = CellGetN( sCubeDealer, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'Kabupaten':'TotalKabupaten', 'Series':'TotalSeries', 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'Control' );
+nDealer = CellGetN( sCubeDealer, pVersionFrom, pYear, pMonth, 'Day':'TotalDay', pMainDealer,  'Kabupaten':'TotalKabupaten', 'Series':'TotalSeries', 'Type':'TotalType', 'Color':'TotalColor', 'Dealer':'TotalDealer', 'SalesTarget' );
+nDealerRound =  ROUND(nDealer);
+# TextOutput( 'copyversion.txt',NumberToString( nMD )  );
 
-if( nMD + nKab + nSeries + nType + nColor + nDealer > 0);
+# ItemReject( NumberToString( nMD ) |' '| NumberToString( nKab ) |' '| NumberToString( nSeries ) |' '| NumberToString( nType )
+#           |' '| NumberToString( nColor ) |' '| NumberToString( nDealer ));
+
+if((nMDRound <> nKabRound) & (nMDRound <> nSeriesRound) & (nMDRound <> nTypeRound) & (nMDRound <> nColorRound) & (nMDRound <> nDealerRound));
     nErr = 1;
-    ItemReject( 'Contribution not completed');
+            TextOutput( 'SubmitFinal.txt', 
+            'ByMD:' |' '| NumberToString( nMDRound ),
+            'ByKab:' |' '| NumberToString( nKabRound ),
+            'BySeries:' |' '| NumberToString( nSeriesRound ),
+            'ByType:' |' '| NumberToString( nTypeRound ),
+            'ByColor:' |' '| NumberToString( nColorRound ),
+            'ByDealer:' |' '| NumberToString( nDealerRound ));
+     ItemReject( 'Contribution not completed');
     ProcessQuit;
 endif;
 
-if (pReplace @= 'No' & sFlag = 1);
+if ((pReplace @= 'No' % pReplace @= '') & sFlag = 1);
     nErr = 1;
     ItemReject( 'Data already posted before, Please Change Replace = Yes to Overwrite.' );
     ProcessQuit;
@@ -38,28 +60,44 @@ endif;
 #endregion
 #region Data
 
-# Run Process Copy Data
-sProcessName = 'Copy-10-SalesTargetFinalVersion';
-sCube = vCubes;
 
-ExecuteProcess( sProcessName,
-	'pMainDealer', pMainDealer,
-	'pYear', pYear,
-	'pMonth', pMonth,
-	'pCubeName', vCubes,
-	'pVersionFrom', pVersionFrom,
-	'pVersionTo', pVersionTo );
+if (nErr = 0);
+    # Run Process Copy Data
+    sProcessName = 'Copy-10-SalesTargetFinalVersion';
+    sCube = vCubes;
 
+    ExecuteProcess( sProcessName,
+                    'pMainDealer', pMainDealer,
+                    'pYear', pYear,
+                    'pMonth', pMonth,
+                    'pCubeName', vCubes,
+                    'pVersionFrom', pVersionFrom,
+                    'pVersionTo', pVersionTo );
+endif;
 #endregion
 #region Epilog
+
+if (nErr = 1);
+    sCubeLogging = '00-TransactionLogging';
+    sTimeStamp = TIMST( NOW(), '\Y-\m-\d \h:\i', 1 );
+
+    CellPutN( 0,sCubeLogging, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'Flag' );
+    CellPutS( sUser, sCubeLogging, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'User' );
+    CellPutS( sTimeStamp, sCubeLogging, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'DateTime' );
+
+    CellPutN( 0,sCubeLogging, pVersionTo, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'Flag' );
+    CellPutS( sUser, sCubeLogging, pVersionTo, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'User' );
+    CellPutS( sTimeStamp, sCubeLogging, pVersionTo, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'DateTime' ); 
+
+endif;
 
 #Generate Report 
 if (nErr = 0); 
     sProcessCopyReport = 'Copy-10-ReportDailySalesTarget';
     ExecuteProcess( sProcessCopyReport,
-	'pYear', pYear,
-	'pMonth', pMonth,
-	'pMainDealer', pMainDealer,
-	'pVersion', pVersionFrom ); 
+                    'pYear', pYear,
+                    'pMonth', pMonth,
+                    'pMainDealer', pMainDealer,
+                    'pVersion', pVersionFrom ); 
 endif;
 #endregion

@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"Total+GroupDealer",
+	"Alias":"DealerCodeName",
+	"Expression":"{DRILLDOWNMEMBER({[Dealer].[GroupDealer].[TotalDealer-byGroupDealer]} , {[Dealer].[GroupDealer].[TotalDealer-byGroupDealer]} , RECURSIVE)}"
+}

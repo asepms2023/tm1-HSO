@@ -1,0 +1,24 @@
+{
+	"@type":"MDXView",
+	"Name":"Control Panel API",
+	"MDX@Code.link":"Control Panel API.mdx",
+	"IsAutocalculate" : true,
+	"IsDeferComputeOnLeafDataEntry" : false,
+	"IsSuppressComputeOnOpen" : false,
+	"Meta" : 
+	{
+		"Aliases" : 
+		{
+			"[MeasureControlPanel].[MeasureControlPanel]" : "DisplayName"
+		},
+		"ContextSets" : {},
+		"ExpandAboves" : 
+		{
+			"[ControlPanelAPIItem].[ControlPanelAPIItem]" : false,
+			"[MeasureControlPanel].[MeasureControlPanel]" : false
+		}
+	},
+	"ViewExtractSkipConsolidatedValues" : true,
+	"ViewExtractSkipRuleValues" : false,
+	"ViewExtractSkipZeroes" : true
+}

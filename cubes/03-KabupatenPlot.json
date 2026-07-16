@@ -27,6 +27,7 @@
 	],
 	"Views@Code.links":
 	[
-		"03-KabupatenPlot.views/AreaPlotting.json"
+		"03-KabupatenPlot.views/AreaPlotting.json",
+		"03-KabupatenPlot.views/zAreaPlotting.json"
 	]
 }

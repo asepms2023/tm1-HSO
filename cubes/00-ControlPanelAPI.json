@@ -10,8 +10,10 @@
 			"@id":"Dimensions('MeasureControlPanel')"
 		}
 	],
+	"Rules@Code.link":"00-ControlPanelAPI.rules",
 	"Views@Code.links":
 	[
+		"00-ControlPanelAPI.views/Control Panel API.json",
 		"00-ControlPanelAPI.views/Default.json"
 	]
 }

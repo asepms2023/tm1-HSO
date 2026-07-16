@@ -119,7 +119,7 @@ While( TabDim( sCubeName, nDimensionIndex) @<> '');
           SubsetCreate( sDimensionName, sSourceSubsetName, 1);
      EndIf;
 
-     If( sDimensionName @= 'Versions' );
+     If( sDimensionName @= 'Version' );
           sElementName = pVersionFrom;
           SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
      ElseIf( sDimensionName @= 'Year' );
@@ -202,6 +202,26 @@ ElseIf (nDim = 9);
      EndIf;
 ElseIf (nDim = 10);
      If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 11);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 12);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11,v12) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 13);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11,v12,v13) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 14);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11,v12,v13,v14) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 15);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11,v12,v13,v14,v15) = 0);
           ItemSkip;
      EndIf;
 EndIf;
@@ -310,8 +330,64 @@ ElseIf (nDim = 10);
      Else;
           ItemSkip;
      EndIf;
-     
+
+## For 11 Dimension's cube ##
+ElseIf (nDim = 11);
+
+     vValue = v12;
+     If (DType (sDimName, v11) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11);
+     ElseIf (DType (sDimName, v11) @= 'S' & vValue @<> '0');
+          CellPutS (sValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11);
+     Else;
+          ItemSkip;
+     EndIf;
+
+
+## For 12 Dimension's cube ##
+ElseIf (nDim = 12);
+
+     vValue = v13;
+     If (DType (sDimName, v12) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11,v12);
+     ElseIf (DType (sDimName, v12) @= 'S' & vValue @<> '0');
+          CellPutS (sValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11,v12);
+     Else;
+          ItemSkip;
+     EndIf;
+
+    
+## For 12 Dimension's cube ##
+ElseIf (nDim = 13);
+
+     vValue = v14;
+     If (DType (sDimName, v13) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11,v12,v13);
+     ElseIf (DType (sDimName, v13) @= 'S' & vValue @<> '0');
+          CellPutS (sValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11,v12,v13);
+     Else;
+          ItemSkip;
+     EndIf;
+    
+## For 12 Dimension's cube ##
+ElseIf (nDim = 14);
+
+     vValue = v15;
+     If (DType (sDimName, v14) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11,v12,v13,v14);
+     ElseIf (DType (sDimName, v14) @= 'S' & vValue @<> '0');
+          CellPutS (sValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11,v12,v13,v14);
+     Else;
+          ItemSkip;
+     EndIf;
 EndIf;
+
+
+
 #endregion
 #region Epilog
 
@@ -324,8 +400,12 @@ else;
     nStatus = 0;
 endif;
 
-CellPutN( nStatus,sCubeLogging, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'Flag' );
-CellPutS( sUser, sCubeLogging, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'User' );
-CellPutS( sTimeStamp, sCubeLogging, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'DateTime' );
+    CellPutN( nStatus,sCubeLogging, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'Flag' );
+    CellPutS( sUser, sCubeLogging, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'User' );
+    CellPutS( sTimeStamp, sCubeLogging, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'DateTime' );
+    
+    CellPutN( nStatus,sCubeLogging, pVersionTo, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'Flag' );
+    CellPutS( sUser, sCubeLogging, pVersionTo, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'User' );
+    CellPutS( sTimeStamp, sCubeLogging, pVersionTo, pYear, pMonth, 'NoDay', pMainDealer, 'DailySalesTarget-Final', 'DateTime' );
 
 #endregion

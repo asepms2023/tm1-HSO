@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"MeasureDailyDistribution",
+	"Hierarchies@Code.links":
+	[
+		"MeasureDailyDistribution.hierarchies/MeasureDailyDistribution.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('MeasureDailyDistribution')/Hierarchies('MeasureDailyDistribution')"
+	}
+}

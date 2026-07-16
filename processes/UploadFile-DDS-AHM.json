@@ -10,6 +10,12 @@
 	"Parameters":
 	[
 		{
+			"Name":"pMainDealer",
+			"Prompt":"Input Main Dealer (Logging Purpose)",
+			"Value":"",
+			"Type":"String"
+		},
+		{
 			"Name":"pFileName",
 			"Prompt":"Enter File Name",
 			"Value":"",

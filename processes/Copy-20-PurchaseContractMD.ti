@@ -10,7 +10,6 @@ sProcessName = GetProcessName();
 
 sCubeSource = '20-7MonthlyDistributionDealer';
 sProcessDetail = 'Copy-20-PurchaseContractDealer';
-sVersion = 'Target';
 
 sSourceViewName = 'zS_' | sProcessName | '_' | sUser;
 sSourceSubsetName = 'zS_' | sProcessName | '_' | sUser;
@@ -36,7 +35,7 @@ While( TabDim( sCubeName, nDimensionIndex) @<> '');
      if( sDimensionName @= '' );
 	 ##no action
      elseif( sDimensionName @= 'Version' );
-          sElementName = sVersion;
+          sElementName = pVersion;
           SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
      elseif( sDimensionName @= 'Year' );
           sElementName = pYear;
@@ -82,7 +81,7 @@ DataSourceCubeview = sSourceViewName;
 #region Data
 
 ExecuteProcess( sProcessDetail,
-    'pVersion',sVersion,
+    'pVersion',pVersion,
 	'pYear', pYear,
 	'pMonth', pMonth,
 	'pMainDealer', pMainDealer,

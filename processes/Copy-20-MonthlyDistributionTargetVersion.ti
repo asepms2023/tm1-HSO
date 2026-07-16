@@ -1,0 +1,405 @@
+#region Prolog
+
+pCubeName = TRIM(pCubeName);
+pVersionFrom = TRIM(pVersionFrom);
+pVersionTo = TRIM(pVersionTo);
+pYear = TRIM(pYear);
+pMonth = TRIM(pMonth);
+pMainDealer = TRIM (pMainDealer);
+nErr = 0;
+
+## Validate Version exist on cube ##
+nVersionCheck = 0;
+nDimCheck = 1;
+sDimCheck = 'Version';
+While (TabDim (pCubeName, nDimCheck) @<>'');
+     sDimName = TabDim (pCubeName, nDimCheck);
+     If (sDimName @= sDimCheck );
+          nVersionCheck = 1;
+     EndIf;
+     nDimCheck = nDimCheck + 1;
+End;
+nDim = nDimCheck - 1;
+
+## Validate Parameters
+IF(DIMIX('}Cubes', pCubeName) = 0
+  % DIMIX('Version', pVersionFrom) = 0
+  % DIMIX('Version', pVersionTo)  = 0
+  % DIMIX('Year', pYear) = 0
+  % DIMIX('Month', pMonth) = 0
+  % DIMIX('MainDealer', pMainDealer) = 0
+  % nVersionCheck = 0);
+  ProcessBreak;
+endif;
+
+#########################################################################################################
+## Initialize the variables
+#########################################################################################################
+
+sCubeSource = pCubeName;
+sCubeDestination = pCubeName;
+sProcessName = GetProcessName();
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+sSourceViewName = 'zS_' | sProcessName | '_' | sUser;
+sSourceSubsetName = 'zS_' | sProcessName | '_' | sUser;
+sDestinationViewName = 'zD_' | sProcessName | '_' | sUser;
+sDestinationSubsetName = 'zD_' | sProcessName | '_' | sUser;
+
+#########################################################################################################
+## Delete Previous Data
+#########################################################################################################
+
+## Set up View Name and Subset for Zero Out
+sCubeName = sCubeDestination;
+If( ViewExists( sCubeName, sDestinationViewName) <> 0);
+     ViewDestroy( sCubeName, sDestinationViewName);
+EndIf;
+ViewCreate( sCubeName, sDestinationViewName,1);
+
+nDimensionIndex = 1;
+While( TabDim( sCubeName, nDimensionIndex) @<>'');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If(SubsetExists( sDimensionName, sDestinationSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sDestinationSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sDestinationSubsetName,1);
+     EndIf;
+
+     If( sDimensionName @= 'Version' );
+          sElementName = pVersionTo;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Year' );
+          sElementName = pYear;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Month' );
+          sElementName = pMonth;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MainDealer' );
+          sElementName = pMainDealer;
+          SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+     Else;
+          nElementIndex = 1;
+          While( nElementIndex <= DimSiz( sDimensionName));
+               sElementName = DimNm( sDimensionName, nElementIndex);
+               If( DType( sDimensionName, sElementName) @<> 'C');
+                    SubsetElementInsert( sDimensionName, sDestinationSubsetName, sElementName, 1);
+               EndIf;
+               nElementIndex = nElementIndex + 1;
+          End;
+     EndIf;
+     ViewSubsetAssign( sCubeName, sDestinationViewName, sDimensionName, sDestinationSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+
+## View zero Out ##
+ViewZeroOut( sCubeName, sDestinationViewName);
+
+#########################################################################################################
+## Create View As Data Source
+#########################################################################################################
+
+## Set up View Name and Subset as Data Source
+sCubeName = sCubeSource;
+If( ViewExists( sCubeName, sSourceViewName) <> 0);
+     ViewDestroy( sCubeName, sSourceViewName);
+EndIf;
+ViewCreate( sCubeName, sSourceViewName, 1);
+
+nDimensionIndex =1;
+While( TabDim( sCubeName, nDimensionIndex) @<> '');
+     sDimensionName = TabDim( sCubeName, nDimensionIndex);
+     If( SubsetExists( sDimensionName, sSourceSubsetName) <> 0);
+          SubsetDeleteAllElements( sDimensionName, sSourceSubsetName);
+     Else;
+          SubsetCreate( sDimensionName, sSourceSubsetName, 1);
+     EndIf;
+
+     If( sDimensionName @= 'Versions' );
+          sElementName = pVersionFrom;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Year' );
+          sElementName = pYear;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'Month' );
+          sElementName = pMonth;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     ElseIf( sDimensionName @= 'MainDealer' );
+          sElementName = pMainDealer;
+          SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+     Else;
+          nElementIndex = 1;
+          While( nElementIndex <= DimSiz( sDimensionName));
+               sElementName = DimNm( sDimensionName, nElementIndex);
+               If( DType( sDimensionName, sElementName) @<> 'C');
+                    SubsetElementInsert( sDimensionName, sSourceSubsetName, sElementName, 1);
+               EndIf;
+               nElementIndex = nElementIndex + 1;
+          End;
+     EndIf;
+     ViewSubsetAssign( sCubeName, sSourceViewName, sDimensionName, sSourceSubsetName);
+     nDimensionIndex = nDimensionIndex + 1;
+End;
+
+ViewExtractSkipCalcsSet (sCubeName, sSourceViewName, 0);
+ViewExtractSkipZeroesSet (sCubeName, sSourceViewName, 1);
+ViewExtractSkipRuleValuesSet (sCubeName, sSourceViewName, 0);
+
+DataSourceType = 'View';
+DataSourceNameForServer = sCubeName;
+DataSourceCubeview = sSourceViewName;
+#endregion
+#region Data
+
+nDimCheck = 1;
+sDimCheck = 'Version';
+sNewDim = pVersionTo;
+While (TabDim (pCubeName, nDimCheck) @<>'');
+     sDimName = TabDim (pCubeName, nDimCheck);
+     If (sDimName @= sDimCheck & nDimCheck = 1);
+          v1 = sNewDim;
+     ElseIf (sDimName @= sDimCheck & nDimCheck = 2);
+          v2 = sNewDim;
+     ElseIf (sDimName @= sDimCheck & nDimCheck = 3);
+          v3 = sNewDim;
+     EndIf;
+     nDimCheck = nDimCheck + 1;
+End;
+
+## Validate Cell is updateable or not ##
+## Skip if not updateable ##
+If (nDim = 3);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 4);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 5);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 6);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 7);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 8);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 9);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 10);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 11);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 12);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11,v12) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 13);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11,v12,v13) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 14);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11,v12,v13,v14) = 0);
+          ItemSkip;
+     EndIf;
+ElseIf (nDim = 15);
+     If (CellIsUpdateable (pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11,v12,v13,v14,v15) = 0);
+          ItemSkip;
+     EndIf;
+EndIf;
+
+## Entry data no Cube Destination ##
+## For 3 Dimension's cube ##
+If (nDim = 3);
+
+     vValue = v4;
+     If (DType (sDimName, v3) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3);
+     ElseIf (DType (sDimName, v3) @= 'S' & vValue @<> '0');
+          CellPutS (vValue, pCubeName, v1, v2, v3);
+     Else;
+          ItemSkip;
+     EndIf;
+
+## For 4 Dimension's cube ##
+ElseIf (nDim = 4);
+
+     vValue = v5;
+     If (DType (sDimName, v4) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4);
+     ElseIf (DType (sDimName, v4) @= 'S' & vValue @<> '0');
+          CellPutS (vValue, pCubeName, v1, v2, v3, v4);
+     Else;
+          ItemSkip;
+     EndIf;
+
+## For 5 Dimension's cube ##
+ElseIf (nDim = 5);
+
+     vValue = v6;
+     If (DType (sDimName, v5) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5);
+     ElseIf (DType (sDimName, v5) @= 'S' & vValue @<> '0');
+          CellPutS (vValue, pCubeName, v1, v2, v3, v4, v5);
+     Else;
+          ItemSkip;
+     EndIf;
+
+## For 6 Dimension's cube ##
+ElseIf (nDim = 6);
+
+     vValue = v7;
+     If (DType (sDimName, v6) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5, v6);
+     ElseIf (DType (sDimName, v6) @= 'S' & vValue @<> '0');
+          CellPutS (vValue, pCubeName, v1, v2, v3, v4, v5, v6);
+     Else;
+          ItemSkip;
+     EndIf;
+
+## For 7 Dimension's cube ##
+ElseIf (nDim = 7);
+
+     vValue = v8;
+     If (DType (sDimName, v7) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5, v6, v7);
+     ElseIf (DType (sDimName, v7) @= 'S' & vValue @<> '0');
+          CellPutS (vValue, pCubeName, v1, v2, v3, v4, v5, v6, v7);
+     Else;
+          ItemSkip;
+     EndIf;
+
+## For 8 Dimension's cube ##
+ElseIf (nDim = 8);
+
+     vValue = v9;
+     If (DType (sDimName, v8) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8);
+     ElseIf (DType (sDimName, v8) @= 'S' & vValue @<> '0');
+          CellPutS (vValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8);
+     Else;
+          ItemSkip;
+     EndIf;
+
+## For 9 Dimension's cube ##
+ElseIf (nDim = 9);
+
+     vValue = v10;
+     If (DType (sDimName, v9) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9);
+     ElseIf (DType (sDimName, v9) @= 'S' & vValue @<> '0');
+          CellPutS (vValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9);
+     Else;
+          ItemSkip;
+     EndIf;
+
+## For 10 Dimension's cube ##
+ElseIf (nDim = 10);
+
+     vValue = v11;
+     If (DType (sDimName, v10) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10);
+     ElseIf (DType (sDimName, v10) @= 'S' & vValue @<> '0');
+          CellPutS (sValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10);
+     Else;
+          ItemSkip;
+     EndIf;
+## For 11 Dimension's cube ##
+ElseIf (nDim = 11);
+
+     vValue = v12;
+     If (DType (sDimName, v10) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11);
+     ElseIf (DType (sDimName, v10) @= 'S' & vValue @<> '0');
+          CellPutS (sValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11);
+     Else;
+          ItemSkip;
+     EndIf;
+
+## For 12 Dimension's cube ##
+ElseIf (nDim = 12);
+
+     vValue = v13;
+     If (DType (sDimName, v10) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11,v12);
+     ElseIf (DType (sDimName, v10) @= 'S' & vValue @<> '0');
+          CellPutS (sValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11,v12);
+     Else;
+          ItemSkip;
+     EndIf;
+## For 12 Dimension's cube ##
+ElseIf (nDim = 13);
+
+     vValue = v14;
+     If (DType (sDimName, v10) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11,v12,v13);
+     ElseIf (DType (sDimName, v10) @= 'S' & vValue @<> '0');
+          CellPutS (sValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11,v12,v13);
+     Else;
+          ItemSkip;
+     EndIf;
+    
+## For 12 Dimension's cube ##
+ElseIf (nDim = 14);
+
+     vValue = v15;
+     If (DType (sDimName, v10) @= 'N');
+          nValue = StringToNumber (vValue);
+          CellPutN (nValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11,v12,v13);
+     ElseIf (DType (sDimName, v10) @= 'S' & vValue @<> '0');
+          CellPutS (sValue, pCubeName, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10,v11,v12,v13);
+     Else;
+          ItemSkip;
+     EndIf;
+    
+EndIf;
+#endregion
+#region Epilog
+
+sCubeLogging = '00-TransactionLogging';
+sTimeStamp = TIMST( NOW(), '\Y-\m-\d \h:\i', 1 );
+
+if (nErr = 0); 
+    nStatus = 1;
+else;
+    nStatus = 0;
+endif;
+
+CellPutN( nStatus,sCubeLogging, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'MonthlyDistributionTarget', 'Flag' );
+CellPutS( sUser, sCubeLogging, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'MonthlyDistributionTarget', 'User' );
+CellPutS( sTimeStamp, sCubeLogging, pVersionFrom, pYear, pMonth, 'NoDay', pMainDealer, 'MonthlyDistributionTarget', 'DateTime' );
+
+CellPutN( nStatus,sCubeLogging, pVersionTo, pYear, pMonth, 'NoDay', pMainDealer, 'MonthlyDistributionTarget', 'Flag' );
+CellPutS( sUser, sCubeLogging, pVersionTo, pYear, pMonth, 'NoDay', pMainDealer, 'MonthlyDistributionTarget', 'User' );
+CellPutS( sTimeStamp, sCubeLogging, pVersionTo, pYear, pMonth, 'NoDay', pMainDealer, 'MonthlyDistributionTarget', 'DateTime' );
+
+#endregion

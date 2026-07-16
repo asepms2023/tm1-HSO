@@ -68,10 +68,6 @@
 			"Type":"Consolidated"
 		},
 		{
-			"Name":"DaysFinal2",
-			"Type":"Numeric"
-		},
-		{
 			"Name":"DaysFinal",
 			"Type":"Numeric"
 		},
@@ -161,6 +157,7 @@
 	[
 		"MeasureMonthlyDistribution2.subsets/Card.json",
 		"MeasureMonthlyDistribution2.subsets/Days2.json",
+		"MeasureMonthlyDistribution2.subsets/Dist2.json",
 		"MeasureMonthlyDistribution2.subsets/MonthlyDistribution.json"
 	]
 }
