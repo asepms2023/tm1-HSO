@@ -14,10 +14,13 @@ sFileMoved = sFileBase | '_' | sTimeStamp | '.csv';
 sSourceFile = pPathFrom | '\' | pFileName;
 sTargetFile = pPathTo   | '\' | sFileMoved;
 
+TextOutput( 'fileto.txt',sFileBase,sSourceFile, sTargetFile, sFileMoved );
 
-# ItemReject( sCmdMove );
+
+
 sQuote = Char(34);
 sCmdMove = 'cmd /c move ' | sQuote | sSourceFile | sQuote | ' ' | sQuote | sTargetFile | sQuote;
+
 
 ExecuteCommand( sCmdMove, 1 );
 

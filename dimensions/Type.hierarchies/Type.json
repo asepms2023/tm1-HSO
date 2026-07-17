@@ -2450,6 +2450,8 @@
 		"Type.subsets/TypeName.json",
 		"Type.subsets/TypeName-L0.json",
 		"Type.subsets/TypeStandard-L0.json",
-		"Type.subsets/TypeStandardByMD.json"
+		"Type.subsets/TypeStandardByMD.json",
+		"Type.subsets/TypeStandardByStar-MD.json",
+		"Type.subsets/TypeStandardByStar-MD-L0.json"
 	]
 }

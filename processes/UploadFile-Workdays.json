@@ -1,0 +1,12 @@
+{
+	"@type":"Process",
+	"Name":"UploadFile-Workdays",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"UploadFile-Workdays.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[]
+}

@@ -4,12 +4,6 @@
 	"Elements":
 	[
 		{
-			"@id":"Dimensions('Day')/Hierarchies('Day')/Elements('15')"
-		},
-		{
-			"@id":"Dimensions('Day')/Hierarchies('Day')/Elements('16')"
-		},
-		{
 			"@id":"Dimensions('Day')/Hierarchies('Day')/Elements('17')"
 		},
 		{
@@ -95,6 +89,12 @@
 		},
 		{
 			"@id":"Dimensions('Day')/Hierarchies('Day')/Elements('14')"
+		},
+		{
+			"@id":"Dimensions('Day')/Hierarchies('Day')/Elements('15')"
+		},
+		{
+			"@id":"Dimensions('Day')/Hierarchies('Day')/Elements('16')"
 		}
 	]
 }

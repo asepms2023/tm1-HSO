@@ -1,0 +1,12 @@
+{
+	"@type":"Process",
+	"Name":"UploadFile-MasterData-Catalogue",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"UploadFile-MasterData-Catalogue.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[]
+}

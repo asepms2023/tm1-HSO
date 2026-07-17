@@ -1,0 +1,33 @@
+{
+	"@type":"Hierarchy",
+	"Name":"zkabupaten",
+	"Elements":
+	[
+		{
+			"Name":"134",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"136",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TotalKabupaten",
+			"Type":"Consolidated"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"TotalKabupaten",
+			"ComponentName":"134",
+			"Weight":1
+		},
+		{
+			"ParentName":"TotalKabupaten",
+			"ComponentName":"136",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":[]
+}

@@ -515,5 +515,8 @@
 			"Weight":1
 		}
 	],
-	"Subsets@Code.links":[]
+	"Subsets@Code.links":
+	[
+		"Segment.subsets/Segment-ByStar.json"
+	]
 }

@@ -9,6 +9,7 @@ sProcessName = GetProcessName();
 # EndIf;
 
 sPath = CellGetS( '00-ControlPanelAPI', 'SourceFileLocation', 'String' );
+sPath2 = CellGetS('00-ControlPanel', 'SourceFileLocation', 'String' );
 sSyncCode = 'UMCM';
 sName = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'FileNamePrefix' );
 sFileName = sName | '.csv';
@@ -20,14 +21,21 @@ else;
     sFileName = sName | '.csv';
 endif;
 
+sLocation = sPath | '\' | sFileName;
+sLocation2 = sPath2 | '\' | sFileName;
+
+if (FileExists(sLocation) = 1);
+    sPathFile = sLocation;
+elseif (FileExists(sLocation2) = 1);
+    sPathFile = sLocation2;
+else;
+    sPathFile = sLocation; 
+endif;
+
 sDimColor = 'Color';
 sDimSeries = 'Series';
 sDimTypeColor = 'TypeColor';
 sDimType = 'Type';
-
-
-
-
 
 sCubeMapping = '01-MappingCatalogue';
 
@@ -46,7 +54,7 @@ CubeSetLogChanges( sCubeMapping, 0 );
 
 
 # DataSource
-DatasourceNameForServer = sPath | '\' | sFileName;
+DatasourceNameForServer = sPathFile;
 #endregion
 #region Metadata
 sTypeColor = vMaterial |' '| vColorCode;

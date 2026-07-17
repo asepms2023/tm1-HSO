@@ -1,0 +1,23 @@
+{
+	"@type":"Subset",
+	"Name":"Segment-ByStar",
+	"Alias":"MEMBER_NAME",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('Series')/Hierarchies('Segment')/Elements('TotalSeries-bySegment')"
+		},
+		{
+			"@id":"Dimensions('Series')/Hierarchies('Segment')/Elements('CUB')"
+		},
+		{
+			"@id":"Dimensions('Series')/Hierarchies('Segment')/Elements('AT')"
+		},
+		{
+			"@id":"Dimensions('Series')/Hierarchies('Segment')/Elements('SPORT')"
+		},
+		{
+			"@id":"Dimensions('Series')/Hierarchies('Segment')/Elements('EV')"
+		}
+	]
+}

@@ -10,6 +10,7 @@ sProcessName = GetProcessName();
 
 sPath = CellGetS( '00-ControlPanelAPI', 'SourceFileLocation', 'String' );
 # sFileName = 'Workdays.csv';
+sPath2 = CellGetS('00-ControlPanel', 'SourceFileLocation', 'String' );
 sProcessAddElYear = 'DimensionElementCreate-Year';
 sSyncCode = 'WD01';
 sName = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'FileNamePrefix' );
@@ -19,6 +20,17 @@ if (sName @= '');
     sFileName = 'Workdays.csv';
 else;
     sFileName = sName | '.csv';
+endif;
+
+sLocation = sPath | '\' | sFileName;
+sLocation2 = sPath2 | '\' | sFileName;
+
+if (FileExists(sLocation) = 1);
+    sPathFile = sLocation;
+elseif (FileExists(sLocation2) = 1);
+    sPathFile = sLocation2;
+else;
+    sPathFile = sLocation; 
 endif;
 
 sCubeDestination = '01-Workdays';
@@ -37,7 +49,7 @@ ExecuteProcess( sProcessResetDataLogging,
 	'pMainDealer', '' );
 
 # DataSource
-DatasourceNameForServer = sPath | '\' | sFileName;
+DatasourceNameForServer = sPathFile;
 #endregion
 #region Metadata
 

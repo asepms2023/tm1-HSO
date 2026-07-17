@@ -1,0 +1,12 @@
+{
+	"@type":"Process",
+	"Name":"UploadFile-MasterData-Polreg",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"UploadFile-MasterData-Polreg.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[]
+}

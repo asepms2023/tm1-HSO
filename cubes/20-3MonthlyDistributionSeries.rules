@@ -169,10 +169,10 @@ IF(
 #Rule 180 - Calc DailySales M-1 - Feeder 100
 ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DailySales M-1'] = N:
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'Sales M-1'] \ 
-  19;
-  # DB( '01-Workdays',
-  #     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
-  #     DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 'WorkingDays');
+  # 19;
+  DB( '01-Workdays',
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 YYYY' ), 
+      DB( '00-CalendarControl', !Year, !Month, 'NoDay', 'M-1 MMM' ), 'WorkingDays');
 
 #Rule 190 - Calc MarketDays M-1 - Feeder 100
 ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'MarketDays M-1'] =
@@ -315,8 +315,8 @@ IF(
 #Rule 330 - Calc DailySales - Feeder 105
 ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'DailySales'] =
   ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'Sales'] \ 
-  25;
-  # DB( '01-Workdays', !Year, !Month, 'WorkingDays');
+  # 25;
+  DB( '01-Workdays', !Year, !Month, 'WorkingDays');
 
 #Rule 340 - Calc MarketDays - Feeder 105
 ['MeasureMonthlyDistribution':'MeasureMonthlyDistribution':'MarketDays'] =

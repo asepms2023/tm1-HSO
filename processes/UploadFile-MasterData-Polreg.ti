@@ -1,0 +1,41 @@
+#region Prolog
+
+sPath = CellGetS( '00-ControlPanelAPI', 'SourceFileLocation', 'String' );
+sPath2 = CellGetS('00-ControlPanel', 'SourceFileLocation', 'String');
+sPathTo = CellGetS( '00-ControlPanelAPI', 'SourceFileBackupLocation', 'String' );
+sSyncCode = 'PR01';
+sName = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'FileNamePrefix' );
+sFileName = sName | '.csv';
+
+if (sName @= ''); 
+    sFileName = 'MasterData_Polreg.csv';
+else;
+    sFileName = sName | '.csv';
+endif;
+
+sLocation = sPath | '\' | sFileName;
+sLocation2 = sPath2 | '\' | sFileName;
+
+if (FileExists(sLocation) = 1);
+    sPathFile = sLocation;
+    sPathFrom = sPath;
+elseif (FileExists(sLocation2) = 1);
+    sPathFile = sLocation2;
+    sPathFrom = sPath2;
+else;
+    sPathFile = sLocation; 
+    sPathFrom = sPath;
+endif;
+
+
+nResult = ExecuteProcess( 'LoadData-01-MappingDealerPolreg' );
+
+
+IF(nResult = ProcessExitNormal());
+    ExecuteProcess('LoadData-RenameMoveFileUploaded', 
+        'pPathFrom', sPathFrom, 
+        'pPathTo', sPathTo, 
+        'pFileName', sFileName
+    );
+ENDIF;
+#endregion

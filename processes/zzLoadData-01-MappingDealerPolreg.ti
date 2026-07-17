@@ -1,0 +1,149 @@
+#region Prolog
+
+# Declare Variables
+
+sProcessName = GetProcessName();
+# sUser = TM1User();
+# IF(SUBST(sUser,1,2) @= 'R*');
+     sUser = 'Admin';
+# EndIf;
+
+sPath = CellGetS( '00-ControlPanelAPI', 'SourceFileLocation', 'String' );
+sPath2 = CellGetS('00-ControlPanel', 'SourceFileLocation', 'String' );
+sSyncCode = 'PR01';
+sName = CellGetS( '}ElementAttributes_SyncCode', sSyncCode, 'FileNamePrefix' );
+sFileName = sName | '.csv';
+
+if (sName @= ''); 
+    sFileName = 'MasterData_Polreg.csv';
+else;
+    sFileName = sName | '.csv';
+endif;
+
+sLocation = sPath | '\' | sFileName;
+sLocation2 = sPath2 | '\' | sFileName;
+
+if (FileExists(sLocation) = 1);
+    sPathFile = sLocation;
+elseif (FileExists(sLocation2) = 1);
+    sPathFile = sLocation2;
+else;
+    sPathFile = sLocation; 
+endif;
+
+sDimPolreg = 'zkabupaten';
+
+
+# DataSource
+DatasourceNameForServer = sPathFile;
+#endregion
+#region Metadata
+
+
+# --- Insert Element Polreg/Kabupaten---
+IF( vPolregCode @<> '' & vStatus = 1 );
+    IF( DIMIX( sDimPolreg, vPolregCode ) = 0 );
+        # DimensionElementInsert( sDimPolreg, '', vPolregCode, 'N' );
+        DimensionElementComponentAdd( sDimPolreg, 'TotalKabupaten', vPolregCode, 1 );
+    ENDIF;
+ENDIF;
+
+
+# # --- Insert Element Dealer---
+# IF( vDealerCode @<> '' & vStatus = 1 );
+#     IF( DIMIX( sDimDealer, vDealerCode ) = 0 );
+#         # DimensionElementInsert( sDimDealer, '', vDealerCode, 'N' );
+#         DimensionElementComponentAdd( sDimDealer, 'TotalDealer', vDealerCode, 1 );
+#     ENDIF;
+# ENDIF;
+
+# # --- Insert Element MainDealer---
+# IF( vMainDealerCode @<> '' & vStatus = 1  );
+#     IF( DIMIX( sDimMainDealer, vMainDealerCode ) = 0 );
+#         # DimensionElementInsert( sDimMainDealer, '', vMainDealerCode, 'N' );
+#         DimensionElementComponentAdd( sDimMainDealer, 'TotalMainDealer', vMainDealerCode, 1 );
+#     ENDIF;
+# ENDIF;
+#endregion
+#region Data
+
+# # Jika Status bukan 1, maka skip
+# IF( vStatus <> 1 );
+#     ItemSkip;
+# ENDIF;
+
+# # Retrieves Logging Data
+# if (nRow = 1); 
+#     sCutOffDate = '';
+#     sCutOffTime = '';
+#     sRequestData = '';
+#     nRow = nRow + 1;
+# endif;
+
+# # --- Attribute Dealer ---
+# AttrPutS( vPolregCode, sDimDealer, vDealerCode, 'PolregCode' );
+# AttrPutS( vPolregName, sDimDealer, vDealerCode, 'PolregName' );
+
+# # --- Attribute Polreg ---
+# sCodeName = vPolregCode | '-' | vPolregName;
+# AttrPutS( vPolregName, sDimPolreg, vPolregCode, 'KabupatenName' );
+# AttrPutS( sCodeName, sDimPolreg, vPolregCode, 'KabupatenCodeName' );
+
+
+# vDim = 'MainDealer';
+# vTotal = 'TotalMainDealer';
+# vMDTotal = vMainDealerCode | ' Total';
+# nChild = 0;
+# i = 1;
+
+# IF(vMDTotal @<> vTotal & vMDTotal @<> '');
+#     nChild = ELCOMPN(vDim, vMDTotal);
+# ELSE;
+#     nChild = 1;
+# ENDIF;
+# WHILE(i <= nChild);
+#     IF(vMDTotal @<> vTotal & vMDTotal @<> '');
+#         vMD = ELCOMP(vDim, vMDTotal, i);
+#     ELSE;
+#         vMD = vMainDealerCode;
+#     ENDIF;
+#     IF(DTYPE(vDim, vMD) @= 'N');
+#         IF(CellIsUpdateable(sCubeMapping, vMD, vPolregCode, vDealerCode, 'Mapping' ) <> 0);
+#             CellPutN(1, sCubeMapping, vMD, vPolregCode, vDealerCode, 'Mapping' );
+#         ENDIF;
+#     ENDIF;
+#     i = i + 1;
+# END;
+
+
+# # --- 01-MappingCatalogue ---
+# if (CellIsUpdateable( sCubeMapping, vMainDealerCode, vPolregCode, vDealerCode, 'Mapping' ) <> 0); 
+#     CellPutN( 1, sCubeMapping, vMainDealerCode, vPolregCode, vDealerCode, 'Mapping' );
+# endif;
+
+
+#endregion
+#region Epilog
+
+# # Set Cube Logging On
+# CubeSetLogChanges( sCubeMapping, 1 );
+
+# # Record Data Logging
+# sProcessRecordDataLogging= 'Admin-RecordDataLogging';
+# if (nErr = 0); 
+#     nStatus = 1;
+#     sMessage = 'Data Processed Successfully.';
+# else;
+#     nStatus = 0;
+#     sMessage = 'Error while Processing Data. Check Logs for details.';
+# endif;
+# ExecuteProcess( sProcessRecordDataLogging,
+# 	'pSyncCode', sSyncCode,
+# 	'pMainDealer', '',
+# 	'pMessage', sMessage,
+# 	'pStatus', nStatus,
+# 	'pCutOffDate', sCutOffDate,
+# 	'pCutOffTime', sCutOffTime,
+# 	'pRequestDate', '',
+#     'pUser', sUser);
+#endregion

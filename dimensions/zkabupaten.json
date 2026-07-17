@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"zkabupaten",
+	"Hierarchies@Code.links":
+	[
+		"zkabupaten.hierarchies/zkabupaten.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('zkabupaten')/Hierarchies('zkabupaten')"
+	}
+}
